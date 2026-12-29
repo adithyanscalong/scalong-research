@@ -1,0 +1,904 @@
+{
+  "slug": "small-water-service-lines",
+  "title": "Lead-pipe inventories for America's smallest water systems",
+  "oneLine": "About 5,300 systems serving under 500 people have no lead-pipe inventory on file. The work is real, but it is small, mostly one-time and often given away by states, so it is a way into a compliance service rather than a company.",
+  "sectors": [
+    "Drinking water",
+    "Regulatory compliance",
+    "Local government services"
+  ],
+  "regions": [
+    "United States"
+  ],
+  "status": "corroborated",
+  "statusReason": "Independent sources confirm the gap in filings and the thin capacity behind it, and Minnesota paid for this exact service. It is held below deeply researched because no operator, state buyer or rural water association was interviewed, and no open tender for the remaining non-filers was found.",
+  "confidence": {
+    "level": "low",
+    "reason": "Confidence that the problem exists is high [s1][s7][s11]. Confidence that it supports a standalone business is low: the duty largely ends once a system proves it has no lead [s2], states already supply free contractors [s14][s15], and dedicated federal lead money is in its last year [s1]."
+  },
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-04-30",
+  "reviewTrigger": "A D.C. Circuit ruling in AWWA v. EPA, any change to the November 1, 2027 date, or a state tender aimed at systems that never filed.",
+  "problem": {
+    "summary": "Every community water system, and every school or workplace with its own supply, had to list the material of each service line by October 2024, and must file a fuller baseline by November 1, 2027 [s2][s3]. About 6,300 have filed nothing, and 84% of those serve fewer than 500 people [s1].",
+    "visibleSymptom": "EPA is sending formal orders to very small systems. One went to a Montana district with 36 connections that had already filed, because it missed the public notices about being late [s11].",
+    "rootCause": "The evidence points less to lost records than to nobody owning the paperwork. In New York about 70 percent of small systems had identified every line, while the rest ran into tiny staffs, unfamiliar forms and a thinly staffed state office [s7]. That reading is an inference; no study was found that asked non-filers why."
+  },
+  "workflow": {
+    "performs": "The operator, who may be one of a handful of staff or a couple living on site [s7][s25], or an engineering firm the state sends [s14].",
+    "feels": "Owners and boards of small developments, mobile home parks and schools, who receive the orders, and residents who are not told what their pipe is made of [s1][s11].",
+    "buys": "Mostly the state, using federal drinking-water funds: Minnesota and Vermont hired the firms themselves [s9][s14]. The system rarely chooses and may have no budget line; one adviser cited annual budgets near $20,000 [s8].",
+    "steps": [
+      {
+        "step": "Learn that the duty applies and list every connection",
+        "actor": "Owner or operator",
+        "tool": "State letter, billing list, EPA or state spreadsheet",
+        "breaks": "Mobile home parks, schools and subdivisions do not think of themselves as utilities. Many of the non-filers are of this kind [s1]."
+      },
+      {
+        "step": "Search records for pipe material and installation date",
+        "actor": "Operator or assigned contractor",
+        "tool": "Tap cards, permits, plumbing code dates, owner's memory",
+        "breaks": "Records may not exist. A signed operator statement can fill the gap, but only if the state approves it [s3][s28]."
+      },
+      {
+        "step": "Inspect a random share of unknown lines",
+        "actor": "Operator, resident or contractor",
+        "tool": "Meter pit, crawl space or in-home check, with photos",
+        "breaks": "A single lead find can end the sampling shortcut [s16]. A one-point check accepted today may not satisfy the later two-point federal check [s2][s16]."
+      },
+      {
+        "step": "File the inventory, plus a replacement plan if any line is lead, galvanized requiring replacement or unknown",
+        "actor": "Operator or contractor",
+        "tool": "State portal or emailed spreadsheet",
+        "breaks": "In New York, wrong ID numbers may have caused submissions to be rejected without the system realizing [s7]."
+      },
+      {
+        "step": "Send notices to affected residents and certify them; repeat yearly while any line is unknown",
+        "actor": "Operator",
+        "tool": "Mail, posted notice, certification form",
+        "breaks": "This is the step that caught the Montana district after it had filed [s11][s26]."
+      },
+      {
+        "step": "Check a random 20 percent of non-lead lines by the end of 2034",
+        "actor": "Operator or contractor",
+        "tool": "Two-point visual inspection",
+        "breaks": "Easily forgotten seven years later. Two-point evidence gathered now removes those lines from the check [s2]."
+      }
+    ],
+    "cost": "EPA models $3.76 per line for the first records review and 27 to 107 lines at systems this size, or roughly $100 to $400 [s6] (our multiplication). Minnesota's actual contracts closed at $37,590.88 and $65,986.20 for one system each [s9][s10]. The two are not like for like, because the number of lines and share of field work in those contracts are not stated. Statewide averages were about $36,500 and $24,400 a system in the two rounds [s30][s29] (our division), across systems of all sizes.",
+    "failureConsequence": "An EPA order with repeated public notices and a stated maximum of $71,545 per day [s11]; no evidence was found of such a fine being charged to a system this small. Unknown lines also count toward the number that must be replaced each year [s1].",
+    "whyAlternativesInadequate": "Free help exists but waits for the system to respond, and AP reports that EPA turned to orders after assistance did not work [s1]. Software assumes someone will log in, and the best-known vendors show large utilities as customers [s17][s21]."
+  },
+  "inflection": {
+    "changes": [
+      {
+        "when": "2026-02",
+        "change": "EPA orders over missing inventories and notices are reaching systems with a few dozen connections [s11]. AP found such orders make up about three-quarters of recent federal drinking-water enforcement orders [s1]."
+      },
+      {
+        "when": "2026-08",
+        "change": "EPA told states it wants them to accept simple sampling, operator statements and predictive models, subject to state approval [s3]."
+      },
+      {
+        "when": "2026-09",
+        "change": "The rule was argued in court on September 30. A ruling is expected in 2027, possibly close to the filing date [s4][s5]."
+      },
+      {
+        "when": "2027-11",
+        "change": "Baseline inventory and replacement plan are due. It is also the last date for checks that can earn a waiver from the later validation [s2]."
+      }
+    ],
+    "buildableNow": "A guided phone form that captures two photos per line, draws the random sample, fills the state's own spreadsheet and produces the notices is ordinary software. The accepted methods for small systems are a 20 percent random check and a signed statement, so no machine learning is needed [s16][s28]."
+  },
+  "competitors": [
+    {
+      "name": "120Water",
+      "url": "https://120water.com/platform",
+      "product": "Inventory, sampling, notice and reporting platform with a state dashboard [s18]",
+      "targetCustomer": "State agencies and utilities, including large cities [s17][s18]",
+      "pricing": "Not published. El Paso Water's renewal was estimated at $300,000 a year [s17].",
+      "distribution": "State tenders and a cooperative purchasing contract shared with BlueConduit [s18][s19]",
+      "limitations": "Portal access does not supply the person who opens the meter pits or answers the state's letter (our reading).",
+      "gap": "Systems that have free access and still do not file."
+    },
+    {
+      "name": "BlueConduit",
+      "url": "https://blueconduit.com/",
+      "product": "Predictive modeling of pipe material and inventory support [s19]",
+      "targetCustomer": "Utilities and state agencies with many unknown lines",
+      "pricing": "Not published",
+      "distribution": "Sourcewell cooperative contract until April 2028 [s19]",
+      "limitations": "Below 1,500 unknown lines, a state such as Oregon asks only for a flat 20 percent random check, so a model saves little [s16].",
+      "gap": "Systems with 20 to 200 lines, where the cost is the visit, not the prediction."
+    },
+    {
+      "name": "Trinnex leadCAST",
+      "url": "https://www.trinnex.io/products/leadcast",
+      "product": "Inventory, machine learning, field checks, notices and replacement tracking [s21]",
+      "targetCustomer": "City utilities; West Palm Beach is the featured case [s21]",
+      "pricing": "Not published",
+      "distribution": "Direct sales, and through related engineering firm CDM Smith",
+      "limitations": "Built around a utility team running a program over years [s21].",
+      "gap": "No visible offer for a system with one part-time operator."
+    },
+    {
+      "name": "State-hired engineering firms (HDR, Bollig, MSA)",
+      "url": "https://epa.gov/region8-waterops/lead-service-line-inventories-wyoming-and-tribal-lands-epa-region-8",
+      "product": "Records review, inspection, inventory and sometimes filing, done for the system [s9][s14][s15]",
+      "targetCustomer": "Small systems, with the state as payer",
+      "pricing": "Free to the system. Minnesota paid $37,590.88 and $65,986.20 per system [s9][s10].",
+      "distribution": "State contracts; Vermont assigns the firm [s14]",
+      "limitations": "Priced as separate engineering jobs, and usually started when a system asks for help.",
+      "gap": "Fixed-price batches of non-filers, including the follow-up notices."
+    },
+    {
+      "name": "Diamond Maps",
+      "url": "https://diamondmaps.com/",
+      "product": "Simple cloud map and maintenance records for small utilities [s20]",
+      "targetCustomer": "Small towns and rural utilities",
+      "pricing": "$20 per user per month, no setup fee [s20]",
+      "distribution": "Self-serve trial; testimonials include rural water association staff [s20]",
+      "limitations": "A map tool; its page does not promise a filed inventory or notices.",
+      "gap": "Shows that software alone cannot carry much price at this size."
+    },
+    {
+      "name": "Free EPA and state templates",
+      "url": "https://www.epa.gov/system/files/documents/2026-08/508_0813inventorytips_clean.pdf",
+      "product": "Spreadsheets, a GIS version of the template, sample statements and guidance [s3][s15][s28]",
+      "targetCustomer": "Any system willing to do it alone",
+      "pricing": "Free",
+      "distribution": "State drinking water programs",
+      "limitations": "Needs someone with time to read and apply them.",
+      "gap": "The same unattended systems."
+    }
+  ],
+  "failures": [
+    {
+      "name": "Flint's predictive model, 2018",
+      "attempted": "Researchers gave the city a model that picked which homes to dig [s22].",
+      "outcome": "It was dropped when a new contractor took over; the share of digs finding hazardous pipe fell from 70 to about 15 percent by the researchers' count [s22]. A 2019 settlement brought it back [s23].",
+      "why": "No stated reason was found. The change coincided with a new program manager, not a failure of the model [s22].",
+      "lesson": "Whoever holds the field contract decides which tools get used. Sell to, or be, that contractor."
+    },
+    {
+      "name": "FATHOM",
+      "attempted": "An outsourced billing and customer service back office shared by many water utilities [s24].",
+      "outcome": "It closed in November 2019 and ended contracts with Rutland and about 30 other communities [s24].",
+      "why": "It said it could not secure enough financing; several communities had already left over service complaints [s24].",
+      "lesson": "Pooling small public customers does not by itself make a service viable. Keep fixed costs low and let customers leave with their records."
+    }
+  ],
+  "orders": {
+    "first": [
+      "Non-filing systems get a filed inventory, the late notices sent and the federal case closed [s11].",
+      "Residents learn whether their line is lead, clear or still unknown."
+    ],
+    "second": [
+      "States improve the data that now drives their share of lead funding, since unreported systems are treated as having no lead [s13].",
+      "Thousands of all-non-lead systems leave the annual update cycle, which shrinks the market the service depends on [s2]."
+    ],
+    "third": [
+      "A verified contact, connection list and photo record for the hardest-to-reach systems could support later rules, or a merger with a neighbor. This is speculation."
+    ]
+  },
+  "transfer": {
+    "from": "Outsourced filing for small employers and tax preparers",
+    "insight": "Small firms seldom buy form software; they pay someone to make an official letter go away and to remember the next date. Here the letter is an EPA order, and the bundle worth copying is filing, proof of notice and a calendar [s11][s26]."
+  },
+  "insight": {
+    "obvious": "Thousands of tiny systems missed a lead-pipe deadline and another is due in November 2027 [s1][s3]. They seem to need better software or smarter detection.",
+    "deeper": "For most, the job is proving a negative. 65% of reporting systems list every line as non-lead [s13], and Utah staff expect 98-99% of systems there to replace nothing [s12]. A system that proves it is excused from yearly updates, so doing the job well removes the customer [s2].",
+    "overlooked": "Evidence quality now decides cost later. A line photographed at two points is left out of the 20 percent check due by the end of 2034, while a desk-only answer usually is not, unless records show it postdates the lead ban [s2]. At EPA's $432.56 per check, a 107-line system could avoid up to about $9,500 [s6] (our arithmetic, assuming every line is in the pool).",
+    "timing": "Checks finished by November 1, 2027 can also earn a waiver from that later validation, so the next ten months are worth more than the years after [s2]. The same months contain a pending court ruling and the tail of federal lead funding [s1][s4].",
+    "contrarian": "The remaining market may be tiny. About 5,300 non-filers at $1,000 each is near $5.3 million, once (our estimate from [s1]; the price is a guess). States already give away labor and software [s15][s18], and the systems left are those that ignored free help. One finding cuts the other way: Minnesota bought a second round of help to update inventories, so the work is not always one-time where lines remain unknown [s29].",
+    "strategic": "Sell the state a fixed price per closed case, covering inventory, two-point photos, late notices and certification, for a named list of non-filers. States have a money reason to care, because systems with no data are counted as having no lead when funds are allotted [s13]. Then offer the operator or owner a yearly compliance calendar."
+  },
+  "commercial": {
+    "whoPays": "First the state drinking water program, from federal set-aside or lead funds, as Minnesota did in two rounds [s30][s29]. Later, contract operators or multi-site owners of parks, who hold several systems at once; that second buyer is a hypothesis.",
+    "why": "Each missing system is an open enforcement case and a hole in the data behind the state's funding share [s1][s13]. Minnesota's prices suggest room for a cheaper batch service, though the scopes are not comparable [s9][s10].",
+    "how": "Price hypothesis: $600 to $1,500 per system closed, in batches of 50 or more, with field visits by local operators or circuit riders. Then $30 to $80 a month per system for notices, the annual customer water report and reminders. Neither price has been tested; Diamond Maps at $20 per user per month sets a low reference point [s20].",
+    "firstCustomers": "State programs with a published non-filer list and unspent lead funds, starting where most systems are expected to be lead-free. A single operator firm running 20 or more small systems is the best first test of the yearly service."
+  },
+  "validation": {
+    "exists": {
+      "answer": "Yes. AP, a New York study and individual EPA orders all show it [s1][s7][s11].",
+      "confidence": "high"
+    },
+    "frequency": {
+      "answer": "The baseline is filed once. Updates and notices recur yearly only while lead, galvanized-requiring-replacement or unknown lines remain, and one validation follows by the end of 2034 [s2][s26].",
+      "confidence": "high"
+    },
+    "pain": {
+      "answer": "Low until a letter arrives, then sharp. Orders carry deadlines and a large stated maximum penalty, but no actual fine on a system this small was found [s11].",
+      "confidence": "medium"
+    },
+    "who": {
+      "answer": "Owners and operators of small developments, mobile home parks and schools, and their residents [s1].",
+      "confidence": "high"
+    },
+    "buyer": {
+      "answer": "State programs have the budget and have bought it [s9][s10][s14], and Minnesota bought twice [s30][s29]. Whether other states will buy for the remaining non-filers is unknown.",
+      "confidence": "medium"
+    },
+    "alternatives": {
+      "answer": "Free state contractors, free templates, state-bought portals, engineers and general mapping tools [s14][s15][s18][s20].",
+      "confidence": "high"
+    },
+    "insufficiency": {
+      "answer": "They wait for a response. The likely gap is outreach and follow-through, not method, but no study of non-filers was found to confirm it [s1][s7].",
+      "confidence": "medium"
+    },
+    "barriers": {
+      "answer": "State procurement, insurance and trust. BlueConduit and 120Water already share a cooperative contract [s19]. The technology is not a barrier.",
+      "confidence": "medium"
+    },
+    "buildable": {
+      "answer": "Yes. A photo form, a random draw, a spreadsheet and notice templates cover the accepted small-system methods [s3][s16].",
+      "confidence": "high"
+    },
+    "reach": {
+      "answer": "Not one by one at these prices. It works only through a state list, a rural water association or an operator with many systems.",
+      "confidence": "medium"
+    },
+    "size": {
+      "answer": "Probably not as a standalone business. EPA counts 26,816 community systems serving 500 or fewer people [s6], but only about 5,300 of all types under that size are non-filers (84% of 6,300) [s1].",
+      "confidence": "medium"
+    },
+    "failure": {
+      "answer": "States finishing the job with existing contractors, a court ruling or delay that lifts the urgency, or non-filers who ignore this service too.",
+      "confidence": "medium"
+    }
+  },
+  "risks": [
+    {
+      "risk": "The duty ends for all-non-lead systems, so recurring revenue disappears just as the work succeeds [s2].",
+      "severity": "high",
+      "mitigation": "Treat the inventory as paid customer acquisition for a duty that does not end, such as the annual customer report [s27]. Stop if operators will not pay for that."
+    },
+    {
+      "risk": "States already have contractors and may extend them [s14][s15].",
+      "severity": "high",
+      "mitigation": "Bid as a subcontractor for the systems the prime contractor could not reach, paid per closed case."
+    },
+    {
+      "risk": "The court narrows the rule or EPA moves the date [s4][s5].",
+      "severity": "medium",
+      "mitigation": "Lead with overdue 2024 inventories and missed notices, which are already being enforced [s11]. Avoid hiring ahead of the ruling."
+    },
+    {
+      "risk": "A line is certified as non-lead and later found to be lead, harming residents and the provider.",
+      "severity": "high",
+      "mitigation": "Keep photos and signatures for every line, never upgrade weak evidence, have the operator sign, and carry professional liability cover."
+    },
+    {
+      "risk": "Dedicated federal lead funding is in its final year [s1].",
+      "severity": "medium",
+      "mitigation": "Target states with awarded but unspent money, and design a price that ordinary technical-assistance funds can bear."
+    }
+  ],
+  "killCriteria": [
+    "Fewer than three of ten state programs contacted say they have both unresolved non-filers and money to pay someone new.",
+    "In a pilot of 50 non-filers, fewer than half respond within 60 days despite a state letter.",
+    "No operator firm with 20 or more systems will pay at least $30 per system per month for the yearly calendar.",
+    "All-in cost per closed case stays above $1,500."
+  ],
+  "nextTests": [
+    "Request the current non-filer list and contractor scope from five state programs, including one with little lead and one with a lot.",
+    "Interview ten owners or operators who never filed, and ask what happened to each letter they received.",
+    "Close five cases by hand with one contract operator, timing the record search, visits and notices separately.",
+    "Ask Minnesota for line counts behind the Minnesota Lake and Rice Lake contracts to get a true price per line.",
+    "Ask two states in writing whether two-point resident photos count toward the validation exclusion.",
+    "Ask Minnesota what the 2026 update round bought, and what the smallest systems in it cost [s29]."
+  ],
+  "purchasingEvidence": [
+    "Across the state, Minnesota paid about $14.8 million for first inventories at 405 systems [s30] and later $8.35 million to update 342 [s29]. By our arithmetic that averages about $36,500 and $24,400 a system, across all sizes.",
+    "Minnesota's health department paid Bollig Inc $65,986.20 to complete the inventory for Minnesota Lake in 2024 [s9].",
+    "The same department paid MSA $37,590.88 for the same service at Rice Lake in 2024 [s10]."
+  ],
+  "openQuestions": [
+    "Why did the remaining systems not file: unaware, unwilling, abandoned, or filed and rejected?",
+    "How many of the 6,300 have filed since September 2026?",
+    "Which states have money and an open contract for non-filers in 2027?",
+    "Will states accept photos taken by residents as one of the two inspection points?",
+    "Is the annual customer report or operator cover something a system under 500 people will pay for? The one agreement found was for a standby operator [s25]."
+  ],
+  "coverage": {
+    "investigated": [
+      "Federal rule text (40 CFR 141.80, 141.84, 141.85, 141.90) and the 2024 Federal Register notice",
+      "EPA guidance, economic analysis, small-entity panel report, funding guide and individual enforcement orders",
+      "State material from Minnesota, Vermont, Utah, Wyoming, Oregon, Washington, Kentucky, North Carolina, Nevada and Maine",
+      "Public procurement and board papers (Minnesota, El Paso, Los Osos)",
+      "Vendor product and pricing pages",
+      "Court case summaries from a party and an engineering firm",
+      "Hacker News search, which returned nothing relevant"
+    ],
+    "unavailable": [
+      "Reddit: not searched, known to refuse automated access",
+      "New York State Comptroller audit of the inventory program: blocked",
+      "California Water Board, Massachusetts, Alaska, Arizona procurement and Utah DEQ web pages: blocked",
+      "Wisconsin DNR pages: could not connect",
+      "Further Minnesota contract evaluations: a bot check appeared after a few pages, so only two contracts were read, and automated re-checks of those two may meet the same bot check",
+      "Sourcewell price documents: page error",
+      "AP's underlying dataset and EPA's inventory dashboard: not opened",
+      "No interviews with operators, states or rural water associations"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "The push to remove lead pipes is on. Thousands of water systems still don't know where theirs are",
+      "publisher": "Associated Press, carried by NBC Chicago",
+      "url": "https://www.nbcchicago.com/news/national-international/push-to-remove-lead-pipes/3987180/",
+      "kind": "press",
+      "publishedOn": "2026-09-10",
+      "accessedOn": "2026-12-29",
+      "observation": "AP counted about 6,300 systems, serving 3.8 million people, with no inventory on file nearly two years after the deadline. 84% serve fewer than 500 people, and many are housing developments, mobile home parks or schools. EPA told AP it turned to enforcement after help failed.",
+      "establishes": "The size and shape of the non-filing group in September 2026, that missing inventories dominate recent EPA drinking-water orders, and that dedicated federal lead money is in its final year.",
+      "doesNotEstablish": "Why each system failed to file, whether it has lead, or how many have filed since. AP's underlying dataset was not opened.",
+      "confidence": "high",
+      "anchors": [
+        "6,300",
+        "3.8 million",
+        "84%",
+        "1,300"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "40 CFR 141.84: Service line inventory and replacement requirements",
+      "publisher": "Cornell Legal Information Institute (text of federal rule)",
+      "url": "https://www.law.cornell.edu/cfr/text/40/141.84",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Sets the baseline inventory, the replacement plan for any system with lead, galvanized-requiring-replacement or unknown lines, and a later random check of lines called non-lead. All-non-lead systems are excused from annual updates. Lines already seen at two points, or shown by records to postdate the lead ban, are left out of the check.",
+      "establishes": "The exact duties, who escapes them, the 20 percent check for pools under 1,500 lines, and the waiver for equivalent checks done by the compliance date.",
+      "doesNotEstablish": "How each state will apply its discretion, or whether the rule survives litigation unchanged.",
+      "confidence": "high",
+      "anchors": [
+        "20 percent of validation pool",
+        "June 19, 1988",
+        "baseline inventory",
+        "random number generator"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "LCRI Service Line Inventories: Tips (EPA 815-F-25-005)",
+      "publisher": "US Environmental Protection Agency",
+      "url": "https://www.epa.gov/system/files/documents/2026-08/508_0813inventorytips_clean.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-08",
+      "accessedOn": "2026-12-29",
+      "observation": "EPA encourages states to accept predictive and AI models, simple random sampling, and signed statements from experienced operators. Every one of these needs approval from the state agency. Its worked example is a system with no pipe records whose operator signs a statement and then checks 20% of lines.",
+      "establishes": "The federal position on acceptable evidence and the dates: November 1, 2027 baseline, January 30, 2029 first update, December 31, 2037 for unknowns.",
+      "doesNotEstablish": "That any given state accepts a given method. The document says it is not binding, and its examples are hypothetical.",
+      "confidence": "high",
+      "anchors": [
+        "November 1, 2027",
+        "January 30, 2029",
+        "Artificial Intelligence",
+        "815-F-25-005"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "American Water Works Association v. EPA (Lead and Copper Rule Improvements)",
+      "publisher": "Natural Resources Defense Council",
+      "url": "https://www.nrdc.org/court-battles/american-water-works-association-et-v-epa-lead-and-copper-rule-improvements",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "NRDC, a party defending the rule, reports that briefing is finished and argument was held on September 30, 2026. It expects a ruling 6 to 12 months after argument and says EPA defended the rule.",
+      "establishes": "The rule was still in force and undecided at the last update of the page.",
+      "doesNotEstablish": "How the court will rule. NRDC is an advocate in the case, not a neutral reporter.",
+      "confidence": "high",
+      "anchors": [
+        "September 30, 2026",
+        "6 to 12 months"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s5",
+      "title": "Challenges to the LCRI: What do they mean for you?",
+      "publisher": "CDM Smith",
+      "url": "https://www.cdmsmith.com/resources/insights/lcri-administration-challenges-2025",
+      "kind": "analysis",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "An engineering firm's account of the argument: nearly all questions concerned whether access to a private pipe amounts to control of it. The firm guesses at a ruling around spring 2027.",
+      "establishes": "Which part of the rule the judges probed, according to people selling services under it.",
+      "doesNotEstablish": "That the inventory duty is safe. This is one firm's reading, and the firm sells lead-rule work.",
+      "confidence": "medium",
+      "anchors": [
+        "September 30, 2026",
+        "Spring of 2027"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s6",
+      "title": "Economic Analysis for the Final Lead and Copper Rule Improvements",
+      "publisher": "US Environmental Protection Agency",
+      "url": "https://www.epa.gov/system/files/documents/2024-10/508_lcri_final_ea_10-21-2024.pdf",
+      "kind": "primary",
+      "publishedOn": "2024-10",
+      "accessedOn": "2026-12-29",
+      "observation": "EPA counts 26,816 community systems serving 500 or fewer people. It models an average of 27 service lines at the smallest and 107 at systems of 101-500 people, $3.76 per line for the first records review, and $432.56 per line for a later field check.",
+      "establishes": "The government's own unit costs and line counts for very small systems, and its assumption that non-community systems own their lines and have no unknowns.",
+      "doesNotEstablish": "Actual costs. These are model inputs in 2020 dollars, and a contractor's travel and minimum fee are not in them.",
+      "confidence": "high",
+      "anchors": [
+        "$3.76",
+        "$432.56"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s7",
+      "title": "Drawing the Line: Lead Service Line Inventories in New York State",
+      "publisher": "Rockefeller Institute of Government",
+      "url": "https://www.rockinst.org/wp-content/uploads/2025/08/Drawing-the-Line-LSL-Inventory.pdf",
+      "kind": "academic",
+      "publishedOn": "2025-09",
+      "accessedOn": "2026-12-29",
+      "observation": "As of July 2025, 243 of New York's 2,938 covered systems had no inventory listed. About 70 percent of small systems had already identified every line. The authors link problems to tiny staffs, rejected submissions with wrong ID numbers, and what stakeholders understood to be one state employee on the task.",
+      "establishes": "In one state, most small systems finished, and the stragglers face staffing and form-filling trouble at both ends.",
+      "doesNotEstablish": "That other states look the same, or that records are the main obstacle. The staffing remark is second-hand.",
+      "confidence": "high",
+      "anchors": [
+        "243",
+        "2,938",
+        "70 percent"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s8",
+      "title": "Small Business Advocacy Review Panel report on the planned Lead and Copper Rule Improvements",
+      "publisher": "US Environmental Protection Agency",
+      "url": "https://www.epa.gov/system/files/documents/2023-12/lcri-sbar-panel-report-final-508.pdf",
+      "kind": "primary",
+      "publishedOn": "2023-05-31",
+      "accessedOn": "2026-12-29",
+      "observation": "One adviser who works with systems of 30 to 250 connections said some in Utah run on about $20,000 a year, and did not expect many of their lines to need replacing. Another said small staffs lack the knowledge and time for inventories and grant paperwork.",
+      "establishes": "First-hand testimony, before the deadline, on budgets and capacity at very small systems.",
+      "doesNotEstablish": "How common such budgets are. These are a few invited representatives speaking in 2023.",
+      "confidence": "medium",
+      "anchors": [
+        "$20,000",
+        "30 to 250"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s9",
+      "title": "Vendor performance evaluation 27964: inventory assistance for Minnesota Lake",
+      "publisher": "Minnesota Office of State Procurement",
+      "url": "https://osp.admin.mn.gov/webform/vendor_performance_evaluation/submissions/121286",
+      "kind": "primary",
+      "publishedOn": "2025-04-18",
+      "accessedOn": "2026-12-29",
+      "observation": "The state health department paid Bollig Inc to complete the inventory for one town's water system. The final total was $65,986.20, federally funded, finished between March and August 2024.",
+      "establishes": "A state bought this exact service, one system at a time, from an engineering firm and was satisfied.",
+      "doesNotEstablish": "The number of service lines, the split of desk and field work, or that this price is typical. Contracts are recorded here only if evaluated.",
+      "confidence": "high",
+      "anchors": [
+        "Bollig",
+        "65986.20",
+        "Minnesota Lake"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s10",
+      "title": "Vendor performance evaluation 28035: inventory assistance for Rice Lake",
+      "publisher": "Minnesota Office of State Procurement",
+      "url": "https://osp.admin.mn.gov/webform/vendor_performance_evaluation/submissions/121646",
+      "kind": "primary",
+      "publishedOn": "2025-04-23",
+      "accessedOn": "2026-12-29",
+      "observation": "A second contract of the same kind, with MSA for Rice Lake, closed at $37,590.88 after coming in under budget. The competitive award used federal and state money.",
+      "establishes": "The Minnesota Lake purchase was not a one-off.",
+      "doesNotEstablish": "Number of lines covered or the price at the very smallest systems.",
+      "confidence": "high",
+      "anchors": [
+        "37590.88",
+        "Rice Lake",
+        "MSA"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s11",
+      "title": "Administrative Order, Antelope County Water and Sewer District, SDWA-08-2026-0034",
+      "publisher": "US Environmental Protection Agency, Region 8",
+      "url": "https://yosemite.epa.gov/oa/rhc/epaadmin.nsf/Filings/6A6EE6683EB33F5085258D940041F846/$File/SDWA-08-2026-0034%20Antelope%20County%20W&S%20LSLI%20PN%20AO.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-02-03",
+      "accessedOn": "2026-12-29",
+      "observation": "A Montana district with about 36 connections and 59 residents filed its inventory in May 2025, seven months late. EPA still issued an order in February 2026 because the two public notices about the lateness had not been sent and certified.",
+      "establishes": "Federal enforcement reaches systems this small, and filing the inventory alone does not close the file.",
+      "doesNotEstablish": "That a fine was charged. The order only states a maximum of $71,545 per day for violations.",
+      "confidence": "high",
+      "anchors": [
+        "36 service connections",
+        "71,545",
+        "May 22, 2025"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s12",
+      "title": "Utah Drinking Water Board packet, June 30, 2026 (minutes of April 28)",
+      "publisher": "Utah Division of Drinking Water",
+      "url": "https://www.utah.gov/pmn/files/1453581.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-06-30",
+      "accessedOn": "2026-12-29",
+      "observation": "Staff told the board that about 98-99% of Utah systems would have no lead line replacement cost, while the state was still helping systems unfinished with inventories.",
+      "establishes": "In at least one state the work is mostly proving a negative.",
+      "doesNotEstablish": "Results for older eastern or midwestern states, where lead is more common.",
+      "confidence": "high",
+      "anchors": [
+        "98-99%",
+        "LCRI"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s13",
+      "title": "What Best Available Data Tells Us About Lead Service Lines",
+      "publisher": "Environmental Policy Innovation Center",
+      "url": "https://www.policyinnovation.org/insights/what-best-available-data-tells-us-about-lead-service-lines",
+      "kind": "analysis",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Of 56,982 systems in EPA's data in December 2025, 65% reported every line as non-lead and 3,060 reported every line as unknown. EPA now allots lead funding from inventory data and treats systems with no reported data as having no lead.",
+      "establishes": "A blank filing can count against the state's own funding share, and thousands of filed inventories contain no real information.",
+      "doesNotEstablish": "How many dollars a state loses per missing system. The post itself is an advocate's reading of EPA data.",
+      "confidence": "high",
+      "anchors": [
+        "56,982",
+        "36,992",
+        "3,060"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s14",
+      "title": "Contracted Assistance Program FAQ: service line inventories and replacement plans",
+      "publisher": "Vermont Department of Environmental Conservation",
+      "url": "https://dec.vermont.gov/sites/dec/files/dwgwp/capacitydev/SI-Website/Contracted-Assistance-FAQ.pdf",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Vermont hires third-party firms for systems serving 1,000 or fewer, assigns the firm itself, and has it review records, survey owners, inspect, write the plan and file on the system's behalf.",
+      "establishes": "The full inventory-as-a-service scope already exists, with the state as customer and the water system as recipient.",
+      "doesNotEstablish": "What Vermont pays, how many systems took it, or whether the program is still open.",
+      "confidence": "high",
+      "anchors": [
+        "1,000 or fewer",
+        "ANR Online",
+        "1,000 customers"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s15",
+      "title": "Lead service line inventories in Wyoming and on Tribal lands in EPA Region 8",
+      "publisher": "US Environmental Protection Agency, Region 8",
+      "url": "https://epa.gov/region8-waterops/lead-service-line-inventories-wyoming-and-tribal-lands-epa-region-8",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Wyoming offers systems free inventory help through a contractor using an hdrinc.com contact address. EPA separately pays a joint venture to do the work for tribal systems and supplies a free GIS version of its template.",
+      "establishes": "In this region, labor, software and template are all offered at no charge.",
+      "doesNotEstablish": "Uptake, quality or remaining budget.",
+      "confidence": "high",
+      "anchors": [
+        "wyomingLSL@hdrinc.com",
+        "OCH JV",
+        "GeoSolution"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s16",
+      "title": "Statistical Guidance for Evaluating Unknown Service Lines",
+      "publisher": "Oregon Health Authority",
+      "url": "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/DRINKINGWATER/RULES/Documents/LCRR/statistical-guidance-service-line-inventory.pdf",
+      "kind": "primary",
+      "publishedOn": "2024-04",
+      "accessedOn": "2026-12-29",
+      "observation": "If records show no lead, a system with fewer than 1,500 unknown lines can inspect a random 20 percent, at one point per unknown portion, and class the rest as non-lead. One lead find can end the shortcut.",
+      "establishes": "A state-accepted route for small systems that needs a random list and inspections rather than a trained model.",
+      "doesNotEstablish": "Acceptance elsewhere. The one-point check is weaker than the two-point federal check due later.",
+      "confidence": "high",
+      "anchors": [
+        "20 percent",
+        "1,500",
+        "95 percent"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s17",
+      "title": "Agenda item: contract with 120Water for lead and copper compliance support",
+      "publisher": "El Paso Water Public Service Board",
+      "url": "https://www.epwater.org/ep-water/assets/files/meetings/134/item-03-120water-renewal.pdf",
+      "kind": "primary",
+      "publishedOn": "2025-08-13",
+      "accessedOn": "2026-12-29",
+      "observation": "Staff asked the board to renew 120Water without competition at an estimated $300,000 a year, for one year plus two options, covering software and related services.",
+      "establishes": "A real price for the market leader at a large city utility.",
+      "doesNotEstablish": "What a small system or a state pays per system, or the board's final vote.",
+      "confidence": "high",
+      "anchors": [
+        "$300,000",
+        "120Water",
+        "sole source"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s18",
+      "title": "120Water platform selected to manage Indiana lead service line database",
+      "publisher": "120Water, via Water Online",
+      "url": "https://www.wateronline.com/doc/water-platform-selected-to-manage-indiana-lead-service-line-database-0001",
+      "kind": "vendor",
+      "publishedOn": "2023-01-03",
+      "accessedOn": "2026-12-29",
+      "observation": "After a state tender, Indiana's purchase gave every utility in the state, more than 1,300 systems, access to 120Water's inventory portal.",
+      "establishes": "States can buy the software layer once for everyone, which removes the reason for a small system to buy its own.",
+      "doesNotEstablish": "Contract value or how many small systems use it.",
+      "confidence": "high",
+      "anchors": [
+        "1,300",
+        "Indiana Finance Authority"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s19",
+      "title": "BlueConduit awarded Sourcewell contract",
+      "publisher": "BlueConduit",
+      "url": "https://blueconduit.com/post/blueconduit-awarded-sourcewell-contract-for-water-service-line-inventory/",
+      "kind": "vendor",
+      "publishedOn": "2024-04-23",
+      "accessedOn": "2026-12-29",
+      "observation": "BlueConduit, with 120Water and Arcadis as partners, holds a cooperative purchasing contract until April 2028 that lets public agencies buy without running their own tender.",
+      "establishes": "The incumbents already have a ready-made public buying route.",
+      "doesNotEstablish": "Prices or sales volume to small systems.",
+      "confidence": "high",
+      "anchors": [
+        "Sourcewell",
+        "April 2028",
+        "Arcadis"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s20",
+      "title": "Diamond Maps product and pricing page",
+      "publisher": "Diamond Maps",
+      "url": "https://diamondmaps.com/",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Cloud mapping for small towns and rural utilities at $20 per user per month with no setup fee. A quoted Minnesota user says the tool ended their use of index cards.",
+      "establishes": "How low the price of simple record-keeping software for this customer already is.",
+      "doesNotEstablish": "That it produces a compliant inventory. The testimonials are the company's own selection.",
+      "confidence": "high",
+      "anchors": [
+        "$20",
+        "index cards",
+        "per user per month"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s21",
+      "title": "leadCAST lead service line inventory and compliance software",
+      "publisher": "Trinnex",
+      "url": "https://www.trinnex.io/products/leadcast",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "One system for inventory, field checks, customer self-reports, machine learning, sampling, replacements and notices. The featured customer is West Palm Beach, with over 18,000 unknown lines.",
+      "establishes": "The product's scope and the size of customer it features.",
+      "doesNotEstablish": "Price, or any use by systems under 500 people.",
+      "confidence": "medium",
+      "anchors": [
+        "leadCAST",
+        "18,000",
+        "West Palm Beach"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s22",
+      "title": "MLive: Flint replaces more lead pipes using predictive model, researchers say",
+      "publisher": "BlueConduit, summarizing MLive",
+      "url": "https://blueconduit.com/?p=588",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Flint stopped using the researchers' model in 2018 when AECOM took over the program. Digs that year found hazardous pipe at about 15 percent of 10,531 properties, against 70 percent the year before with the model.",
+      "establishes": "An accurate tool can be dropped when the contractor running the job changes.",
+      "doesNotEstablish": "Why it was dropped. The figures come from the people who built the model and now sell it.",
+      "confidence": "medium",
+      "anchors": [
+        "10,531",
+        "AECOM",
+        "15 percent"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s23",
+      "title": "Flint Safe Water Case Update: 2019 terms will improve efficiency in pipe-replacement program",
+      "publisher": "Natural Resources Defense Council",
+      "url": "https://www.nrdc.org/press-releases/flint-safe-water-case-update-2019-terms-will-improve-efficiency-pipe-replacement",
+      "kind": "primary",
+      "publishedOn": "2019-02-12",
+      "accessedOn": "2026-12-29",
+      "observation": "The city agreed in a court settlement to choose dig sites using the same model it had used in 2017.",
+      "establishes": "It took a legal agreement to bring the model back.",
+      "doesNotEstablish": "That small systems face the same dynamics. NRDC was a plaintiff.",
+      "confidence": "high",
+      "anchors": [
+        "Concerned Pastors for Social Action",
+        "5,200"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s24",
+      "title": "Rutland city surprised after water billing vendor folds",
+      "publisher": "Mountain Times",
+      "url": "https://mountaintimes.info/2019/11/20/rutland-city-surprised-after-water-billing-vendor-folds",
+      "kind": "press",
+      "publishedOn": "2019-11-20",
+      "accessedOn": "2026-12-29",
+      "observation": "FATHOM, an outsourced billing service founded in 2009, told Rutland and about 30 other communities it was ending all contracts because it could not find enough funding. Some towns had already left over service complaints.",
+      "establishes": "A shared back office for public water systems can fail on financing and service quality despite 15-year contracts.",
+      "doesNotEstablish": "FATHOM's margins or detailed cause of failure.",
+      "confidence": "high",
+      "anchors": [
+        "approximately 30 other communities",
+        "FATHOM",
+        "87 employees"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s25",
+      "title": "Agenda item 11I: S&T operations support services agreement",
+      "publisher": "Los Osos Community Services District, California",
+      "url": "https://losososcsd.specialdistrict.org/files/bcd06366c/Agenda+Item+11I+-+S%26T+Operations+Support+Services+Agreement.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-08-06",
+      "accessedOn": "2026-12-29",
+      "observation": "A very small mutual water company is run by a married couple who live in its service area. It would pay a neighboring district $20 per standby day, plus hourly costs, to cover for them when they are away.",
+      "establishes": "One concrete picture of how thin very small operations are, and of what such a system will pay for: a person on call.",
+      "doesNotEstablish": "That this is typical, or that the couple struggles with compliance paperwork.",
+      "confidence": "high",
+      "anchors": [
+        "S&T Mutual Water Company",
+        "$20.00",
+        "husband and wife"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s26",
+      "title": "40 CFR 141.85: Public education and supplemental monitoring",
+      "publisher": "Cornell Legal Information Institute (text of federal rule)",
+      "url": "https://www.law.cornell.edu/cfr/text/40/141.85",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Everyone served by a lead, galvanized-requiring-replacement or unknown line must be notified within 30 days of the baseline inventory, again each year, and when service starts for a new customer.",
+      "establishes": "Leaving lines unknown creates a recurring mailing duty that ends only when they are resolved.",
+      "doesNotEstablish": "What the mailings cost or how often they are missed.",
+      "confidence": "high",
+      "anchors": [
+        "30 days after completion of the baseline inventory",
+        "lead status unknown"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s27",
+      "title": "Consumer Confidence Report Rule revisions: frequently asked questions",
+      "publisher": "US Environmental Protection Agency",
+      "url": "https://www.epa.gov/system/files/documents/2024-12/ccr3-final-rule-faq_508.pdf",
+      "kind": "primary",
+      "publishedOn": "2024-12",
+      "accessedOn": "2026-12-29",
+      "observation": "New content rules for the annual customer water quality report start in 2027. Community systems under 10,000 people still deliver it once a year.",
+      "establishes": "There is an adjacent duty that recurs every year whether or not a system has lead.",
+      "doesNotEstablish": "That small systems will pay anyone to do it.",
+      "confidence": "high",
+      "anchors": [
+        "10,000",
+        "2027",
+        "once per year"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s28",
+      "title": "Baseline inventory: historical knowledge waiver instructions",
+      "publisher": "North Carolina Department of Environmental Quality",
+      "url": "https://www.deq.nc.gov/baseline-inventory-service-line-material-historical-knowledge-waiver-instructions/open",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "North Carolina accepts a signed statement of what the operator has seen, with the number of lines examined and supporting documents, for the November 1, 2027 baseline inventory.",
+      "establishes": "At least one state has turned operator memory into a standard form.",
+      "doesNotEstablish": "How often such statements are approved or challenged.",
+      "confidence": "high",
+      "anchors": [
+        "Historical Knowledge Waiver",
+        "November 1, 2027",
+        "23 years"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s29",
+      "title": "Lead Service Line Replacement Program: report to the Legislature, September 2026",
+      "publisher": "Minnesota Public Facilities Authority and Department of Health",
+      "url": "https://www.lrl.mn.gov/docs/2026/mandated/261349.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-09-10",
+      "accessedOn": "2026-12-29",
+      "observation": "Minnesota retained 18 engineering firms to update inventories for 342 public water systems at a total cost of $8,354,326.96. The state still listed 196,990 service lines of unknown material on 1 September 2026.",
+      "establishes": "A state has bought inventory work a second time, for updates rather than first filings.",
+      "doesNotEstablish": "That any of the systems were very small or had failed to file, or how much of the cost was field work.",
+      "confidence": "high",
+      "anchors": [
+        "8,354,326.96",
+        "342",
+        "196,990"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s30",
+      "title": "Lead Service Line Replacement Program: presentation to the Senate Capital Investment Committee",
+      "publisher": "Minnesota Public Facilities Authority and Department of Health",
+      "url": "https://www.lrl.mn.gov/archive/minutes/senate/2025/capinv/20250325/CapInv_20250325_MPFA-MDH-LSLR-Program.pdf",
+      "kind": "primary",
+      "publishedOn": "2025-03-26",
+      "accessedOn": "2026-12-29",
+      "observation": "The first round of state-paid inventory help covered 405 systems for $14.8 million. All 966 municipal systems responded by the October 2024 deadline.",
+      "establishes": "The size of the first purchase, and that a state paying for the work can reach full response.",
+      "doesNotEstablish": "The cost for a system under 500 people, or that other states would spend at this level.",
+      "confidence": "high",
+      "anchors": [
+        "$14.8M",
+        "405",
+        "966"
+      ],
+      "problemEvidence": false
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-12-29",
+      "entry": "First investigation. The hypothesis that records are the main obstacle was only partly supported; the entry was reframed around non-response, evidence quality and a one-time market."
+    },
+    {
+      "date": "2026-12-29",
+      "entry": "Review pass. The two single-town contract pages now show a bot check to automated readers, so state-level totals were added from two legislative documents. They show a second paid round, which weakens the one-time-market argument without settling it for very small systems."
+    }
+  ]
+}

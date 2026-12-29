@@ -1,0 +1,226 @@
+{
+  "slug": "satellite-gap-test-harness",
+  "title": "A repeatable satellite dead zone for testing phone apps",
+  "oneLine": "Phones can now pass ordinary app data through satellites, but the link drops in a rhythm most apps were never tested against. Put that rhythm into the test suite.",
+  "field": "Space and new computing",
+  "horizon": "soon",
+  "horizonReason": "The app rules and a commercial US service exist now, so the tool can be built now. Wider need depends on more countries opening up. In India the telecom regulator recommended allowing satellite-to-phone service only in November 2026, and that advice still needs government acceptance [s4].",
+  "kind": "project",
+  "whatChanged": "Android lets an app declare itself ready for a constrained satellite network, and by default keeps other apps off it [s1]. Apple has a similar switch and tells developers to test under varied conditions before certifying their app [s2]. In December 2026 University of Minnesota researchers published detailed measurements of how Starlink's phone service actually fails [s3]. Until then a developer had adjectives such as slow and intermittent; now there are timings.",
+  "crowded": "The crowded version is another off-grid messenger or SOS app. Apple and the carriers already own that ground. General network-fault tools are also mature: Toxiproxy can add delay, cap bandwidth or cut a connection [s5], and Xcode can imitate situations such as rural 2G [s6].",
+  "angle": "Satellite trouble is not random bad signal. The Minnesota team found that coverage is reshuffled every 15 seconds, that one in five reshuffles broke the radio link, and that the middle case of a broken link stopped data for 1.848 seconds [s3]. That is a schedule, so it can be replayed. Build a small open profile that plays this pattern through an existing proxy, checks that the app sends each action exactly once, and reports bytes used per user task. The profile and the pass or fail rules are the contribution, not a new proxy.",
+  "hardPart": "Being honest about what is simulated. The paper gives medians and rates from rural sites with open sky in the US Midwest over two weeks [s3], not a recording for every place. An earlier study estimated about 3 Mbps for a whole beam shared by its users [s7], so the share one phone gets is unknown. A proxy also cannot reproduce the radio, the battery drain or a phone's decision to join the satellite. Those still need a real device outdoors.",
+  "firstBuild": {
+    "what": "Write a scheduler of about 200 lines that drives Toxiproxy's HTTP interface. Every 15 seconds it draws, from a fixed random seed, no event or a cut of 1.848 seconds with one-in-five odds [s3]. Add a low bandwidth cap as a setting, labelled as a guess. Run a sample form-filling app through it, with a server that counts duplicate and missing submissions. Add the Android manifest flag and the network check from Google's guide [s1].",
+    "effort": "Estimate: 1 to 2 weeks for one experienced mobile or backend developer.",
+    "needs": [
+      "Toxiproxy (open source, runs on Windows, Mac and Linux)",
+      "An Android emulator or any Android phone",
+      "A small test server",
+      "No satellite plan for the first build; a supported phone and plan in a covered country to validate it later"
+    ],
+    "doneWhen": "In a one-hour run with about 240 reshuffles, 200 form submissions produce exactly 200 server records with none missing or doubled, the same seed gives the same cut schedule twice, and the report shows bytes per submission. A deliberately naive version of the app must fail the same test."
+  },
+  "whoCares": "Teams whose users leave coverage: field health and survey workers, forest staff, fishers, truckers and hikers. For India, phone cost matters. The regulator wants handset makers encouraged to add the needed satellite bands to future phones [s4], so people with older or cheaper phones may be served last. The same resilience helps them today on weak 2G and 4G.",
+  "whoPays": "We found nobody paying for this. The tool should be free and open. A paid service could be testing on real satellite links for app teams, but we found no buyer and did not ask any.",
+  "alreadyThere": [
+    {
+      "name": "Toxiproxy",
+      "note": "General fault-injection proxy with version 2.13.0 listed on its page [s5]. It has the building blocks but no satellite schedule that we saw."
+    },
+    {
+      "name": "Xcode device conditions",
+      "note": "Apple's built-in network degradation for connected iPhones, with real-world profiles such as rural 2G [s6]. The help page does not mention satellite."
+    },
+    {
+      "name": "LeoEM",
+      "note": "A university emulator for low-orbit satellite networks built on Mininet [s8]. It models the network between nodes and is meant for protocol research, not for mobile app tests."
+    }
+  ],
+  "kills": [
+    "Google or Apple ships a realistic satellite profile in the emulator or Xcode.",
+    "Satellite operators fix the 15-second breaks through better handover, making the profile obsolete.",
+    "Field tests show that ordinary weak-network testing finds the same bugs.",
+    "Carriers limit satellite data to a short approved list, so few developers need it."
+  ],
+  "watch": [
+    "The Indian government's decision on the November 2026 recommendations",
+    "New measurement papers that publish raw traces",
+    "Android emulator and Xcode release notes",
+    "How carriers decide which apps may use satellite data"
+  ],
+  "skills": [
+    "Mobile networking",
+    "Test automation",
+    "Idempotent API design (safe to repeat a request)",
+    "Basic statistics"
+  ],
+  "difficulty": "weeks",
+  "confidence": {
+    "level": "medium",
+    "reason": "The platform rules are official and the failure timings are measured, but the timing paper is a preprint from one team at a few sites. That app teams want this tool is our inference."
+  },
+  "notChecked": [
+    "Apple developer forum threads on testing without a satellite could not be opened (rate limit and browser check).",
+    "We searched GitHub with a few phrases and found no direct rival; that is not proof that none exists.",
+    "We did not test whether an Android emulator can report a satellite or constrained network.",
+    "T-Mobile's current app list and data rules were not opened.",
+    "No satellite operator in India was contacted, and we did not find a government decision."
+  ],
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-06-30",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Develop for constrained satellite networks",
+      "publisher": "Android Developers (Google)",
+      "url": "https://developer.android.com/develop/connectivity/satellite/constrained-networks",
+      "kind": "primary",
+      "publishedOn": "2026-12-23",
+      "accessedOn": "2026-12-29",
+      "observation": "Google explains that apps stay off limited satellite links unless they opt in through the manifest, shows how to detect such a link, and advises short bursts of traffic.",
+      "establishes": "The opt-in and detection method for Android apps.",
+      "doesNotEstablish": "How the link behaves, or how to simulate it. The page has no testing section.",
+      "confidence": "high",
+      "anchors": [
+        "PROPERTY_SATELLITE_DATA_OPTIMIZED",
+        "bandwidth_constrained_ok",
+        "TRANSPORT_SATELLITE"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "Configuring your app for ultra-constrained networks",
+      "publisher": "Apple Developer Documentation",
+      "url": "https://developer.apple.com/documentation/bundleresources/configuring-your-app-for-ultra-constrained-networks.md",
+      "kind": "primary",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "Apple calls carrier satellite links ultra-constrained, notes that carriers may limit uses, and asks developers to test and then certify with an entitlement.",
+      "establishes": "Developers are asked to test for these conditions.",
+      "doesNotEstablish": "Any specific test profile; the page names none.",
+      "confidence": "high",
+      "anchors": [
+        "isUltraConstrained",
+        "exponential backoff",
+        "intermittent loss of connectivity"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s3",
+      "title": "An In-Depth Look at Satellite Beam Reconfigurations: Insights from Starlink Direct-to-Cell Measurements",
+      "publisher": "University of Minnesota, arXiv preprint",
+      "url": "https://arxiv.org/pdf/2612.00709",
+      "kind": "academic",
+      "publishedOn": "2026-12-01",
+      "accessedOn": "2026-12-29",
+      "observation": "Two weeks of tests with Samsung phones logged 7,773 handover attempts and 2,702 link failures. Failures clustered around a fixed 15-second schedule.",
+      "establishes": "The timing and frequency of breaks at the tested sites.",
+      "doesNotEstablish": "Behaviour elsewhere, under trees or on other satellite services. Not peer reviewed as far as the document shows.",
+      "confidence": "medium",
+      "anchors": [
+        "2,702 radio link failures",
+        "1.848 s",
+        "7,773",
+        "47.9%"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s4",
+      "title": "Press release 151 of 2026 on satellite network providers",
+      "publisher": "Telecom Regulatory Authority of India",
+      "url": "https://www.trai.gov.in/sites/default/files/2026-11/PR_No151of2026.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-11-05",
+      "accessedOn": "2026-12-29",
+      "observation": "The regulator recommends permitting phone-to-satellite service over both satellite and ordinary mobile spectrum, and asks government to encourage phone makers to add satellite bands once it accepts.",
+      "establishes": "India's regulator supports the service.",
+      "doesNotEstablish": "That it is legal or on sale in India now.",
+      "confidence": "high",
+      "anchors": [
+        "5.18",
+        "5.19",
+        "WRC"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s5",
+      "title": "Toxiproxy",
+      "publisher": "Shopify, GitHub",
+      "url": "https://github.com/shopify/toxiproxy",
+      "kind": "practitioner",
+      "publishedOn": "2026-10-14",
+      "accessedOn": "2026-12-29",
+      "observation": "An open-source proxy for tests that can delay, throttle or cut connections under program control. Its page gives install steps for version 2.13.0.",
+      "establishes": "The mechanical part already exists.",
+      "doesNotEstablish": "That it can imitate a satellite radio.",
+      "confidence": "high",
+      "anchors": [
+        "slow_close",
+        "2.13.0",
+        "limit_data"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s6",
+      "title": "What is a device condition?",
+      "publisher": "Apple Xcode Help",
+      "url": "https://help.apple.com/xcode/mac/current/en.lproj/devcb5763ab0.html",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Xcode can worsen a connected iPhone's network on purpose, using named real-life situations. It cannot make a poor link better.",
+      "establishes": "Apple offers general network simulation.",
+      "doesNotEstablish": "That no satellite profile exists in the current Xcode menu.",
+      "confidence": "medium",
+      "anchors": [
+        "2G network in a rural area",
+        "device condition"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s7",
+      "title": "Direct-to-Cell: A First Look into Starlink's Direct Satellite-to-Device Radio Access Network",
+      "publisher": "arXiv preprint",
+      "url": "https://arxiv.org/html/2506.00283v8",
+      "kind": "academic",
+      "publishedOn": "2025",
+      "accessedOn": "2026-12-29",
+      "observation": "Used over a million crowdsourced US signal readings, taken when the service mainly carried text messages, to estimate the data capacity of one beam.",
+      "establishes": "A rough ceiling for shared capacity in the early service.",
+      "doesNotEstablish": "Measured app speeds or current capacity.",
+      "confidence": "medium",
+      "anchors": [
+        "Weplan Analytics",
+        "crowdsourced",
+        "Mbps per beam"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s8",
+      "title": "LeoEM",
+      "publisher": "GitHub, xuyangcaoucsd",
+      "url": "https://github.com/xuyangcaoucsd/leoem",
+      "kind": "academic",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A research emulator that replays changing satellite routes and handovers on Linux using Mininet.",
+      "establishes": "Network-level emulation has been done openly.",
+      "doesNotEstablish": "Support for phone-to-satellite radio or app testing.",
+      "confidence": "medium",
+      "anchors": [
+        "Mininet",
+        "StarPerf",
+        "SaTCP"
+      ],
+      "problemEvidence": false
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "slug": "swappable-robot-touch",
+  "title": "Robot fingertips you can replace without retraining the robot",
+  "oneLine": "Touch sensors help robots with jobs that cameras cannot see, but soft sensors wear out and each new one reads differently. The bet is a shared way to calibrate them, so a worn fingertip is swapped like a brake pad.",
+  "field": "Robots and sensing",
+  "researchedOn": "2026-12-29",
+  "horizon": "later",
+  "horizonReason": "Laboratories have swapped touch sensors and kept part of the robot's skill, on a few tasks and over short periods [s1][s2]. We found no test that follows sensors through months of real work and many replacements. That evidence, and an agreed way to calibrate, could take years.",
+  "kind": "bet",
+  "whatChanged": "Open designs have made touch sensing cheap enough to study at home. FlexiTac, published in 2026, reports about $30 for a complete unit [s3]. OpenTac, revised in November 2026, adds free design tools, firmware and a way to translate readings between different sensor shapes [s4]. Another 2026 study compared six sensors on real tasks: plug insertion rose from 1 to 3 successes in 10 with one sensor, and from 3 to 7 in 10 with another [s5].",
+  "crowded": "New touch sensor designs appear constantly, and many teams are building larger models that mix touch and vision. A better sensor or a bigger model is therefore the obvious route, and it suits funded laboratories.",
+  "angle": "Work on ageing and replacement, which gets less attention than sensitivity. With one capacitive sensor, a robot that completed a two-step pen task 20 times out of 20 managed only 5 out of 20 with sensors from another batch; a short calibration raised that to 14 [s1]. With a magnetic skin, swapping to a new piece cost about 13% on a plug task [s2]. An open, cheap test that records how pads age and how much calibration restores would let sensor makers be compared on the thing owners will live with.",
+  "hardPart": "Wear, warmth, how long a pad has been pressed and its position on the finger all change the reading, and they mix together. OpenTac's authors list lag, drift and temperature effects as limits, and advise a warm-up period or relative readings [s4]. Even a perfectly stable reading may not improve the robot: the six-sensor study found that steadier sensors did not consistently do better at tasks [s5].",
+  "firstBuild": {
+    "what": "Build a small ageing test, with no robot. Order or make two copies of one open pad from the OpenTac or FlexiTac designs. Use a small motor with printed parts, as the TacO test kit did [s5], to press each pad on a load cell, a cheap force sensor used as the reference. Record force, pad reading, temperature and press count. Then test whether a calibration made from a few presses on pad B lets a simple force model trained on pad A keep working, when new and after wear.",
+    "effort": "Estimate: 6 to 8 weeks part-time, including waiting for circuit boards.",
+    "needs": [
+      "Two matching touch pads and a reader board. FlexiTac reports about $30 per unit at small-batch prices [s3]; OpenTac lists about $80 for its reader board [s4]",
+      "A load cell with an amplifier, a small motor and a microcontroller",
+      "A 3D printer or access to one",
+      "A guard and a cut-off switch, because the press runs unattended and can pinch",
+      "Scissors, thin double-sided tape, a pressure-sensitive sheet and flexible filament for the pad itself, as listed in OpenTac's assembly guide [s9]",
+      "Python and basic model fitting"
+    ],
+    "doneWhen": "At least 10,000 presses per pad are published as open data, with force error reported for pad A, for pad B before calibration and for pad B after calibration, at the start and the end. A result showing that calibration does not help also counts as done."
+  },
+  "whoCares": "Robotics laboratories and makers of robot hands first. Later, small workshops that need a robot to insert, fasten or handle soft goods, where one failed fingertip should not need a specialist visit. Low-cost pads matter most to colleges and small firms in India and similar markets that cannot buy costly sensors; we did not measure that demand.",
+  "whoPays": "Nobody was found paying for a wear and swap test. Research grants are the likeliest early support. Sensor makers might later pay for independent testing, but that is a guess.",
+  "alreadyThere": [
+    {
+      "name": "OpenTac",
+      "note": "Open designs, firmware and a transfer method. Its code page showed 116 stars and 139 commits when opened [s6]. Its endurance test pressed one spot for 10 hours, and its transfer result covers the shape of contact, not the amount of force [s4]."
+    },
+    {
+      "name": "AnySkin",
+      "note": "A magnetic skin made to be replaced in about 12 seconds [s2]. Its software page showed 92 stars but only 2 commits [s7]."
+    },
+    {
+      "name": "TacO",
+      "note": "Compares six sensors and includes a low-cost repeat-press kit. That test ran for one hour, or 60 presses, for most sensors [s5]."
+    },
+    {
+      "name": "DexSkin",
+      "note": "Shows calibration across batches, using an air-pressure chamber or a motorised stage [s1]."
+    }
+  ],
+  "kills": [
+    "Cameras and motor-current sensing become good enough that most robots skip touch pads.",
+    "A sensor type arrives that barely differs between copies, so calibration stops mattering.",
+    "Models learn to adapt to a new pad by themselves within a few grasps.",
+    "Ageing differs so much between designs that no shared test is useful."
+  ],
+  "watch": [
+    "Any robot trial that reports how many sensor pads were replaced and what happened to success afterwards",
+    "Release of the TacO test kit and data, which its authors have promised [s5]",
+    "New optical designs such as LuxTac, whose authors name drift and pad-to-pad differences as weaknesses of the common resistive type [s8]"
+  ],
+  "skills": [
+    "Basic electronics",
+    "Microcontroller programming",
+    "3D printing",
+    "Python data analysis",
+    "Patience with long tests"
+  ],
+  "difficulty": "years",
+  "confidence": {
+    "level": "medium",
+    "reason": "Several independent groups report the replacement and drift problem [s1][s2][s4][s5]. Whether a shared calibration can hold over months of work is unproven, and we found no buyer. The test rig and its data keep their value even if the larger bet fails."
+  },
+  "notChecked": [
+    "Whether a sensor maker holds long-term wear data privately.",
+    "Whether the TacO kit files are already online; the paper says they will be released.",
+    "Delivery cost and import duty for the circuit boards in India.",
+    "GenForce, a 2026 method for moving force readings between sensors, was seen in search but not opened.",
+    "Wear data from industrial pressure-sensor makers."
+  ],
+  "reviewBy": "2027-09-30",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "DexSkin: High-Coverage Conformable Robotic Skin for Learning Contact-Rich Manipulation",
+      "publisher": "Stanford University and others, arXiv",
+      "url": "https://arxiv.org/html/2509.18830v1",
+      "kind": "academic",
+      "publishedOn": "2025-09",
+      "accessedOn": "2026-12-29",
+      "observation": "On the second stage of a pen task, success was 20/20 with the original sensors, 5/20 with replacements from another batch and 14/20 after calibration.",
+      "establishes": "Replacing sensors can break a trained skill, and calibration can recover part of it.",
+      "doesNotEstablish": "It is one task with 20 trials per case, and does not test months of wear.",
+      "confidence": "high",
+      "anchors": [
+        "14 / 20",
+        "Replaced (calib.)",
+        "DIGIT"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "AnySkin: Plug-and-play Skin Sensing for Robotic Touch",
+      "publisher": "New York University and others, arXiv",
+      "url": "https://arxiv.org/pdf/2409.08276",
+      "kind": "academic",
+      "publishedOn": "2024-09-27",
+      "accessedOn": "2026-12-29",
+      "observation": "A magnetic skin that takes about 12 seconds to replace. Moving a trained model to a new piece lowered plug insertion by 13%, against 43% for the older ReSkin design. It notes that soft surfaces wear out and need frequent replacement.",
+      "establishes": "Design choices can make swapped sensors far more alike.",
+      "doesNotEstablish": "It does not show performance after long wear or repeated swaps in daily work.",
+      "confidence": "high",
+      "anchors": [
+        "12 seconds",
+        "13%",
+        "43%",
+        "ReSkin"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s3",
+      "title": "FlexiTac: A Low-Cost, Open-Source, Scalable Tactile Sensing Solution for Robotic Systems",
+      "publisher": "Columbia University, arXiv",
+      "url": "https://arxiv.org/pdf/2604.28156",
+      "kind": "academic",
+      "publishedOn": "2026-04",
+      "accessedOn": "2026-12-29",
+      "observation": "Gives a cost breakdown of about $30 for a complete unit, including an Arduino Nano at about $25, using board prices for 30-unit orders.",
+      "establishes": "A working open touch sensor can be built for a modest sum.",
+      "doesNotEstablish": "The price excludes shipping, tax and failed attempts, and one-off orders may cost more.",
+      "confidence": "high",
+      "anchors": [
+        "$30",
+        "Arduino Nano",
+        "$3.55"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "OpenTac: An Open Ecosystem for Customizable, Scalable, and Transferable 3D Tactile Sensing",
+      "publisher": "Johns Hopkins University and MIT, arXiv",
+      "url": "https://arxiv.org/pdf/2610.31661",
+      "kind": "academic",
+      "publishedOn": "2026-11-05",
+      "accessedOn": "2026-12-29",
+      "observation": "Covers design tools, firmware and mapping between sensor shapes. A 10-hour press test showed readings rising after two hours and then settling. The authors list lag, drift and temperature effects as limits.",
+      "establishes": "Open sensors and a first transfer method exist, with drift openly acknowledged.",
+      "doesNotEstablish": "The transfer result does not cover force size or robot skills, and the endurance test pressed a single bump.",
+      "confidence": "high",
+      "anchors": [
+        "2610.31661",
+        "0.750",
+        "10 hours",
+        "temperature dependence"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "TacO: Benchmarking Tactile Sensors for Object Manipulation",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2605.21976",
+      "kind": "academic",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "Six sensors were tried on real tasks. Plug insertion went from 0.1 to 0.3 with FlexiTac and from 0.3 to 0.7 with eFlesh. In repeat pressing, FlexiTac's resting reading and eFlesh drifted. Steadiness did not consistently match task success.",
+      "establishes": "Touch can help on tasks where the camera view is blocked, and drift appears within an hour.",
+      "doesNotEstablish": "With 10 runs per case the gains are uncertain, and wear over weeks was not studied.",
+      "confidence": "high",
+      "anchors": [
+        "2605.21976",
+        "FlexiTac",
+        "eFlesh",
+        "60 episodes"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "opentac/opentac",
+      "publisher": "GitHub",
+      "url": "https://github.com/opentac/opentac",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The OpenTac code and hardware files, under MIT, CERN-OHL-P-2.0 and CC BY 4.0 licences. It showed 116 stars and 139 commits when opened.",
+      "establishes": "The designs are open and can be reused.",
+      "doesNotEstablish": "It does not include evidence of long-term use by others.",
+      "confidence": "high",
+      "anchors": [
+        "CERN-OHL-P-2.0",
+        "OpenTac-CAD",
+        "139 Commits"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s7",
+      "title": "raunaqbhirangi/anyskin",
+      "publisher": "GitHub",
+      "url": "https://github.com/raunaqbhirangi/anyskin",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A Python library for reading AnySkin sensors, MIT licence, with 92 stars and 2 commits when opened.",
+      "establishes": "Reader software is available.",
+      "doesNotEstablish": "The low commit count does not prove the project is abandoned.",
+      "confidence": "high",
+      "anchors": [
+        "AnySkin",
+        "MIT license",
+        "2 Commits"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s8",
+      "title": "LuxTac: A Flexible, Scalable, and Open-Source Optical Taxel Array with Distributed Three-Axis Force Sensing",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2611.23575",
+      "kind": "academic",
+      "publishedOn": "2026-11-17",
+      "accessedOn": "2026-12-29",
+      "observation": "Proposes an optical pad and argues that the common resistive pads drift, depend on past loading and differ from one pad to the next.",
+      "establishes": "Another group names the same weakness in today's low-cost pads.",
+      "doesNotEstablish": "The authors are promoting an alternative, and we did not check their long-term results.",
+      "confidence": "medium",
+      "anchors": [
+        "2611.23575",
+        "drifts",
+        "LuxTac"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s9",
+      "title": "Assembly guide",
+      "publisher": "OpenTac",
+      "url": "https://opentac.github.io/build/assembly/",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Lists the parts for one pad and the steps to stack them, and says assembly takes a few minutes once the parts have arrived. It includes a paper template for checking the outline before ordering a board.",
+      "establishes": "One person with a 3D printer and simple tools can assemble a pad.",
+      "doesNotEstablish": "It does not give total cost, delivery time or how alike two home-built pads are.",
+      "confidence": "high",
+      "anchors": [
+        "Assembly guide",
+        "TPU filament",
+        "double-sided tape"
+      ],
+      "problemEvidence": false
+    }
+  ]
+}

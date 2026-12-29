@@ -1,0 +1,259 @@
+{
+  "slug": "boot-key-change-that-survives-power-cuts",
+  "title": "Changing the master key inside old devices without killing them",
+  "oneLine": "Meters, controllers and routers trust one signing key burned in at the factory. Build and test a way to swap that key for a quantum-safe one in the field, and publish how many devices die when the power fails halfway.",
+  "field": "Security and trust",
+  "horizon": "later",
+  "horizonReason": "No quantum computer can break these keys today, and nobody knows when one will. The dates that matter are regulatory: NIST deprecates today's signature methods after 2030 and disallows them after 2035 [s2]. The hard work is in devices already installed, which will take years to reach.",
+  "kind": "bet",
+  "whatChanged": "In March 2026 a Google-led team estimated that breaking a common 256-bit key could take fewer than half a million physical qubits, on assumed hardware that does not exist [s1]. In October 2026 NIST fixed its schedule: signatures such as ECDSA and RSA are deprecated after 2030 and disallowed after 2035 [s2]. In June 2026 wolfSSL showed a quantum-safe check called LMS (a signature built only from hashing) running at boot on a small, cheap chip, with less code than the method it replaces [s4]. So the maths fits; the open question is how to get it into devices that already trust the old key.",
+  "crowded": "Quantum-safe chips for new products, and scanners that list where old cryptography is used. Bootloaders (the first code a device runs, which checks the rest) are adding quantum-safe signatures as well [s4][s6].",
+  "angle": "Work on the changeover, not the algorithm. wolfBoot's manual says its self-update can replace both the bootloader and its keys, and also warns that an interruption during this step leaves the device unable to restart [s3]. For one board on a desk that is a footnote; for meters on poles it is the whole problem. Publish the measured death rate per thousand power cuts, for each board and method, and then a method that lowers it.",
+  "hardPart": "The device must never be without a valid first instruction, yet the thing being replaced is that first instruction. Chips differ: some can swap two memory banks in one step, some lock the first block for ever, and some hold only key fingerprints written at the factory. Nordic's design can retire a leaked key, but only in favour of another key whose fingerprint was already stored during production [s5]. LMS has its own trap: reusing one of its limited signing slots breaks the key, so the signing office must never restore an old backup [s6].",
+  "firstBuild": {
+    "what": "Take a board from wolfBoot's supported list that allows self-update, load a bootloader that trusts only an ECC key, and send it an update that trusts only an LMS key. Cut the power with a relay at random moments during the change, then check whether the board starts. Next, write a safer version that keeps the old first block in place until the new copy is fully written and checked, and measure again. MCUboot's simulator, which already injects untimely resets, is a good place to prototype the logic [s7].",
+    "effort": "Estimate: about one week for the rig and first measurements, then four to eight weeks for the safer version on one chip.",
+    "needs": [
+      "One microcontroller board and a debug probe, so that dead boards can be revived",
+      "A relay or transistor switch controlled by a PC",
+      "wolfBoot (GPL-3.0) or MCUboot (Apache-2.0)",
+      "Test keys only; no real product and nobody else's device"
+    ],
+    "doneWhen": "There is a table of 1,000 random power cuts for each method on one board, showing how many left it unable to start. The safer method has a clearly lower count, and any danger window that remains is stated in milliseconds. After every successful change, the board refuses an image signed with the old key."
+  },
+  "whoCares": "Makers and owners of equipment that stays in place for a decade or more. India had 6.13 crore (61.3 million) smart meters installed when the Power Ministry last reported in the release we read, with 20.33 crore sanctioned under one scheme [s8]. Its quantum-safe roadmap is reported to want critical sectors, power included, fully moved by December 2029 [s9]. We do not know which of those meters can change their boot key.",
+  "whoPays": "No buyer was found for this specific job. Device makers pay for bootloader support today, so a tested migration kit could be sold as engineering work, but that is inference. The first version is best given away, because the published failure figures are what would earn trust.",
+  "alreadyThere": [
+    {
+      "name": "wolfBoot",
+      "note": "Open-source, very active, and supports ML-DSA, LMS and a mode that requires both old and new signatures. It can update itself and its keys, with the interruption risk stated in its own manual [s3]."
+    },
+    {
+      "name": "MCUboot",
+      "note": "The widely used alternative. A proposal to add LMS was opened in April 2026 and was still open when read. At that point it ran only in the simulator, with no real board supported [s6]."
+    },
+    {
+      "name": "Nordic's immutable bootloader",
+      "note": "Stores several key fingerprints at production and permanently retires earlier ones when a later key is used [s5]. A good pattern for new products; it does not help devices that shipped without spare keys."
+    }
+  ],
+  "kills": [
+    "Most installed devices turn out to have a locked first block, so no software method can change the key and replacement is the only answer.",
+    "Owners decide that a network-side control or early replacement is cheaper than touching the bootloader.",
+    "Chip makers ship their own tested changeover tools for old parts.",
+    "Useful quantum computers stay far enough away that regulators relax the dates."
+  ],
+  "watch": [
+    "Whether the MCUboot LMS proposal is merged and gains a real board [s6]",
+    "Changes to the interruption warning in wolfBoot's manual [s3]",
+    "New estimates of the machine needed to break 256-bit keys, and how many error-corrected qubits are really demonstrated [s1]",
+    "Any Indian power-sector rule on signing meter firmware"
+  ],
+  "skills": [
+    "Embedded C",
+    "Flash memory layout and linker scripts",
+    "Basic electronics for the power-cut rig",
+    "Careful test design"
+  ],
+  "difficulty": "months",
+  "confidence": {
+    "level": "medium",
+    "reason": "The interruption risk and the small size of LMS are documented by the project that ships them [s3][s4]. How many installed devices could use a fix is unknown. If quantum computers never arrive, a safe key change still matters: leaked factory keys are a present problem, as the PKfail case on PCs showed [s10]."
+  },
+  "notChecked": [
+    "Which boards support wolfBoot self-update from RAM. This is the first thing to confirm before buying hardware.",
+    "How any Indian smart meter stores its boot key, or whether it can be updated in the field.",
+    "The Indian government roadmap itself. Its file returned an error, so the dates come from a specialist's article.",
+    "The current record for error-corrected qubits. The preprint we saw covers small machines, far below the size in the Google estimate.",
+    "wolfSSL's measurements have not been repeated by anyone independent, as far as we saw.",
+    "Whether commercial bootloader vendors already sell a power-safe key change."
+  ],
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-12-31",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations",
+      "publisher": "arXiv (Babbush, Gidney, Boneh and others)",
+      "url": "https://arxiv.org/abs/2603.28846",
+      "kind": "academic",
+      "publishedOn": "2026-03-30",
+      "accessedOn": "2026-12-29",
+      "observation": "The authors estimate that a 256-bit elliptic curve key could be broken with under 1,200 to 1,450 logical qubits and fewer than half a million physical ones, given assumed error rates.",
+      "establishes": "A published estimate of the machine needed, from a leading team.",
+      "doesNotEstablish": "That such a machine exists or when it will. It is a calculation, not a demonstration.",
+      "confidence": "high",
+      "anchors": [
+        "half a million physical qubits",
+        "256-bit"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s2",
+      "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards",
+      "publisher": "NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-10",
+      "accessedOn": "2026-12-29",
+      "observation": "ECDSA, EdDSA and RSA signatures are deprecated after 2030 and disallowed after 2035. The report notes that hash-based signatures with state may suit software and firmware signing.",
+      "establishes": "A final schedule and official support for this type of signature in firmware.",
+      "doesNotEstablish": "That private companies or other countries must follow it.",
+      "confidence": "high",
+      "anchors": [
+        "Deprecated after 2030",
+        "Disallowed after 2035",
+        "ECDSA"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "wolfBoot documentation: Firmware update",
+      "publisher": "wolfSSL (GitHub)",
+      "url": "https://raw.githubusercontent.com/wolfSSL/wolfBoot/master/docs/firmware_update.md",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Normal firmware swaps resume after an interruption. Self-update is different: the bootloader is erased and rewritten, the manual says this is not safe from interruption, and it is the route offered for updating keys.",
+      "establishes": "A leading open bootloader has a known danger window exactly where the key changes.",
+      "doesNotEstablish": "How often devices fail in practice, or that no user has built a safer variant.",
+      "confidence": "high",
+      "anchors": [
+        "Interruption will prevent the device from rebooting",
+        "update keys",
+        "RAM_CODE"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s4",
+      "title": "wolfBoot Now Supports the NXP Kinetis KL26 with Post-Quantum LMS Signatures",
+      "publisher": "wolfSSL",
+      "url": "https://www.wolfssl.com/?p=47977",
+      "kind": "vendor",
+      "publishedOn": "2026-06-01",
+      "accessedOn": "2026-12-29",
+      "observation": "On a 48 MHz chip with 16 KB of memory, the LMS bootloader took 14.9 KB of code against 24.3 KB for ECC. Its signature is much larger, 1,776 bytes against 64.",
+      "establishes": "Quantum-safe boot checks can fit on a very small chip.",
+      "doesNotEstablish": "Independent confirmation, or results on other chips.",
+      "confidence": "medium",
+      "anchors": [
+        "14.9 KB",
+        "24.3 KB",
+        "1776"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s5",
+      "title": "nRF Secure Immutable Bootloader",
+      "publisher": "Nordic Semiconductor (GitHub)",
+      "url": "https://raw.githubusercontent.com/nrfconnect/sdk-nrf/main/samples/bootloader/README.rst",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Hashes of the allowed public keys are written during provisioning. When a later key is used, all earlier ones are permanently invalidated, which lets a maker retire a compromised key.",
+      "establishes": "Key retirement in the field works when spare keys were planned at the factory.",
+      "doesNotEstablish": "That it can accept a new algorithm on devices already shipped.",
+      "confidence": "high",
+      "anchors": [
+        "permanently invalidated",
+        "provisioning"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s6",
+      "title": "Add LMS signature support, pull request 2707",
+      "publisher": "MCUboot (GitHub)",
+      "url": "https://github.com/mcu-tools/mcuboot/pull/2707",
+      "kind": "primary",
+      "publishedOn": "2026-04-23",
+      "accessedOn": "2026-12-29",
+      "observation": "The proposal adds LMS to the signing tool, simulator and verification code. Only the simulator is supported so far, and it warns that each private key can sign 1,024 messages and is ruined if a subkey is used twice.",
+      "establishes": "The main alternative bootloader does not yet offer this on real boards, and the signing side needs strict handling.",
+      "doesNotEstablish": "When or whether it will be merged.",
+      "confidence": "high",
+      "anchors": [
+        "Add LMS signature support",
+        "1024",
+        "stateful"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s7",
+      "title": "MCUboot simulator",
+      "publisher": "MCUboot (GitHub)",
+      "url": "https://raw.githubusercontent.com/mcu-tools/mcuboot/main/sim/README.rst",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A small simulator written in Rust that exercises the upgrade code and specifically tests resets at bad moments.",
+      "establishes": "Interruption testing can start on a PC with existing code.",
+      "doesNotEstablish": "That it covers replacing the bootloader itself.",
+      "confidence": "high",
+      "anchors": [
+        "untimely reset",
+        "Rust"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s8",
+      "title": "Ministry of Power statement on smart metering",
+      "publisher": "Press Information Bureau, India",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2246897",
+      "kind": "primary",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "The ministry reported 6.13 crore smart meters installed under various schemes, and 20.33 crore sanctioned under the main distribution scheme.",
+      "establishes": "The scale of one long-lived device fleet in India.",
+      "doesNotEstablish": "Anything about the meters' security design, or the number installed today.",
+      "confidence": "high",
+      "anchors": [
+        "6.13 crore",
+        "20.33 crore"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s9",
+      "title": "India's final quantum-safe roadmap",
+      "publisher": "PostQuantum.com",
+      "url": "https://postquantum.com/security-pqc/india-quantum-safe-final-roadmap/",
+      "kind": "analysis",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "The article reports milestones for critical sectors, including power, ending in full adoption by December 2029. It criticises the plan for giving no specific guidance on code signing and device identity where equipment lasts for decades.",
+      "establishes": "Reported Indian target dates and a named gap around firmware trust.",
+      "doesNotEstablish": "The exact official wording, or that the dates are binding.",
+      "confidence": "medium",
+      "anchors": [
+        "December 2029",
+        "firmware trust chains"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s10",
+      "title": "VU#455367: Insecure Platform Key used in UEFI system firmware signature",
+      "publisher": "CERT Coordination Center",
+      "url": "https://kb.cert.org/vuls/id/455367",
+      "kind": "primary",
+      "publishedOn": "2024-08-30",
+      "accessedOn": "2026-12-29",
+      "observation": "Test keys that should never have shipped were found in production PC firmware from many makers, undermining the check made at start-up.",
+      "establishes": "Factory keys do need replacing for reasons unrelated to quantum computers.",
+      "doesNotEstablish": "That the same flaw exists in small embedded devices.",
+      "confidence": "high",
+      "anchors": [
+        "PKfail",
+        "VU#455367"
+      ],
+      "problemEvidence": true
+    }
+  ]
+}

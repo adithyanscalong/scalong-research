@@ -1,0 +1,864 @@
+{
+  "slug": "carrier-identity-recovery",
+  "title": "Clearing a small trucking company's name after identity theft or a wrong fraud flag",
+  "oneLine": "Warning a carrier that its identity is being used is already free. Nobody was found who owns the slower job: proving which truck really moved a load, clearing the flag in every system, and freeing the money.",
+  "sectors": [
+    "Trucking",
+    "Freight brokerage",
+    "Freight factoring and collections"
+  ],
+  "regions": [
+    "United States"
+  ],
+  "status": "corroborated",
+  "statusReason": "Court, agency, association and press sources all show the harm. How often carriers are wrongly flagged, how long repair takes and whether anyone would pay are not established, and no carrier or factor was interviewed.",
+  "confidence": {
+    "level": "low",
+    "reason": "The mechanism is well documented in one appeal opinion [s1] and a software guide [s4]. Its frequency is unknown, the only bond payout list was chosen by an advocate [s8], and typical claims look too small to support a paid service [s9]."
+  },
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-03-31",
+  "reviewTrigger": "A Texas Supreme Court decision on whether to hear the Highway appeal [s2], the 8 February 2027 comment deadline on broker records [s13], or a published dispute process from a major vetting platform.",
+  "problem": {
+    "summary": "A small carrier can be harmed in three ways. Someone uses its name to take freight. Someone using another name hires it and never pays. Or a broker's vetting tool marks it as a risk. Prevention tools are plentiful. After the event, the carrier must contact the federal agency, police, insurer, load boards, factors and brokers itself [s5].",
+    "visibleSymptom": "Brokers ring about loads the carrier never booked [s18], or stop offering freight. In one lawsuit a carrier says three large customers left after an alert and that it then shut down [s1].",
+    "rootCause": "Each party holds one piece of the truth and none owns the repair. The platform publishes an alert but says it does not reject carriers [s3]. The broker's software can turn that alert into a do-not-use status [s4]. The federal record of a brokered load does not yet require the truck to be identified [s14]."
+  },
+  "workflow": {
+    "performs": "The owner or a dispatcher, by phone and email, sometimes with a collector or lawyer. One owner couple described contacting the agency, brokers, customers, its insurer and police [s7].",
+    "feels": "The carrier, usually a very small business. The driver's work is done, the fuel is paid for and the truck may have no next load.",
+    "buys": "Unclear. A victim has the need but little cash. Factors, insurers and collectors handle many such files and are more plausible buyers. This is inference; no purchase was found.",
+    "steps": [
+      {
+        "step": "Find out that the name is in use or that a flag exists",
+        "actor": "Carrier, often told by a broker",
+        "tool": "Phone, load board, vetting account",
+        "breaks": "The FBI says a compromised carrier may not know until brokers ask about missing loads [s18]."
+      },
+      {
+        "step": "Regain control of email and the federal record",
+        "actor": "Carrier and FMCSA contact centre",
+        "tool": "Motus, mailed PIN or paper form",
+        "breaks": "In the first weeks of Motus, a mailed PIN took seven to ten days and paper filings at least eight business days, according to press reports [s19]."
+      },
+      {
+        "step": "Tell every broker, load board, factor and insurer",
+        "actor": "Carrier",
+        "tool": "Calls and emails from a published contact list [s5]",
+        "breaks": "There is no shared case number or closing notice in the federal guidance [s5]."
+      },
+      {
+        "step": "Prove where the carrier's own trucks were",
+        "actor": "Carrier",
+        "tool": "Electronic logs, bills of lading, plates, photos",
+        "breaks": "Today's broker record names the originating carrier but not the truck [s14]."
+      },
+      {
+        "step": "Have the alert corrected and the status restored",
+        "actor": "Vetting platform, then each broker",
+        "tool": "Platform support and broker software",
+        "breaks": "A changed result can set a do-not-use status automatically [s4]. The pages read give no deadline for reversing it [s3][s4]."
+      },
+      {
+        "step": "Recover unpaid freight charges",
+        "actor": "Carrier, factor or collector",
+        "tool": "Demand letter, bond claim, claim on shipper",
+        "breaks": "The impersonated broker is usually said not to owe the money [s12], and a bond claim needs proof of a contract with that broker [s11]."
+      }
+    ],
+    "cost": "No measured cost of a wrong flag was found. For unpaid freight, FMCSA put the average bond claim at about $1,900 [s9]. The larger loss is future work: KenDann alleges that an alert ended its business [s1].",
+    "failureConsequence": "Lost customers, invoices charged back and, in some reported cases, closure. OOIDA says several members lost their businesses after one fraud [s28]. These are reports, not a measured rate.",
+    "whyAlternativesInadequate": "Alerts and vetting stop some new fraud. They do not show who hauled a past load. A bond covers a broker's broken contract [s10], not every use of its name. Common non-recourse factoring leaves fraud and offsets with the carrier [s21]."
+  },
+  "inflection": {
+    "changes": [
+      {
+        "when": "January 2026",
+        "change": "Broker bond rules took effect: seven business days to respond, then possible suspension when funds fall below $75,000 [s10]. The limit itself did not rise."
+      },
+      {
+        "when": "March 2026",
+        "change": "A Texas appeals court refused to dismiss a carrier's defamation suit over an address-wide alert [s1]. An appeal to the state's highest court is pending [s2]."
+      },
+      {
+        "when": "May 2026",
+        "change": "FMCSA replaced its old registration systems with Motus, which added identity checks and, at first, lockouts [s19][s20]."
+      },
+      {
+        "when": "December 2026",
+        "change": "FMCSA proposed that brokers record the VIN and plate of each truck that carries a load. Comments close 8 February 2027 [s13]."
+      }
+    ],
+    "buildableNow": "A dated file joining log positions, bills of lading, plates and photos is ordinary software. The FBI already advises keeping most of those items [s18]. The hard part is getting platforms and brokers to accept the file and act on it."
+  },
+  "competitors": [
+    {
+      "name": "Highway for Carriers",
+      "url": "https://highway.com/highway-for-carriers",
+      "product": "Verified carrier profile, access control, federal record change alerts and broker checks [s3]",
+      "targetCustomer": "Carriers of any size; brokers are the paying side",
+      "pricing": "Free for carriers [s3]",
+      "distribution": "Brokers ask carriers to onboard through it",
+      "limitations": "The page gives no dispute steps or time limit. The company also publishes the alerts a carrier may need corrected [s1].",
+      "gap": "Independent help when the platform itself is the party to persuade."
+    },
+    {
+      "name": "DAT One with DAT Assurance",
+      "url": "https://dat.com/pricing/",
+      "product": "Load board with help on late freight payments [s24]",
+      "targetCustomer": "Owner-operators and small fleets",
+      "pricing": "$59 to $339 a month; payment credits of $250, $500 or $1,000 on the top three tiers [s24]",
+      "distribution": "Large existing load board",
+      "limitations": "The credit is below the $1,900 average bond claim [s9] on every tier. Coverage for impostor-booked loads is not stated on the page.",
+      "gap": "Actual recovery, and clearing the carrier's name."
+    },
+    {
+      "name": "Carrier Defender",
+      "url": "https://carrierdefender.com",
+      "product": "Reputation defence, consulting and litigation referral [s25]",
+      "targetCustomer": "Carriers with false or inaccurate reports",
+      "pricing": "Not published",
+      "distribution": "Website and a partner law firm",
+      "limitations": "No case results, fees or time estimates are shown.",
+      "gap": "This is the closest rival to the surviving idea. Its results would be the best evidence available."
+    },
+    {
+      "name": "FreightValidate",
+      "url": "https://freightvalidate.com",
+      "product": "Due-diligence reports on carriers and brokers [s26]",
+      "targetCustomer": "Brokers and other regulated companies that need to document checks",
+      "pricing": "From $250 a month or $2,500 a year, based on revenue [s26]",
+      "distribution": "Web and demos",
+      "limitations": "Documents the buyer's decision, not the victim's innocence.",
+      "gap": "The same kind of evidence file, prepared for the accused carrier."
+    },
+    {
+      "name": "Freight debt collectors",
+      "url": "https://form.jotform.com/231771786717468",
+      "product": "Contingent collection of freight debts [s23]",
+      "targetCustomer": "Carriers, forwarders and other freight creditors",
+      "pricing": "One firm publishes 20% of sums received, or a fixed $200 on claims under $1,000 [s23]",
+      "distribution": "Referrals and direct enquiries",
+      "limitations": "Collects money and does not correct vetting records. The priced example is not a US trucking specialist.",
+      "gap": "Small fraud cases where the debtor is unclear."
+    }
+  ],
+  "failures": [
+    {
+      "name": "The larger broker bond",
+      "attempted": "Congress raised the required broker security to $75,000 in the 2012 highway law to protect carriers [s9].",
+      "outcome": "In ten OOIDA-listed filings, total claims ranged from $174,200 to $2.7 million, and each dollar claimed would draw 3 to 43 cents [s8].",
+      "why": "A fixed sum is shared among everyone unpaid. OOIDA told regulators that the increase did not stop brokers from running up larger debts [s9].",
+      "lesson": "Do not build a business on filing bond claims against failed brokers. Speed against a live broker matters more."
+    },
+    {
+      "name": "FMCSA's licence-copy check in 2023",
+      "attempted": "The agency asked for a driver's licence copy with paper record updates to confirm identity [s7].",
+      "outcome": "OOIDA staff soon reported calls about people seeking those copies in order to take over records [s6].",
+      "why": "A document that can be copied became the new thing to steal.",
+      "lesson": "A recovery file must rest on facts tied to the event, such as truck position, and not only on identity papers."
+    },
+    {
+      "name": "The Motus launch in 2026",
+      "attempted": "One federal registration system with stronger identity checks [s19].",
+      "outcome": "Legitimate users were locked out, and a senior official later said it had not worked in the weeks after launch [s20].",
+      "why": "Many contact records were already out of date: about 396,000 notice letters came back [s19].",
+      "lesson": "Stronger checks also lock out honest firms with old records. Recovery needs its own staffed path."
+    }
+  ],
+  "orders": {
+    "first": [
+      "A carrier loses freight or payment for something another party did."
+    ],
+    "second": [
+      "Brokers drop carriers that share an address, a VIN or a phone number with a suspect, because refusing is cheaper than checking (inference).",
+      "Factors charge back the invoice and may tighten credit for the same carrier [s21][s22]."
+    ],
+    "third": [
+      "Vetting platforms may face pressure to offer formal dispute steps if the Texas case proceeds (speculative).",
+      "If truck-level records become mandatory, proof of who hauled a load could become routine and remove much of this gap (inference from the proposal [s13])."
+    ]
+  },
+  "transfer": {
+    "from": "Consumer credit reporting, where a disputed item must be investigated free of charge, normally within 30 days, or deleted [s27]",
+    "insight": "The useful part is the clock and the duty to correct, not the score. No equal duty was found for freight vetting. A platform or broker association could adopt one by contract, with truck-position evidence as the accepted proof."
+  },
+  "insight": {
+    "obvious": "Small carriers need an alert when someone changes their federal record or uses their name.",
+    "deeper": "That alert is already free [s3]. The missing evidence is the reverse: proof that this carrier's truck was somewhere else, or that it did haul the load. The same position, plate and bill-of-lading file answers a false accusation and supports a claim for unpaid freight.",
+    "overlooked": "A flag can be guilt by address. Highway found 674 carriers linked to one Wyoming street address. Six had double-brokering complaints and two had stolen-asset complaints, yet all received the alert [s1]. By our arithmetic at least 666, about 99%, had neither kind of complaint in that record. Carriers using a shared registered-agent address carry a risk they may not know about.",
+    "timing": "The headline January 2026 bond change does not raise the $75,000 limit [s10]. The more useful date is 8 February 2027, when comments close on recording each truck's VIN and plate [s13]. Nothing is final, and waivers would remain allowed.",
+    "contrarian": "Bond claims are poor recovery against a dead broker but useful pressure on a live one. One administrator says 95% of claim inquiries end with the broker paying [s11]. In OOIDA's nine distinct failed-broker cases, the middle share was 20 cents on the dollar [s8]. On a $1,900 claim [s9] that is $380, and a 20% fee [s23] would earn $76. These sums are ours.",
+    "strategic": "Do not sell monitoring, and do not sell bond filing. Test a fixed-price evidence file bought by factors, insurers or collectors who see repeated cases. If they will not pay, this is a job for an association or for the platforms, not a company."
+  },
+  "commercial": {
+    "whoPays": "First test factoring companies, then freight collectors and insurance agencies. The carrier is the user but a weak payer. No budget holder has been confirmed.",
+    "why": "A factor that bought a disputed invoice wants to know quickly whether the load was real and who owes it. It can often charge the loss back to the carrier [s21], which weakens its reason to pay. That is the main commercial doubt.",
+    "how": "Untested hypothesis: a flat fee of $150 to $300 per file, near the $200 that one collector charges on small claims [s23]. A percentage of recovery fails on typical failed-broker claims, as the arithmetic above shows [s8][s9].",
+    "firstCustomers": "Small factors with many one-truck clients, and carriers whose federal record shows a shared registered-agent address like the one in the Highway case [s1]."
+  },
+  "validation": {
+    "exists": {
+      "answer": "Yes. Identity misuse is confirmed by the FBI and FMCSA [s18][s5]. Wrong or over-broad flags are shown in detail by one contested case [s1].",
+      "confidence": "high"
+    },
+    "frequency": {
+      "answer": "Unknown for wrong flags. One platform reported 15,491 unauthorised federal contact changes in the third quarter of 2026 [s17], which are not the same as distinct victims.",
+      "confidence": "low"
+    },
+    "pain": {
+      "answer": "Severe for the few hit hardest: alleged closure in one case [s1] and business losses reported by OOIDA [s28]. The average is unknown.",
+      "confidence": "medium"
+    },
+    "who": {
+      "answer": "Small carriers that depend on brokers and load boards, especially new firms, those with old federal contact details and those using shared addresses.",
+      "confidence": "medium"
+    },
+    "buyer": {
+      "answer": "Not established. Factors are the first group to test, but many can pass the loss back to the carrier [s21].",
+      "confidence": "low"
+    },
+    "alternatives": {
+      "answer": "Free platform profiles, load-board payment credits, a reputation-defence firm, collectors, lawyers and association staff [s3][s24][s25][s23].",
+      "confidence": "high"
+    },
+    "insufficiency": {
+      "answer": "They prevent, collect or litigate. None of the pages read offers one file and one follow-up process across platforms and brokers. A page review cannot prove that none exists.",
+      "confidence": "medium"
+    },
+    "barriers": {
+      "answer": "Few technical ones. Acceptance by the platforms that publish flags is the real barrier, and they could add their own dispute service quickly.",
+      "confidence": "medium"
+    },
+    "buildable": {
+      "answer": "Yes for the evidence file. Restoring status depends on other companies agreeing to act.",
+      "confidence": "medium"
+    },
+    "reach": {
+      "answer": "Direct sales to one-truck firms look costly because the need is rare and sudden. Factors, insurance agents and OOIDA are better channels, all untested.",
+      "confidence": "low"
+    },
+    "size": {
+      "answer": "Not measurable from public data. FMCSA estimated 429 brokers a year with a bond drawdown [s9], which counts non-payment and not identity misuse. Its report to Congress says it lacks data on the safety effect of double brokering [s15].",
+      "confidence": "low"
+    },
+    "failure": {
+      "answer": "Platforms open a fast free dispute path, factors keep charging losses back, or brokers ignore outside evidence.",
+      "confidence": "high"
+    }
+  },
+  "risks": [
+    {
+      "risk": "The service could be used to clean up a dishonest carrier. A wrong clearance would harm brokers and shippers.",
+      "severity": "high",
+      "mitigation": "State only facts tied to a named load and time, keep the source files, and refuse to certify general honesty."
+    },
+    {
+      "risk": "Platforms do not recognise the file. Highway says brokers make their own decisions [s3], so a carrier may have to persuade both.",
+      "severity": "high",
+      "mitigation": "Agree the evidence format with one platform and five brokers before building anything."
+    },
+    {
+      "risk": "Typical claims are too small. FMCSA's average is about $1,900 [s9].",
+      "severity": "high",
+      "mitigation": "Sell to repeat buyers at a flat fee and leave collections to existing firms."
+    },
+    {
+      "risk": "A new federal record rule could make truck-level proof ordinary, or a final rule could drop it [s13].",
+      "severity": "medium",
+      "mitigation": "Use the proposed fields as the format, but do not depend on adoption."
+    },
+    {
+      "risk": "Advising on defamation, bond claims or shipper liability may be legal work.",
+      "severity": "medium",
+      "mitigation": "Limit the service to evidence and refer legal questions to transport lawyers."
+    }
+  ],
+  "killCriteria": [
+    "Fewer than 3 of 15 factors would pay $150 or more for a file on a disputed load.",
+    "Major platforms show that wrongly flagged carriers are normally cleared within two working days.",
+    "In 20 real cases, position and bill-of-lading evidence changes the broker's decision in fewer than 5.",
+    "The closest existing firm says most of its cases need litigation, not evidence."
+  ],
+  "nextTests": [
+    "Interview 15 carriers that were impersonated or flagged. Record dates for discovery, flag, correction and first new load.",
+    "Ask 10 factors how many invoices they charged back for fraud in 2026 and who did the investigation.",
+    "Ask three vetting platforms for their written dispute steps, evidence list and median time to correct.",
+    "Build 10 evidence files by hand and see whether brokers restore the carrier.",
+    "Read the 2024 and 2026 docket comments for accounts from carriers hired by an impostor."
+  ],
+  "purchasingEvidence": [],
+  "openQuestions": [
+    "How long does recovery take? No agency, platform or association page read gives a figure.",
+    "How often are honest carriers flagged? No platform publishes a corrected-alert count that we found.",
+    "Does a carrier hired by an impostor count as a party with a right to the real broker's record [s14]? The rule text read does not settle it.",
+    "Can a broker lawfully hold back pay on unrelated loads after an impostor theft? The 62-load dispute raises the question [s16], but its terms could not be read.",
+    "How do factors divide fraud losses with small clients in signed contracts?",
+    "Was the disputed Highway alert corrected, and when? The opinion does not say [s1]."
+  ],
+  "coverage": {
+    "investigated": [
+      "Texas appeal opinion and state supreme court docket summary",
+      "FMCSA fraud guidance, report to Congress, bond rule and January 2026 rule text",
+      "December 2026 supplemental proposal on broker records",
+      "OOIDA filings, interpleader list and Land Line reports",
+      "FBI public service announcement on cargo theft",
+      "FreightWaves reporting on Motus, identity theft, collections and vetting",
+      "Vendor pages and published prices for carriers",
+      "Factoring guide and one collector's published contract"
+    ],
+    "unavailable": [
+      "Overdrive and CCJ (403): owner-operator fraud survey, onboarding complaints, FreightGuard removal service, bankrupt-broker guides and coverage of the 62-load dispute",
+      "Full FreightWaves article on the 62-load dispute (404)",
+      "OOIDA Senate testimony on the Commerce Committee site (403)",
+      "The Trucker and The Truckers Report forum (403), so forum accounts are missing",
+      "LoadWrap's critique of Highway (403)",
+      "Individual comments on regulations.gov (not opened; agency and OOIDA documents were used)",
+      "Court record for a reported $458,000 award over a FreightGuard report; only a reposted newsletter was opened, so it is not used as evidence",
+      "Trial court file in the Highway case and any record of when its alert was removed",
+      "NMFTA's verified SCAC programme (403)",
+      "Transportation Recovery (blocked) and Baxter Bailey (page gave almost no text)",
+      "Not profiled: Carrier Assure, RMIS, MyCarrierPortal, Carrier411, Truckstop, J.J. Keller authority monitoring"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Highway App, Inc. v. KenDann Transport, No. 05-25-00789-CV (memorandum opinion)",
+      "publisher": "Texas Fifth Court of Appeals, hosted by CaseMine",
+      "url": "https://www.casemine.com/judgement/us/69d7d1755120517b0cca77a7",
+      "kind": "primary",
+      "publishedOn": "2026-03-23",
+      "accessedOn": "2026-12-29",
+      "observation": "The opinion describes a vetting platform placing one identity alert on every carrier that had ever used a shared Wyoming street address. It counts the carriers and the prior complaints among them, and repeats the carrier's claim that three customers left and it closed.",
+      "establishes": "How an address-wide alert was made, how many carriers it covered, and that the platform lost its bid for early dismissal.",
+      "doesNotEstablish": "That the alert was false or caused the closure. The court did not decide truth, and the losses are the carrier's allegations.",
+      "confidence": "high",
+      "anchors": [
+        "674",
+        "Suite 4601",
+        "J.B. Hunt",
+        "matter of public concern"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "Case 26-0803 docket summary",
+      "publisher": "SCOTXblog",
+      "url": "https://data.scotxblog.com/scotx/no/26-0803",
+      "kind": "analysis",
+      "publishedOn": "2026-12",
+      "accessedOn": "2026-12-29",
+      "observation": "The platform asked the Texas Supreme Court to review the ruling in September 2026. A response was filed in November and a reply is due on 31 December.",
+      "establishes": "That the case is still open.",
+      "doesNotEstablish": "Whether review will be granted.",
+      "confidence": "high",
+      "anchors": [
+        "26-0803",
+        "September 09, 2026",
+        "2026-12-31"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "Highway for Carriers",
+      "publisher": "Highway",
+      "url": "https://highway.com/highway-for-carriers",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The carrier product costs nothing and includes notices when federal contact details change. The FAQ says the company neither approves nor rejects carriers.",
+      "establishes": "That the obvious monitoring product is free from the market's own vetting platform, and how the platform describes its role.",
+      "doesNotEstablish": "How an alert is contested or how long removal takes; the page does not say.",
+      "confidence": "high",
+      "anchors": [
+        "at no cost",
+        "Real-time FMCSA change alerts",
+        "approve or reject carriers"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "Carrier Management: Highway Integration",
+      "publisher": "Shipwell help centre",
+      "url": "https://intercom.help/shipwell/en/articles/11063582-carrier-management-highway-integration",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The guide maps a changed Highway rule result, with an identity alert as its example, to an automatic do-not-use status in the broker's transport system.",
+      "establishes": "That an alert can travel into a separate system and change a carrier's status without a person deciding.",
+      "doesNotEstablish": "Whether clearing the alert restores the status everywhere, or how many brokers use this set-up.",
+      "confidence": "high",
+      "anchors": [
+        "Identity Alert",
+        "Do Not Use"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s5",
+      "title": "Broker and Carrier Fraud and Identity Theft",
+      "publisher": "FMCSA",
+      "url": "https://www.fmcsa.dot.gov/mission/help/broker-and-carrier-fraud-and-identity-theft",
+      "kind": "primary",
+      "publishedOn": "2025-04-07",
+      "accessedOn": "2026-12-29",
+      "observation": "The agency lists who a victim should contact: its call centre, the inspector general, the FBI, police, insurers, load boards and factors. It gives no time limit or single case owner.",
+      "establishes": "That federal guidance hands the coordination to the victim.",
+      "doesNotEstablish": "How quickly any of those bodies acts.",
+      "confidence": "high",
+      "anchors": [
+        "1-800-832-5660",
+        "factoring companies",
+        "Company Snapshot"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "Truckers targeted in scam that hijacks DOT numbers",
+      "publisher": "Land Line (OOIDA)",
+      "url": "https://landline.media/truckers-targeted-in-scam-that-hijacks-dot-numbers/",
+      "kind": "practitioner",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A licensing supervisor at the owner-operators' association reports several calls about a new hijacking method that followed a federal identity check, and warns that some victims do not recover.",
+      "establishes": "That recovery is seen as hard by staff who take these calls, and that an added licence check was itself abused.",
+      "doesNotEstablish": "A recovery rate or a typical duration.",
+      "confidence": "medium",
+      "anchors": [
+        "Minardi",
+        "never recover",
+        "MCS-150"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "Truckers deal with fallout after fraudsters steal DOT numbers",
+      "publisher": "FreightWaves",
+      "url": "https://freightwaves.com/news/truckers-deal-with-fallout-after-fraudsters-steal-dot-numbers",
+      "kind": "press",
+      "publishedOn": "2023-08-03",
+      "accessedOn": "2026-12-29",
+      "observation": "A couple who own a New Jersey carrier found its identity had been used to post loads. The owners contacted the agency, brokers, customers, insurer and police, and said loyal customers kept them in business.",
+      "establishes": "A first-hand account of the work after identity theft and what limited the damage.",
+      "doesNotEstablish": "Hours, cost, or how typical the case is.",
+      "confidence": "medium",
+      "anchors": [
+        "Murphy",
+        "August 03, 2023",
+        "MCS-150"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s8",
+      "title": "Broker bond interpleaders filed in federal court (attachment to OOIDA comments, FMCSA-2016-0102)",
+      "publisher": "OOIDA, hosted by Land Line",
+      "url": "https://landline.media/wp-content/uploads/2023/03/FMCSA-2016-0102-0069_attachment_1-Broker-and-Freight-Forwarder-Financial-Responsibility-NPRM-Interpleaders-Filed-in-Federal-Co.pdf",
+      "kind": "primary",
+      "publishedOn": "2023-03",
+      "accessedOn": "2026-12-29",
+      "observation": "Ten court filings are listed with claim counts, claim totals and the share each dollar of claim would receive. One appears twice as an original and a later case.",
+      "establishes": "What bond recovery looks like when a failed broker's claims exceed the bond: 3 to 43 cents on the dollar in these cases.",
+      "doesNotEstablish": "A typical outcome for all bond claims. OOIDA chose cases that exceeded the bond, and one filing date is plainly a typing error.",
+      "confidence": "medium",
+      "anchors": [
+        "$2,745,523.59",
+        "646",
+        "$0.03",
+        "$0.43"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s9",
+      "title": "Broker and Freight Forwarder Financial Responsibility, final rule",
+      "publisher": "Federal Register, via GovInfo",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2023-11-16/html/2023-25312.htm",
+      "kind": "primary",
+      "publishedOn": "2023-11-16",
+      "accessedOn": "2026-12-29",
+      "observation": "The agency estimates how many brokers see a drawdown each year, the average claim and the share whose claims may pass the bond. It also records that a carrier who hauls a double-brokered load often goes unpaid because the first carrier was paid.",
+      "establishes": "The size of a bond claim and the agency's own estimate of how often bonds run out.",
+      "doesNotEstablish": "Losses to double brokering, which the agency says it cannot quantify in benefits.",
+      "confidence": "high",
+      "anchors": [
+        "1.3 percent",
+        "$1,900",
+        "18 percent",
+        "double-brokering"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s10",
+      "title": "49 CFR 387.307, Property broker surety bond or trust fund",
+      "publisher": "eCFR",
+      "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-387/subpart-C/section-387.307",
+      "kind": "primary",
+      "publishedOn": "2026-01-16",
+      "accessedOn": "2026-12-29",
+      "observation": "The bond pays carriers when the broker fails to carry out its own contracts. New suspension triggers and a seven-business-day response period took effect in January 2026.",
+      "establishes": "What the bond covers and what changed.",
+      "doesNotEstablish": "How sureties treat a carrier hired by an impostor.",
+      "confidence": "high",
+      "anchors": [
+        "January 16, 2026",
+        "$75,000",
+        "7 business days"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s11",
+      "title": "BMC-84 and BMC-85 frequently asked questions",
+      "publisher": "PFA Transportation Insurance and Surety Services",
+      "url": "https://pfaprotects.com/?p=325",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A bond and trust administrator says most claim inquiries are settled by the broker once told of the claim. It treats a claim without proof of a broker-carrier contract as invalid.",
+      "establishes": "How one administrator screens claims, and that a claim can work as pressure on a live broker.",
+      "doesNotEstablish": "An independently checked payout rate; the 95% is the administrator's own figure.",
+      "confidence": "medium",
+      "anchors": [
+        "95%",
+        "legal liability",
+        "60 days"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s12",
+      "title": "Impersonation Attacks Are Here To Stay",
+      "publisher": "FreightWaves",
+      "url": "https://www.freightwaves.com/news/impersonation-attacks-are-here-to-stay",
+      "kind": "practitioner",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "An industry contributor explains that an impersonated broker does not owe the carrier who hauled the load, and that claims against the shipper usually need an experienced collector or lawyer.",
+      "establishes": "How practitioners see liability after impersonation.",
+      "doesNotEstablish": "Settled law. The article's regulatory citation looks wrong and was not relied on.",
+      "confidence": "medium",
+      "anchors": [
+        "no liability",
+        "impersonated carrier",
+        "collections agents"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s13",
+      "title": "Transparency in Property Broker Transactions, supplemental proposed rule",
+      "publisher": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25048/transparency-in-property-broker-transactions",
+      "kind": "primary",
+      "publishedOn": "2026-12-10",
+      "accessedOn": "2026-12-29",
+      "observation": "The proposal would have brokers record the DOT number, VIN and plate for the truck that collects and any later truck, and answer record requests in five business days. It does not ban contract waivers.",
+      "establishes": "The proposed record that could show who really hauled a load, the comment deadline, and the waiver gap.",
+      "doesNotEstablish": "That the rule will be adopted, or that a carrier hired by an impostor would count as a party entitled to the record.",
+      "confidence": "high",
+      "anchors": [
+        "February 8, 2027",
+        "five business days",
+        "carrier impersonation",
+        "FMCSA-2023-0257"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s14",
+      "title": "49 CFR 371.3, Records to be kept by brokers",
+      "publisher": "eCFR",
+      "url": "https://www.ecfr.gov/current/title-49/section-371.3",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Brokers must already keep the names of the consignor and originating carrier and the payment date for three years. Each party to the transaction may review the record.",
+      "establishes": "The record right that exists today.",
+      "doesNotEstablish": "Any duty to record the truck, or a deadline for producing the record.",
+      "confidence": "high",
+      "anchors": [
+        "371.3",
+        "originating motor carrier",
+        "three years"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s15",
+      "title": "Unlawful Brokerage Activities: Report to Congress",
+      "publisher": "FMCSA",
+      "url": "https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/2024-07/Unlawful%20Brokerage%20Activities%20Report%20to%20Congress%20Final%20July%202024.pdf",
+      "kind": "primary",
+      "publishedOn": "2024-07",
+      "accessedOn": "2026-12-29",
+      "observation": "The agency tells Congress it lacks data on the safety effect of double brokering and that a 2019 decision ended its ability to assess civil penalties itself for unauthorised brokerage.",
+      "establishes": "Weak federal measurement and enforcement.",
+      "doesNotEstablish": "That double brokering is rare. The data gap described is about safety impact.",
+      "confidence": "high",
+      "anchors": [
+        "Riojas",
+        "lacks data",
+        "approximately 20 NOCs"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s16",
+      "title": "How a Carrier Lost Payment on 62 Loads After an Impostor Theft (discussion post)",
+      "publisher": "FreightWaves Forum",
+      "url": "https://forum.freightwaves.com/t/how-a-carrier-lost-payment-on-62-loads-after-an-impostor-theft-and-why-the-industry-should-pay-attention/7440",
+      "kind": "press",
+      "publishedOn": "2025-12-23",
+      "accessedOn": "2026-12-29",
+      "observation": "The opening of the article says a dispute over 62 loads began in early 2025 with someone posing as the carrier. The full article link returned an error.",
+      "establishes": "That payment for work already done can be drawn into a dispute about an impostor.",
+      "doesNotEstablish": "The amounts, contract terms, broker's side or outcome, none of which could be opened.",
+      "confidence": "low",
+      "anchors": [
+        "62 Loads",
+        "early 2025",
+        "impostor"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s17",
+      "title": "Compromised communications linked to 40% of stolen loads in Highway fraud report",
+      "publisher": "FreightWaves",
+      "url": "https://www.freightwaves.com/news/compromised-communications-linked-to-40-of-stolen-loads-in-highway-fraud-report",
+      "kind": "press",
+      "publishedOn": "2026-11-07",
+      "accessedOn": "2026-12-29",
+      "observation": "The article reports platform counts of unauthorised contact changes and shared identifiers, and notes the platform's own caution that shared records can be innocent.",
+      "establishes": "The volume of suspicious record changes seen by one platform in a quarter.",
+      "doesNotEstablish": "How many distinct legitimate carriers were hit. The counts are the vendor's and lack a network-wide base.",
+      "confidence": "medium",
+      "anchors": [
+        "15,491",
+        "40.2%",
+        "22,020"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s18",
+      "title": "Cyber-Enabled Strategic Cargo Theft Surging, I-043026-PSA",
+      "publisher": "FBI Internet Crime Complaint Center",
+      "url": "https://www.ic3.gov/PSA/2026/PSA260430",
+      "kind": "primary",
+      "publishedOn": "2026-04-30",
+      "accessedOn": "2026-12-29",
+      "observation": "The FBI warns that a compromised carrier may learn of it only when brokers ring about missing loads, and advises keeping photos of drivers, plates and truck numbers.",
+      "establishes": "That legitimate carriers are used as cover, that discovery is late, and what evidence investigators value.",
+      "doesNotEstablish": "Losses to carriers. The dollar figures are cargo value.",
+      "confidence": "high",
+      "anchors": [
+        "I-043026-PSA",
+        "$273,990",
+        "may not realize they are compromised"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s19",
+      "title": "Users Are Not Holding Back on FMCSA's New MOTUS System",
+      "publisher": "FreightWaves",
+      "url": "https://www.freightwaves.com/news/one-of-the-worst-software-releases-ive-ever-witnessed-users-are-not-holding-back-on-fmcsas-new-motus-system",
+      "kind": "press",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The article describes carriers locked out of the new registration system, returned letters, and waits of a week or more for a mailed PIN or a paper filing.",
+      "establishes": "Delays in regaining control of a federal record during the 2026 changeover.",
+      "doesNotEstablish": "Current waiting times; it describes the first weeks after launch.",
+      "confidence": "medium",
+      "anchors": [
+        "396,000",
+        "seven-to-ten-day",
+        "May 14, 2026"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s20",
+      "title": "FMCSA's Elison: 'weeks' away from fixing Motus user experience",
+      "publisher": "FreightWaves",
+      "url": "https://www.freightwaves.com/news/fmcsas-elison-weeks-away-from-fixing-motus-user-experience",
+      "kind": "press",
+      "publishedOn": "2026-10-01",
+      "accessedOn": "2026-12-29",
+      "observation": "A senior official said the system was not working in the weeks after launch and that back-end repairs would continue for some time.",
+      "establishes": "That the agency itself acknowledged the failure months later.",
+      "doesNotEstablish": "The state of the system at the end of December 2026.",
+      "confidence": "high",
+      "anchors": [
+        "October 01, 2026",
+        "May 14",
+        "September 10"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s21",
+      "title": "Non-Recourse Factoring guide",
+      "publisher": "FreightWaves Checkpoint",
+      "url": "https://www.freightwaves.com/checkpoint/non-recourse-factoring/",
+      "kind": "analysis",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The guide puts fraud, disputes and offsets on the carrier's side even when factoring is called non-recourse, and names double brokering.",
+      "establishes": "That the common form of non-recourse factoring covers a failed debtor, not a fraud.",
+      "doesNotEstablish": "Any one factor's contract. Terms differ.",
+      "confidence": "medium",
+      "anchors": [
+        "double brokering",
+        "Offsets",
+        "Fraud or misrepresentation"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s22",
+      "title": "Transportation collections as brokers go bankrupt",
+      "publisher": "FreightWaves",
+      "url": "https://www.freightwaves.com/news/as-brokers-go-bankrupt-transportation-collections-has-become-about-more-than-just-getting-paid",
+      "kind": "practitioner",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A freight collector says carriers wait too long, names the bill of lading as the key paper, and says log records and driver statements can become evidence. Factors commonly charge invoices back at about 90 days.",
+      "establishes": "What a recovery file contains and when the work starts.",
+      "doesNotEstablish": "Success rates or fees. The speaker sells collections.",
+      "confidence": "medium",
+      "anchors": [
+        "bill of lading",
+        "90 days",
+        "double-payment liability"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s23",
+      "title": "Collection Agreement and Assignment Form",
+      "publisher": "Freight Debt Recovery Services, on Jotform",
+      "url": "https://form.jotform.com/231771786717468",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A freight debt collector publishes a no-recovery-no-fee contract with a percentage fee and a flat fee for small claims.",
+      "establishes": "One real published price for freight collection.",
+      "doesNotEstablish": "US market rates. The firm serves the wider freight trade and is not a US trucking specialist.",
+      "confidence": "medium",
+      "anchors": [
+        "20%",
+        "USD200",
+        "USD1,000"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s24",
+      "title": "DAT One load board pricing",
+      "publisher": "DAT Freight & Analytics",
+      "url": "https://dat.com/pricing/",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Carrier plans run from $59 to $339 a month. The three upper tiers include help with late payments and an account credit.",
+      "establishes": "Published prices and the small size of the payment benefit.",
+      "doesNotEstablish": "Whether the credit applies when an impostor hired the carrier.",
+      "confidence": "high",
+      "anchors": [
+        "DAT Assurance Payment Support",
+        "$250 credit",
+        "339"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s25",
+      "title": "Carrier Defender",
+      "publisher": "Carrier Defender LLC",
+      "url": "https://carrierdefender.com",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A small firm working with a law practice offers reputation defence, advice and litigation referral to carriers. It shows no price.",
+      "establishes": "That someone already sells help with false reports.",
+      "doesNotEstablish": "Customers, results or fees.",
+      "confidence": "high",
+      "anchors": [
+        "Online Reputation Defense",
+        "We defend carriers"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s26",
+      "title": "FreightValidate",
+      "publisher": "FreightValidate",
+      "url": "https://freightvalidate.com",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The service sells detailed due-diligence reports on carriers and brokers, priced by the buyer's revenue.",
+      "establishes": "A published entry price and the focus on documenting the buyer's checks.",
+      "doesNotEstablish": "Any service for repairing a victim's record.",
+      "confidence": "high",
+      "anchors": [
+        "As low as $250/month",
+        "$2,500/year"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s27",
+      "title": "15 U.S.C. 1681i, Procedure in case of disputed accuracy",
+      "publisher": "Cornell Legal Information Institute",
+      "url": "https://www.law.cornell.edu/uscode/text/15/1681i",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Credit reporting agencies must investigate a consumer's dispute without charge, normally within 30 days, or delete the item.",
+      "establishes": "A working model of a dispute right with a deadline.",
+      "doesNotEstablish": "That it applies to trucking companies or vetting platforms. We found no source saying so.",
+      "confidence": "high",
+      "anchors": [
+        "30-day period",
+        "reasonable reinvestigation"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s28",
+      "title": "OOIDA urges federal action to protect small carriers from freight fraud",
+      "publisher": "Land Line (OOIDA)",
+      "url": "https://landline.media/ooida-urges-federal-action-to-protect-small-carriers-from-freight-fraud/",
+      "kind": "practitioner",
+      "publishedOn": "2025-11-03",
+      "accessedOn": "2026-12-29",
+      "observation": "The association told the transport department that several members lost their businesses after one fraud, and called the federal complaint database ineffective for carriers.",
+      "establishes": "That the main small-trucker association reports business-ending losses.",
+      "doesNotEstablish": "A count, or how much was double brokering rather than cargo theft.",
+      "confidence": "medium",
+      "anchors": [
+        "November 03, 2025",
+        "ineffective tool for motor carriers",
+        "most vulnerable to fraud"
+      ],
+      "problemEvidence": true
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-12-29",
+      "entry": "First version. Dropped identity monitoring because it is free to carriers, and bond-claim filing because typical failed-broker recoveries are too small. What remains is a narrow evidence and correction service with no confirmed buyer."
+    }
+  ]
+}

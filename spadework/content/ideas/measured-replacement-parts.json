@@ -1,0 +1,266 @@
+{
+  "slug": "measured-replacement-parts",
+  "title": "Replacement parts from a scan, checked against real measurements before the full print",
+  "oneLine": "AI can now turn a 3D scan into editable part drawings, but a part that looks right may still not fit. Build the missing step: ask for a few caliper measurements, print a small test piece, and only then print the part.",
+  "field": "Robots and sensing",
+  "researchedOn": "2026-12-29",
+  "horizon": "soon",
+  "horizonReason": "The scan-to-drawing models are public, and the EU repair rules took effect in July 2026 [s1][s2]. What is missing is proof on real broken parts, because the leading model was trained and tested mainly on simulated scans [s1].",
+  "kind": "project",
+  "whatChanged": "CADReasoner, revised in October 2026, turns a scan into a short program that draws the part and then corrects its own errors over several rounds [s1]. Its code is open under the Apache 2.0 licence [s3]. Separately, from 31 July 2026 EU makers of listed goods, such as washing machines and phones, may not block certain 3D-printed spare parts that meet safety and legal rules [s2].",
+  "crowded": "Turning a photo into a printable 3D shape is crowded. Meshy's tool already offers this and mentions replacement parts, but a July 2026 article says its sizes are not exact and that tight-fitting parts are better drawn in CAD, the software used for engineering drawings [s4]. Libraries of downloadable parts are also well covered.",
+  "angle": "Compete on fit, not on shape. In a TU Delft study of 45 student attempts at 3D-printed repairs, 33% succeeded, 38% failed and the rest were unclear; getting the fit and tolerance wrong was one of the two steps most tied to failure [s5]. A 2026 test of more than ten leading AI models found they often get the rough outer shape but miss fine structure and engineering details [s6]. So the tool should find the few dimensions that decide the fit, ask the person to measure them, and print a thin test slice of the joining surface first.",
+  "hardPart": "The tool must work out which surfaces matter when the part is broken, worn or missing a piece. It must also allow for each printer's own error and for plastic that bends. Knowing when to refuse matters as much: brakes, mains electrical parts, gas fittings, pressure parts and anything touching food should be off limits in a first version.",
+  "firstBuild": {
+    "what": "Pick 20 small, unbroken plastic parts that are not safety-critical, such as knobs, clips, feet and battery covers. The product itself is then the fit test. For each part, make one version from a scan or photos alone using the open CADReasoner code [s3], and one where 3 to 6 caliper measurements fix the key dimensions in the CadQuery drawing program. Print a thin slice of the joining surface for the second version before printing it in full. Log every attempt, including failures.",
+    "effort": "Estimate: 5 to 7 weeks part-time, much of it measuring and printing.",
+    "needs": [
+      "A desktop 3D printer, or a local print shop or makerspace",
+      "Digital calipers",
+      "A phone for photos, or access to a 3D scanner",
+      "A computer with a graphics card, or a rented one; the project page does not state how much memory is needed [s3]",
+      "CadQuery, a free Python library for drawing parts in code"
+    ],
+    "doneWhen": "All 20 parts are logged with fit or no fit, number of prints and working time, and the measured version fits in at least 14 of 20 parts within two test prints. For comparison, the three detailed repairs in the TU Delft paper took 4 to 7 rounds and 20 to 35 hours each [s5]. The target is ours."
+  },
+  "whoCares": "Repair cafés, small repair shops and households with an old appliance whose part is no longer sold. In India, a 2026 consumer report covering 498 people in five cities listed high cost, delay and poor access to genuine parts among repair problems, and the government's repair portal had blanks for some parts details [s7]. The aim is a cheap plastic part instead of a new appliance, so poorer users should reach it through a repair shop and not need a printer.",
+  "whoPays": "We found no one paying for this step. Repair shops and print shops could pay per part that fits, but nobody was asked. For low-income households the tool should be free, with the shop charging only its usual fee.",
+  "alreadyThere": [
+    {
+      "name": "CADReasoner",
+      "note": "Open scan-to-drawing model with 27 stars and 14 commits when opened [s3]. It measures closeness of shape, not whether a printed part fits [s1]."
+    },
+    {
+      "name": "cadrille",
+      "note": "An earlier open model for the same job, from points, pictures or text. Its page showed 201 stars and an Apache 2.0 licence [s8]."
+    },
+    {
+      "name": "Meshy 3D Agent",
+      "note": "A commercial tool that turns photos or prompts into printable shapes, aimed at makers and hobbyists [s4]."
+    }
+  ],
+  "kills": [
+    "Most parts are a poor match for home printing. A TU Delft thesis estimates only 8% to 29% of plastic spare parts seen at repair cafés suit it today [s9].",
+    "A skilled person with calipers and ordinary drawing software is just as quick.",
+    "A printed part injures someone, or a maker claims design rights over a copied shape. Rules differ by country."
+  ],
+  "watch": [
+    "A public test set of real scanned parts with fit results, which would show whether the models are ready",
+    "How EU countries apply the 3D-printed parts rule in practice",
+    "The Open Repair Alliance data, which held 416,282 records of electrical repairs in its October 2026 release [s10]"
+  ],
+  "skills": [
+    "Python and CadQuery",
+    "3D printing",
+    "Careful measurement",
+    "Running open AI models",
+    "Simple product design"
+  ],
+  "difficulty": "weeks",
+  "confidence": {
+    "level": "medium",
+    "reason": "The fit problem is measured in one careful but student-based study [s5], and the model limits are documented by researchers [s1][s6]. That measurements plus a test slice will fix it is our hypothesis, and no buyer was found."
+  },
+  "notChecked": [
+    "The directive's own text would not load on EUR-Lex, so the rule is taken from the Irish government's summary.",
+    "Backflip and NoviVision, two commercial tools that turn scans or photos into CAD, were not examined.",
+    "Design-right and patent limits on copying parts, in the EU or India.",
+    "The Toxics Link report itself; its findings are cited from a press article.",
+    "Whether CADReasoner runs on an ordinary home graphics card."
+  ],
+  "reviewBy": "2027-06-30",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "CADReasoner: Iterative Program Editing for CAD Reverse Engineering",
+      "publisher": "Kabisov and others, arXiv",
+      "url": "https://arxiv.org/pdf/2603.29847",
+      "kind": "academic",
+      "publishedOn": "2026-10-06",
+      "accessedOn": "2026-12-29",
+      "observation": "Turns scans into runnable CadQuery programs and edits them over several rounds. The authors simulate scan flaws for training and testing, and score results by closeness of shape and overlap.",
+      "establishes": "Open scan-to-drawing models are improving, and their main tests use simulated scans.",
+      "doesNotEstablish": "It does not test whether printed parts fit a real product.",
+      "confidence": "high",
+      "anchors": [
+        "2603.29847",
+        "CadQuery",
+        "scan-simulation",
+        "Fusion"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s2",
+      "title": "Right to Repair Directive",
+      "publisher": "Department of Enterprise, Ireland",
+      "url": "https://enterprise.gov.ie/en/what-we-do/the-business-environment/right-to-repair-directive/",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Lists the goods covered and says makers may not prevent the use of certain 3D-printed parts that meet safety and legal requirements. It covers listed goods bought after 31 July 2026, and some bought earlier.",
+      "establishes": "EU rules now limit blocking of compliant 3D-printed parts for listed goods.",
+      "doesNotEstablish": "It does not give the directive's exact wording, or say who is liable for a poor part.",
+      "confidence": "high",
+      "anchors": [
+        "31 July 2026",
+        "3D-printed spare parts",
+        "Annex II"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "kulibinai/CADReasoner",
+      "publisher": "GitHub",
+      "url": "https://github.com/kulibinai/CADReasoner",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Code to train and run the model, including the scan-simulation scripts. Apache 2.0 licence, 27 stars and 14 commits when opened. It points to a Docker setup.",
+      "establishes": "The model can be tried without buying anything from its authors.",
+      "doesNotEstablish": "It does not state the graphics memory needed or report results on real broken parts.",
+      "confidence": "high",
+      "anchors": [
+        "Apache-2.0",
+        "CADReasoner",
+        "14 Commits",
+        "Docker"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "Meshy's 3D Agent",
+      "publisher": "3Dnatives",
+      "url": "https://www.3dnatives.com/en/meshys-3d-agent-21072026/",
+      "kind": "press",
+      "publishedOn": "2026-07-21",
+      "accessedOn": "2026-12-29",
+      "observation": "Describes a tool that makes printable shapes from photos or prompts, with replacement parts among the uses. It says generated sizes are not exact and that tight-fitting parts are better handled in CAD.",
+      "establishes": "The photo-to-shape market is active and has a known accuracy limit.",
+      "doesNotEstablish": "It reports no measured error and reads partly like a product introduction.",
+      "confidence": "medium",
+      "anchors": [
+        "replacement parts",
+        "tight tolerances",
+        "1 mm"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s5",
+      "title": "3D Printing for Repair: An Approach for Enhancing Repair",
+      "publisher": "TU Delft, published in Sustainability",
+      "url": "https://repository.tudelft.nl/file/File_ddb67936-5072-41f8-b57e-122d31d1948d",
+      "kind": "academic",
+      "publishedOn": "2023",
+      "accessedOn": "2026-12-29",
+      "observation": "Of 45 student repair cases, 15 succeeded, 17 failed and 13 were unclear. Defining fit and tolerance, and identifying performance needs, had the most influence. Three separate detailed repairs took 4, 5 and 7 rounds.",
+      "establishes": "Fit is a leading reason that printed repairs succeed or fail.",
+      "doesNotEstablish": "The participants were university students in a course, and it predates the current AI tools.",
+      "confidence": "high",
+      "anchors": [
+        "17; 38%",
+        "15; 33%",
+        "45 cases",
+        "35 h"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "BenchCAD: A Comprehensive, Industry-Standard Benchmark for Programmatic CAD",
+      "publisher": "University of Virginia and others, arXiv",
+      "url": "https://arxiv.org/pdf/2605.10865",
+      "kind": "academic",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "Tests more than ten leading models on 17,900 parts from 106 families. Models often recover the outer shape but miss fine structure and get design values wrong.",
+      "establishes": "Looking right and being dimensionally right are different things for current models.",
+      "doesNotEstablish": "It uses computer-made parts, not scans of broken ones.",
+      "confidence": "high",
+      "anchors": [
+        "17,900",
+        "106",
+        "2605.10865"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "India's repair gap: a portal, but how easy is the repair?",
+      "publisher": "Digit",
+      "url": "https://www.digit.in/features/home-appliances/indias-repair-gap-a-portal-but-how-easy-is-the-repair.html",
+      "kind": "press",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports blanks in the national repair portal and cites a Toxics Link study of 498 consumers in five cities that found high costs, delays and limited access to genuine parts.",
+      "establishes": "Access to spare parts is a reported repair problem in urban India.",
+      "doesNotEstablish": "It does not say how many of those parts are plastic or printable.",
+      "confidence": "medium",
+      "anchors": [
+        "498 consumers",
+        "Toxics Link",
+        "Right to Repair India"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s8",
+      "title": "col14m/cadrille",
+      "publisher": "GitHub",
+      "url": "https://github.com/col14m/cadrille",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Open code for a model that rebuilds part drawings from several kinds of input. Apache 2.0 licence, 201 stars and 4 open issues when opened.",
+      "establishes": "At least two open models exist for this job.",
+      "doesNotEstablish": "It does not show performance on worn or broken parts.",
+      "confidence": "high",
+      "anchors": [
+        "cadrille",
+        "Apache-2.0",
+        "cadquery"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s9",
+      "title": "3D printing for repair: design tools and methods for printed spare parts",
+      "publisher": "TU Delft Repository, A.A. van Oudheusden",
+      "url": "https://repository.tudelft.nl/record/uuid:4c97094c-8d97-4ae7-9ccd-8978aef0471a",
+      "kind": "academic",
+      "publishedOn": "2025",
+      "accessedOn": "2026-12-29",
+      "observation": "A doctoral thesis that reviewed repair café records and estimated that 8% to 29% of plastic spare parts currently suit 3D printing.",
+      "establishes": "Most plastic parts are not yet suitable, which caps the idea.",
+      "doesNotEstablish": "The range is wide and rests on repair café records, not on all repairs.",
+      "confidence": "high",
+      "anchors": [
+        "8-29%",
+        "978-94-6522-701-6"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s10",
+      "title": "Download the Open Repair Alliance dataset",
+      "publisher": "Open Repair Alliance",
+      "url": "https://openrepair.org/open-data/downloads/",
+      "kind": "primary",
+      "publishedOn": "2026-10",
+      "accessedOn": "2026-12-29",
+      "observation": "Offers 416,282 rows of electrical repair attempts and 203,591 rows of other repairs, updated in October 2026, under a CC BY-SA 4.0 licence.",
+      "establishes": "There is a large open record of community repair attempts to study.",
+      "doesNotEstablish": "The page does not say how many failed for want of a part.",
+      "confidence": "high",
+      "anchors": [
+        "416,282",
+        "CC BY-SA 4.0",
+        "ORDS v0.3"
+      ],
+      "problemEvidence": false
+    }
+  ]
+}

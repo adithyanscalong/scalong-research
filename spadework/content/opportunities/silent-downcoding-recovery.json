@@ -1,0 +1,853 @@
+{
+  "slug": "silent-downcoding-recovery",
+  "title": "Downcoding recovery: finding the cut is already cheap, getting off the payer's list is not",
+  "oneLine": "Insurers pay level 4 and 5 office visits one level lower and mark them paid. Spotting this now costs $49 a month or comes with the practice system; the unsolved part is choosing, filing and winning enough disputes to be released from the payer's program.",
+  "sectors": [
+    "Healthcare",
+    "Revenue cycle management",
+    "Insurance"
+  ],
+  "regions": [
+    "United States"
+  ],
+  "status": "deeply-researched",
+  "statusReason": "Problem, payer rules, law, competitors, unit economics and precedents were investigated in primary documents where reachable. The original wedge (detection plus contingency appeals) did not survive; a narrower one is untested with buyers.",
+  "confidence": {
+    "level": "low",
+    "reason": "High confidence that the practice exists and hides from denial reports. Low confidence that a standalone company can win: detection is commoditised, contingency margins look thin on our arithmetic, and state rules are moving against automatic downcoding."
+  },
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-03-31",
+  "reviewTrigger": "A ruling on dismissal in the OrthoLoneStar case, publication of what California plans filed with the state regulator, a federal downcoding bill, or Tebra or another small-practice system shipping downcode alerts.",
+  "problem": {
+    "summary": "Several large insurers lower the level of an office-visit claim using claim data, pay the lower amount, and leave the practice to send records if it objects [s2][s9][s3]. The Illinois medical society found 72% of surveyed physicians had met this in their practice, and only 16% said the remittance usually or always reveals it [s1].",
+    "visibleSymptom": "A level 4 visit worth about $170 arrives paid at about $125, with no denial to work [s4]. One Chicago practice counted 2,400 reduced claims in a single month [s5].",
+    "rootCause": "The payer moves the cost of proof to the practice. Cigna states that it pays the lower code promptly instead of asking for notes first [s2], and billing teams measured on unpaid balances have no reason to look at a claim that already closed [s6]."
+  },
+  "workflow": {
+    "performs": "Billers in the practice or at an outside billing company. One 70-provider Ohio group had eight billers doing it on overtime [s4].",
+    "feels": "The owner-physician, through lower income, and the biller, through added record requests [s4][s6].",
+    "buys": "The practice owner or administrator; for outsourced billing, the billing company, which is paid a share of collections and carries the labour itself [s6].",
+    "steps": [
+      {
+        "step": "Choose the visit level from decision-making or time and send the claim",
+        "actor": "Clinician, coder",
+        "tool": "EHR and practice system",
+        "breaks": "The claim carries codes, not the note, so the payer judges complexity without seeing the evidence [s4]."
+      },
+      {
+        "step": "Payer edit lowers the level and pays",
+        "actor": "Payer or its editing vendor",
+        "tool": "Claims-editing software",
+        "breaks": "Two different designs: Cigna targets providers it flags as outliers [s2], while the Montana Blue plan's notice describes an edit on commercial claims generally [s9]."
+      },
+      {
+        "step": "Remittance posts automatically",
+        "actor": "Practice system",
+        "tool": "835 file",
+        "breaks": "Signals vary: codes 150 and 186, remarks M85 and N610, or a lower payment with the billed code left unchanged [s12]."
+      },
+      {
+        "step": "Compare billed level with paid level or expected amount",
+        "actor": "Biller",
+        "tool": "Custom report or audit tool",
+        "breaks": "If the code was not changed, code matching misses it and only a comparison of allowed amounts works [s12][s6]."
+      },
+      {
+        "step": "Pull the note, check it supports the level, file a reconsideration",
+        "actor": "Biller, sometimes a coder",
+        "tool": "EHR plus payer portal or fax",
+        "breaks": "Mostly manual. One billing group estimates about 50 claims per person per day, and sending weak notes may invite more review [s6]."
+      },
+      {
+        "step": "Track results and ask to leave the program",
+        "actor": "Billing lead",
+        "tool": "Spreadsheet, payer representative",
+        "breaks": "Exit needs a high win rate: 75% at Aetna [s8], 80% of sampled claims at Cigna [s2]. One provider was released for about two weeks, then flagged again [s6]."
+      }
+    ],
+    "cost": "One urology billing group put its labour at $5,400 to work 1,600 downcoded claims, about $3.40 each by our division, against about $40 at stake per claim [s6]. This is one firm's own estimate.",
+    "failureConsequence": "Named practices report losses of over $3,000 in half a year and nearly $14,000 over almost two years [s4]. Some consider dropping the insurer, as one Chicago psychiatrist did [s5].",
+    "whyAlternativesInadequate": "Tools find the reduced claim or draft a letter, but the pages we read stop short of managing note selection, filing and program exit for a small practice [s15][s19]. Adonis comes closest and presents itself to larger provider organisations [s17]."
+  },
+  "inflection": {
+    "changes": [
+      {
+        "when": "2023-10",
+        "change": "Aetna was already sending downcoding notices, before most of the AI-scribe debate [s4]."
+      },
+      {
+        "when": "2025-10-01",
+        "change": "Cigna's R49 policy took effect for six visit and consult codes [s2]."
+      },
+      {
+        "when": "2026-03-13",
+        "change": "Maryland fined Cigna $80,000 and ordered it to stop automatic reductions there [s3]."
+      },
+      {
+        "when": "2026-07-01",
+        "change": "A Blue plan edit covering office, inpatient and outpatient visits began in Montana [s9]; Illinois practices report cuts from the same date [s5]."
+      },
+      {
+        "when": "2026-10-23",
+        "change": "California's managed care regulator issued letter 26-015 setting review, explanation and dispute rules without banning downcoding [s25]."
+      },
+      {
+        "when": "2026-12-07",
+        "change": "A Texas orthopaedic practice sued Lyric and four insurers over shared claim-editing software; nothing has been proven [s21]."
+      }
+    ],
+    "buildableNow": "Yes. Comparing billed and paid codes in remittance files is already sold at $49 a month [s15], and draft appeals at $20 each [s19]. Reading a note against the level criteria is feasible with current language models in our judgement, but we found no independent accuracy test."
+  },
+  "competitors": [
+    {
+      "name": "Remit835",
+      "url": "https://remit835.com/pricing",
+      "product": "Browser and desktop audit of 835 and 837 files that flags billed-versus-paid level changes, tracks appeal deadlines and drafts letters [s15]",
+      "targetCustomer": "Single clinics and small billing companies [s15]",
+      "pricing": "Free for 3 files at a time; $49, $129 and $249 a month, less if paid yearly [s15]",
+      "distribution": "Self-serve, no sales call, free tools [s15]",
+      "limitations": "Files stay on the user's machine, so the biller still fetches notes and files disputes. Customer numbers not found.",
+      "gap": "Does not advertise reviewing the clinical note or managing exit from a payer program [s15]."
+    },
+    {
+      "name": "athenahealth",
+      "url": "https://www.athenahealth.com/resources/blog/athenaone-summer-2026-release",
+      "product": "Summer 2026 athenaOne release added tools to identify visit charges a payer downcoded [s16]",
+      "targetCustomer": "Practices already on athenaOne",
+      "pricing": "Not published",
+      "distribution": "Shipped inside the existing product [s16]",
+      "limitations": "Only helps its own customers; the release describes finding, not winning, disputes [s16].",
+      "gap": "Practices on other systems, and the dispute work after detection."
+    },
+    {
+      "name": "Adonis",
+      "url": "https://adonis.io/resources/what-the-teamhealth-settlement-teaches-providers-about-documenting-and-challenging-downcoding",
+      "product": "Groups downcoded claims, supports note review, batch reconsideration and a case for payer relief [s17]",
+      "targetCustomer": "Physician groups, hospitals and digital health companies [s17]",
+      "pricing": "Not published",
+      "distribution": "Demo-led sales and webinars",
+      "limitations": "No public price and an enterprise-style sale; suitability for a three-doctor office is unknown.",
+      "gap": "The smallest practices and the billing firms that serve them. It already names Cigna's 80% exit rule as a goal [s17]."
+    },
+    {
+      "name": "MD Clarity",
+      "url": "https://www.mdclarity.com/pricing",
+      "product": "Contract-based underpayment detection plus recovery services [s18]",
+      "targetCustomer": "Private practices through health systems [s18]",
+      "pricing": "Software quoted by encounter volume on annual agreements; recovery work on contingency, rate not published [s18]",
+      "distribution": "Sales-led, integrates with common practice systems [s18]",
+      "limitations": "Needs contract loading and onboarding.",
+      "gap": "Low-commitment help for one payer program."
+    },
+    {
+      "name": "Muni Health",
+      "url": "https://muni.health/pricing",
+      "product": "AI-drafted appeals from a denial and records; submission is left to the practice [s19]",
+      "targetCustomer": "Practice managers and billing teams",
+      "pricing": "3 free, then $20 per appeal draft [s19]",
+      "distribution": "Self-serve [s19]",
+      "limitations": "At about $40 recovered per win [s6], a $20 draft fee takes at least half of the gain before staff time.",
+      "gap": "Pricing and workflow built for high volumes of small claims."
+    },
+    {
+      "name": "Medical Billers and Coders",
+      "url": "https://www.medicalbillersandcoders.com/blog/algorithmic-downcoding-by-medicare-advantage/",
+      "product": "Billing service that includes Medicare Advantage downcode appeals [s20]",
+      "targetCustomer": "Practices outsourcing billing",
+      "pricing": "Bundled in its billing service; it describes 20–35% contingency as a common market model [s20]",
+      "distribution": "Content marketing and outsourced billing contracts",
+      "limitations": "Its 68% overturn claim is its own unaudited figure [s20].",
+      "gap": "Practices that want this one job without changing biller."
+    }
+  ],
+  "failures": [
+    {
+      "name": "Aetna and CIGNA physician settlements (2003)",
+      "attempted": "A class action covering over 900,000 physicians won promises to stop automatic downcoding, with $100 million and $70 million in payments [s22].",
+      "outcome": "Court enforcement was set for four years [s23]. Both insurers run level-lowering programs again today [s2][s8].",
+      "why": "The protection depended on a time-limited agreement and on doctors reporting breaches [s23]. We did not verify the exact expiry dates.",
+      "lesson": "A ban or settlement may pause the problem rather than end it, but a company can still starve during the pause."
+    },
+    {
+      "name": "Remedy Labs (2015-2017)",
+      "attempted": "Disputed patients' medical bills for them, raising nearly $2 million [s24].",
+      "outcome": "Closed after around two years despite saving members hundreds of thousands of dollars [s24].",
+      "why": "The founder blamed obstacles in getting at people's own records and information [s24].",
+      "lesson": "Small-ticket recovery fails on access and handling cost, not on finding errors. Secure note and portal access before building detection."
+    }
+  ],
+  "orders": {
+    "first": [
+      "Practices that check billed against paid levels find money that denial reports miss [s1][s6]."
+    ],
+    "second": [
+      "Easier appeals raise payer handling costs; one billing group already sees appeals sitting for 120 days or more [s6].",
+      "If detection becomes a standard feature, as a 2026 AMA resolution requests, it stops being something to charge for [s1]."
+    ],
+    "third": [
+      "Payers may shift from lowering codes to lowering base rates, which no appeal can recover; a 2025 policy brief lists that as an alternative response [s13]."
+    ]
+  },
+  "transfer": {
+    "from": "Traffic-ticket and property-tax appeal services",
+    "insight": "Those services work when one filing fixes a recurring charge. The equivalent here is release from the payer's program, which protects every future visit, rather than a refund on one claim. This analogy is our reasoning, not sourced evidence."
+  },
+  "insight": {
+    "obvious": "Downcoded visits post as paid, so denial reports miss them. This is true, but it is now the sales copy of a $49 tool [s15] and the text of a resolution before the AMA [s1].",
+    "deeper": "The claims are not too small to appeal; they are too small for most ways of charging for appeals. At about $40 a claim and roughly $3.40 of labour [s6], and with Illinois physicians reporting payers uphold about 53% of cuts [s1], a filing is worth about $19 on our estimate. A 25% contingency earns under $5 of that, and a $20 draft [s19] loses money.",
+    "overlooked": "The exit rules are the real prize and most practices would miss them. Aetna wants 75% of downcodes overturned [s8] and Cigna wants 80% of a sample upheld [s2], while the Illinois survey implies about 47% [s1]. Choosing which charts and which clinicians to defend matters more than filing everything.",
+    "timing": "Rules are arriving unevenly. Illinois's law waits until 2028 while the state Blue plan's cuts began in July 2026 [s5], and state rules such as California's should not be assumed to cover self-funded plans [s25], which hold 71% of covered workers [s11]. That leaves a gap, though not a permanent one.",
+    "contrarian": "This may be a feature with an expiry date. athenahealth shipped detection in 2026 [s16], Maryland stopped Cigna outright [s3], and Humana dropped eye doctors from its program after their society objected [s26]. The AI-scribe story is also weaker than it sounds: Aetna's notices date from October 2023 [s4], and the main scribe study had no control group [s14].",
+    "strategic": "Sell release, not recovery. Pre-screen charts, submit only strong ones, track each clinician's win rate against each payer's threshold, and watch for re-entry, since one provider was flagged again within about two weeks [s6]. Sell it first to specialty billing companies, which are already obliged to do this work from a percentage fee [s6]."
+  },
+  "commercial": {
+    "whoPays": "Small specialty billing companies first, because they are paid on collections and absorb the labour [s6]; independent practices second.",
+    "why": "It cuts staff time on work they must do anyway. A team processing 1,600 claims put ten people on it half-time [s6].",
+    "how": "Our price hypothesis: $150-$400 a month per client practice, paid by the billing company, or a flat fee per clinician under review. It must be judged against $129 a month for detection alone [s15]. Contingency at the 20–35% cited in the market [s20] looks too thin on $40 claims.",
+    "firstCustomers": "Billing firms serving urology, paediatrics and psychiatry in states with new Blue plan edits, where affected practices are publicly complaining [s5][s7]."
+  },
+  "validation": {
+    "exists": {
+      "answer": "Yes. A payer's own policy page, a regulator's findings and physician surveys all confirm it [s2][s3][s1].",
+      "confidence": "high"
+    },
+    "frequency": {
+      "answer": "Uneven. Cigna expects about 1% of network providers to be affected [s2] and Aetna says 3% [s4], yet a paediatrician reports about 40% of higher-level sick visits cut by one Blue plan [s5]. No national claim-level rate was found.",
+      "confidence": "medium"
+    },
+    "pain": {
+      "answer": "Moderate in dollars for many, severe for some: from about $3,000 in six months to nearly $14,000 over two years in named cases [s4]. The larger vendor estimates have no visible method.",
+      "confidence": "medium"
+    },
+    "who": {
+      "answer": "Office-based specialties that live on visit codes: family medicine, urology, oncology, psychiatry, paediatrics [s4][s5][s7].",
+      "confidence": "high"
+    },
+    "buyer": {
+      "answer": "Practice owner or billing company owner. Willingness to pay for this alone is unknown; we found no purchase evidence.",
+      "confidence": "low"
+    },
+    "alternatives": {
+      "answer": "Built-in reports, Remit835, Adonis, MD Clarity, athenahealth, outsourced billers, or doing nothing [s15][s16][s17][s18].",
+      "confidence": "high"
+    },
+    "insufficiency": {
+      "answer": "They are adequate for detection. The gap is chart selection, filing and exit tracking for small practices, and Adonis is already moving there [s17].",
+      "confidence": "medium"
+    },
+    "barriers": {
+      "answer": "Low for detection. Portal access, note access under privacy contracts, and payer-by-payer outcome data are harder to copy.",
+      "confidence": "medium"
+    },
+    "buildable": {
+      "answer": "Yes for detection and drafting, since both are on sale [s15][s19]. Automated portal filing is the uncertain part.",
+      "confidence": "medium"
+    },
+    "reach": {
+      "answer": "Plausible through billing companies and specialty societies already publishing on the topic [s7][s6]. Direct sales to tiny practices at this price probably will not pay back.",
+      "confidence": "low"
+    },
+    "size": {
+      "answer": "Unknown. As a countable base, 47.4% of US physicians worked in practices of 10 or fewer in 2024 [s27], but only a fraction are in a downcoding program.",
+      "confidence": "low"
+    },
+    "failure": {
+      "answer": "Practice systems making detection free, more states or a court stopping automatic cuts, or overturn rates too low to earn exit.",
+      "confidence": "high"
+    }
+  },
+  "risks": [
+    {
+      "risk": "Detection becomes a standard practice-system feature; one large vendor has shipped it and the AMA has been asked to push for it [s16][s1]",
+      "severity": "high",
+      "mitigation": "Treat detection as free and charge for exit and filing work."
+    },
+    {
+      "risk": "Regulators or courts end automatic cuts. Maryland has [s3], and a class action seeks an order and damages [s21]",
+      "severity": "high",
+      "mitigation": "Keep fixed costs low and design for general underpayment work. Self-funded plans, which hold 71% of covered workers, are harder for states to reach [s11]."
+    },
+    {
+      "risk": "Batch appeals are less available than they sound. Virginia allows batches only for each individual patient [s10]",
+      "severity": "medium",
+      "mitigation": "Automate single filings rather than relying on legal batching rights."
+    },
+    {
+      "risk": "Some cuts are correct. Filing weak charts wastes labour and may draw more scrutiny [s6]",
+      "severity": "high",
+      "mitigation": "Coder review of borderline notes and a refusal to file unsupported ones."
+    },
+    {
+      "risk": "Payers release a provider and flag them again soon after [s6], so the main benefit does not last",
+      "severity": "high",
+      "mitigation": "Measure months of relief in a pilot before pricing on it."
+    }
+  ],
+  "killCriteria": [
+    "Fewer than 60% of pre-screened disputes succeed across 300 claims at three practices.",
+    "Released clinicians are flagged again within 90 days in most cases.",
+    "Three of five billing companies interviewed say their practice system or an existing tool already handles this well enough.",
+    "Portal filing cannot be brought below about $2 of labour per claim."
+  ],
+  "nextTests": [
+    "Ask five billing companies in Illinois, Texas and Montana for 90 days of de-identified remittances and count level cuts by payer, including cases where the code was left unchanged.",
+    "Review 100 downcoded charts blind with a certified coder to see what share truly support the billed level.",
+    "File 100 disputes by hand and record minutes, days to answer and outcome per payer.",
+    "Offer billing companies a paid exit-tracking pilot before building any detection."
+  ],
+  "purchasingEvidence": [],
+  "openQuestions": [
+    "Is Aetna's 75% measured on all downcoded claims or only on those appealed? The source wording allows either [s8].",
+    "How long does relief last by payer?",
+    "What did California plans disclose in filings due November 23, 2026 [s25]?",
+    "What share of downcodes are applied without any code change on the remittance?",
+    "Did Reddenda, whose Downcode Radar product appeared in search results but whose whole site returned 404 on our visit, close or move? No reason was found."
+  ],
+  "coverage": {
+    "investigated": [
+      "Cigna and Blue Cross Montana provider notices",
+      "Maryland consent order (medical society copy)",
+      "Virginia enacted text",
+      "AMA 2026 interim meeting handbook and downcoding guide",
+      "State and specialty society pages (Indiana, urology, ophthalmology)",
+      "NBC News and WBEZ reporting",
+      "Billing podcast transcript",
+      "npj Digital Medicine policy brief and coverage of the Trilliant Health scribe analysis",
+      "KFF 2026 employer survey",
+      "Vendor product and pricing pages",
+      "Hacker News discussion of the NBC story (opinion, no usable first-hand billing data)"
+    ],
+    "unavailable": [
+      "Reddit (not attempted; known to return 403)",
+      "California Medical Association site (403)",
+      "California DMHC letters page (403), so letter 26-015 is cited through a billing company's summary",
+      "Maryland Insurance Administration site (403), so Bulletin 26-9 was not read",
+      "Illinois General Assembly site (connection failed); law described from press and AMA",
+      "Indiana enrolled act (page returned no text)",
+      "Texas Medical Association site (connection failed)",
+      "JAMA scribe study (403)",
+      "Becker's (403)",
+      "Aetna's and Cigna's full policies behind provider portals",
+      "UnitedHealthcare, Humana and Anthem policy documents: not located or read; described only through reporting",
+      "AAFP and MGMA: no downcoding survey data found",
+      "Tebra, Waystar, Rivet and Aptarro: no downcode-specific pricing found, so not profiled"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Reference Committee J handbook, 2026 Interim Meeting (Board Report 11, Resolutions 815 and 816)",
+      "publisher": "American Medical Association",
+      "url": "https://www.ama-assn.org/system/files/i26-handbook-refcomm-j.pdf",
+      "kind": "primary",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "Board report citing an Illinois physician survey: 72% hit by automatic downcoding, 16% usually told on the remittance, payers uphold slightly over half of contested cuts. Resolution 815 asks for detection to be built into practice systems.",
+      "establishes": "That organised medicine sees invisibility as a core problem, and the reported survey results.",
+      "doesNotEstablish": "Survey size or method, whether the resolutions passed, or any claim-level rate. The 53% figure is read from a PDF where a line number runs into it.",
+      "confidence": "high",
+      "anchors": [
+        "Report 11-I-26",
+        "only 16 percent",
+        "Resolution: 815",
+        "98 of 100"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "Professional claims for evaluation and management services (R49 FAQ)",
+      "publisher": "Cigna Healthcare",
+      "url": "https://providernewsroom.com/cigna-healthcare/professional-claims-for-evaluation-and-management-services/",
+      "kind": "primary",
+      "publishedOn": "2025-11-18",
+      "accessedOn": "2026-12-29",
+      "observation": "Cigna explains that flagged providers are paid one level lower without notes being requested, that five adjusted claims open a bypass request, and that 80% must prove correct.",
+      "establishes": "How the policy works, its claimed reach and its exit rule.",
+      "doesNotEstablish": "Actual overturn or bypass approval rates, or whether the reach estimate held.",
+      "confidence": "high",
+      "anchors": [
+        "R49",
+        "almost 99 percent",
+        "at least 80 percent",
+        "at least five adjusted claims"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s3",
+      "title": "Consent Order MIA-2026-03-009, Cigna Health and Life Insurance Company",
+      "publisher": "Maryland Insurance Administration (copy hosted by MedChi)",
+      "url": "https://www.medchi.org/Portals/18/MIA-2026-03-009%20Letter%20&%20Order.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-03-13",
+      "accessedOn": "2026-12-29",
+      "observation": "The regulator found Cigna lowered codes on its own assessment, fined it and ordered automatic reductions to stop within 30 days.",
+      "establishes": "That this conduct breached Maryland claim-payment law.",
+      "doesNotEstablish": "Any effect outside Maryland or on self-funded plans. The text we read does not spell out reprocessing of past claims.",
+      "confidence": "high",
+      "anchors": [
+        "MIA-2026-03-009",
+        "$80,000",
+        "15-1005"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s4",
+      "title": "Inside the fight between doctors and insurance companies over downcoding",
+      "publisher": "NBC News",
+      "url": "https://www.nbcnews.com/health/health-care/guilty-proven-innocent-fight-doctors-insurance-companies-downcoding-rcna230714",
+      "kind": "press",
+      "publishedOn": "2025-10-09",
+      "accessedOn": "2026-12-29",
+      "observation": "Named practices describe finding cuts by accident, losses, overtime and unclear exit rules; Aetna says 3% of providers are affected.",
+      "establishes": "First-hand accounts across several insurers and an Aetna notice from October 2023.",
+      "doesNotEstablish": "How typical these practices are or whether their coding was correct.",
+      "confidence": "high",
+      "anchors": [
+        "$14,000",
+        "only 3% of providers",
+        "October 2023",
+        "70-plus providers"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "Blue Cross Blue Shield lowers payment for therapists, pediatricians under new downcoding policy",
+      "publisher": "WBEZ Chicago",
+      "url": "https://www.wbez.org/health-medicine/2026/08/26/blue-cross-blue-shield-lowers-payment-for-therapists-pediatricians-under-new-downcoding-policy",
+      "kind": "press",
+      "publishedOn": "2026-08-26",
+      "accessedOn": "2026-12-29",
+      "observation": "Illinois practices report large volumes of cuts from July 2026, a month in which a state limit was signed that starts only in 2028.",
+      "establishes": "Scale at individual practices and the delay before the Illinois law applies.",
+      "doesNotEstablish": "Whether the cut claims were correctly coded; BCBS did not say if AI is used.",
+      "confidence": "high",
+      "anchors": [
+        "2,400 claims",
+        "about 40%",
+        "2028"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "UCR 303: Downcoding Is Surging - Is the Appeal Worth the Effort?",
+      "publisher": "PRS Network (Urology Coding and Reimbursement Podcast)",
+      "url": "https://podcast.prsnetwork.com/959242/episodes/19755478-ucr-303-downcoding-is-surging-is-the-appeal-worth-the-effort",
+      "kind": "vendor",
+      "publishedOn": "2026-09-04",
+      "accessedOn": "2026-12-29",
+      "observation": "A urology billing group gives volumes, labour cost, daily throughput, success rates by clinician and an example of a provider released then flagged again.",
+      "establishes": "Rare operating figures from people doing the work.",
+      "doesNotEstablish": "Independent verification. The speakers sell billing services, and the $64,000 return quoted equals every claim being won.",
+      "confidence": "medium",
+      "anchors": [
+        "$5,400",
+        "1,600 claims",
+        "$64,000",
+        "50 claims"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s7",
+      "title": "New Joint Survey Shows Escalating Insurer Downcoding",
+      "publisher": "LUGPA",
+      "url": "https://www.lugpa.org/escalating-insurer-downcoding-threatening-independent-specialty-practices",
+      "kind": "practitioner",
+      "publishedOn": "2026-03",
+      "accessedOn": "2026-12-29",
+      "observation": "Of surveyed urology and oncology practices, 75% saw more downcoding than a year earlier and 85% often had to send records on appeal.",
+      "establishes": "Reported growth and paperwork burden in two specialties.",
+      "doesNotEstablish": "Sample size, response rate or dollar loss; respondents are self-selected.",
+      "confidence": "medium",
+      "anchors": [
+        "75%",
+        "85%",
+        "92.9%"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s8",
+      "title": "Aetna may downcode with new review program",
+      "publisher": "Indiana State Medical Association",
+      "url": "https://www.ismanet.org/ISMA/Resources/e-Reports/6-12-25/Aetna.aspx",
+      "kind": "practitioner",
+      "publishedOn": "2025-06-12",
+      "accessedOn": "2026-12-29",
+      "observation": "Aetna's program grew from 12 states to nearly all commercial states, sends no separate notice per claim, lasts about a year and allows early exit at 75% overturned.",
+      "establishes": "The program's reach and exit rule as told to physicians.",
+      "doesNotEstablish": "Aetna's own wording, or how the 75% is calculated.",
+      "confidence": "medium",
+      "anchors": [
+        "75%",
+        "12 pilot states",
+        "Louisiana"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s9",
+      "title": "Claim Editing Changes for Evaluation and Management Services for Commercial Members",
+      "publisher": "Blue Cross and Blue Shield of Montana",
+      "url": "https://www.bcbsmt.com/provider/education-and-reference/education/news-and-updates/2026/3-16-2026-claim-editing-changes-for-evaluation-and-management-services",
+      "kind": "primary",
+      "publishedOn": "2026-03-16",
+      "accessedOn": "2026-12-29",
+      "observation": "From July 1, 2026 commercial visit claims may be paid at a lower validated level, and practices that disagree send records.",
+      "establishes": "A payer edit described for commercial claims generally rather than for listed outliers.",
+      "doesNotEstablish": "How often it fires, or the criteria used.",
+      "confidence": "high",
+      "anchors": [
+        "July 1, 2026",
+        "March 16, 2026",
+        "lower level of service validated"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s10",
+      "title": "2026 Uncodified Acts, Chapter 1055 (downcoded claims)",
+      "publisher": "Virginia Law",
+      "url": "https://law.lis.virginia.gov/uncodifiedacts/2026/session1/chapter1055/",
+      "kind": "primary",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "Requires notice with reason codes, at least 180 days to dispute and a person to decide disputes. Permits an electronic system to make the first cut and limits batches to each patient.",
+      "establishes": "That Virginia regulates rather than bans downcoding and that its batching right is narrow.",
+      "doesNotEstablish": "How carriers apply it in practice.",
+      "confidence": "high",
+      "anchors": [
+        "Chapter 1055",
+        "at least 180 days",
+        "batches of claims for each individual patient"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s11",
+      "title": "2026 Employer Health Benefits Survey",
+      "publisher": "KFF",
+      "url": "https://www.kff.org/health-costs/2026-employer-health-benefits-survey/",
+      "kind": "primary",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "Seventy-one percent of covered workers are in self-funded plans, 25% at smaller firms and 85% at larger ones.",
+      "establishes": "The share of employer coverage funded by employers themselves.",
+      "doesNotEstablish": "Anything about downcoding, or how each state law treats these plans; that link is our inference.",
+      "confidence": "high",
+      "anchors": [
+        "Seventy-one percent",
+        "85% at larger firms"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s12",
+      "title": "Payer E/M downcoding programs: what you need to know",
+      "publisher": "American Medical Association",
+      "url": "https://www.ama-assn.org/system/files/payer-em-downcoding-resource.pdf",
+      "kind": "practitioner",
+      "publishedOn": "2022-11",
+      "accessedOn": "2026-12-29",
+      "observation": "Lists remittance codes that may mark a downcode and warns that some payers pay less without changing the billed code.",
+      "establishes": "How downcoding can appear, or fail to appear, on a remittance.",
+      "doesNotEstablish": "Current code use by each payer; the guide predates the 2025-26 programs.",
+      "confidence": "high",
+      "anchors": [
+        "N610",
+        "M85",
+        "CARC 186"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s13",
+      "title": "Policy brief: ambient AI scribes and the coding arms race",
+      "publisher": "npj Digital Medicine",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12738533/",
+      "kind": "academic",
+      "publishedOn": "2025",
+      "accessedOn": "2026-12-29",
+      "observation": "Reviews early reports of higher billing after scribe adoption and names downcoding, audits and base-rate cuts as likely payer replies.",
+      "establishes": "That academics link scribes to payer countermeasures.",
+      "doesNotEstablish": "A causal effect, or that any payer began its program because of scribes. Several figures are reported by health systems or vendors.",
+      "confidence": "medium",
+      "anchors": [
+        "11% rise",
+        "14% increase",
+        "PMC12738533"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s14",
+      "title": "How ambient AI scribes are changing medical coding intensity",
+      "publisher": "HLTH",
+      "url": "https://hlth.com/insights/articles/how-ambient-ai-scribes-are-changing-medical-coding-intensity",
+      "kind": "analysis",
+      "publishedOn": "2026-08-11",
+      "accessedOn": "2026-12-29",
+      "observation": "Summarises Trilliant Health data: top-level new-patient codes rose 12 to 20 points at six scribe-using systems from 2018 to 2024, without a comparison group.",
+      "establishes": "The size of the shift and the study's main weakness.",
+      "doesNotEstablish": "That scribes caused it; the 2021 coding rule change falls in the same period. We read the summary, not the original report.",
+      "confidence": "medium",
+      "anchors": [
+        "12 to 20 percentage points",
+        "No control group",
+        "2018 to 2024"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s15",
+      "title": "Remit835 pricing",
+      "publisher": "Remit835",
+      "url": "https://remit835.com/pricing",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Sells billed-versus-paid level detection, deadline alerts and draft letters to small clinics and billing companies at published prices.",
+      "establishes": "That detection is available cheaply and self-serve.",
+      "doesNotEstablish": "Accuracy, customer count or recovered money.",
+      "confidence": "high",
+      "anchors": [
+        "silent downcoding",
+        "$249",
+        "3 .835 files"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s16",
+      "title": "athenaOne Summer 2026 release",
+      "publisher": "athenahealth",
+      "url": "https://www.athenahealth.com/resources/blog/athenaone-summer-2026-release",
+      "kind": "primary",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "The release adds tools that identify visit charges downcoded by payers.",
+      "establishes": "That a major practice system now includes detection.",
+      "doesNotEstablish": "How well it works, or whether it covers cuts made without a code change.",
+      "confidence": "high",
+      "anchors": [
+        "payer downcoded evaluation and management",
+        "anomaly detection"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s17",
+      "title": "What the TeamHealth settlement teaches providers about challenging downcoding",
+      "publisher": "Adonis",
+      "url": "https://adonis.io/resources/what-the-teamhealth-settlement-teaches-providers-about-documenting-and-challenging-downcoding",
+      "kind": "vendor",
+      "publishedOn": "2026-12-07",
+      "accessedOn": "2026-12-29",
+      "observation": "Describes grouping downcoded claims, reviewing notes, filing in batches and building a case for release under Cigna's 80% rule.",
+      "establishes": "That a competitor already targets the exit idea.",
+      "doesNotEstablish": "Results, price or fit for small practices.",
+      "confidence": "high",
+      "anchors": [
+        "December 7, 2026",
+        "at least 80%",
+        "downcoding reconsideration"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s18",
+      "title": "MD Clarity pricing",
+      "publisher": "MD Clarity",
+      "url": "https://www.mdclarity.com/pricing",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Software is quoted by encounter volume and recovery services are paid on contingency.",
+      "establishes": "The commercial model of an established underpayment vendor.",
+      "doesNotEstablish": "The contingency rate or actual prices.",
+      "confidence": "high",
+      "anchors": [
+        "contingency-based fee structure",
+        "monthly encounter volume"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s19",
+      "title": "Muni Health pricing",
+      "publisher": "Muni Health",
+      "url": "https://muni.health/pricing",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Three free appeal drafts, then $20 each, with submission left to the practice.",
+      "establishes": "A public per-appeal price for AI drafting.",
+      "doesNotEstablish": "Success rates or suitability for downcodes.",
+      "confidence": "high",
+      "anchors": [
+        "$20 per appeal",
+        "First 3 appeals free"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s20",
+      "title": "Algorithmic downcoding by Medicare Advantage",
+      "publisher": "Medical Billers and Coders",
+      "url": "https://www.medicalbillersandcoders.com/blog/algorithmic-downcoding-by-medicare-advantage/",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Lists contingency, fixed-fee and bundled pricing models and claims a 68% overturn rate from its own data.",
+      "establishes": "How one vendor says the work is priced.",
+      "doesNotEstablish": "Any independently checked overturn rate or loss estimate.",
+      "confidence": "low",
+      "anchors": [
+        "20–35%",
+        "68%"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s21",
+      "title": "Lyric and four insurers hit with antitrust and RICO class action",
+      "publisher": "Insurance Business",
+      "url": "https://www.insurancebusinessmag.com/us/news/risk-compliance-legal/lyric-four-top-insurers-hit-with-antitrust-and-rico-class-action-over-claimsediting-cartel-600351.aspx",
+      "kind": "press",
+      "publishedOn": "2026-12-08",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports a December 7 complaint alleging that shared claim-editing software coordinated payment cuts, including office visits lowered a level.",
+      "establishes": "That the case was filed and what it alleges.",
+      "doesNotEstablish": "The truth of any allegation; no court has ruled.",
+      "confidence": "medium",
+      "anchors": [
+        "OrthoLoneStar",
+        "December 7, 2026",
+        "ClaimsXten"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s22",
+      "title": "Aetna, CIGNA settlements promise improved claims processing",
+      "publisher": "Family Practice Management (AAFP)",
+      "url": "https://www.aafp.org/pubs/fpm/issues/2004/0400/p31.html",
+      "kind": "practitioner",
+      "publishedOn": "2004-04",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports settlements in which both insurers agreed to stop automatic downcoding and pay $100 million and $70 million.",
+      "establishes": "That this practice was contested and settled two decades ago.",
+      "doesNotEstablish": "How long the terms lasted or how well they were followed.",
+      "confidence": "high",
+      "anchors": [
+        "900,000 physicians",
+        "$100 million",
+        "$70 million"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s23",
+      "title": "Physician feedback encouraged as health plan settlement shakes out",
+      "publisher": "American Medical News",
+      "url": "https://amednews.com/article/20040726/profession/307269965/1/",
+      "kind": "press",
+      "publishedOn": "2004-07-26",
+      "accessedOn": "2026-12-29",
+      "observation": "States that the court would oversee enforcement for four years and that doctors had to report breaches.",
+      "establishes": "The limited enforcement period and its reliance on complaints.",
+      "doesNotEstablish": "The final expiry date.",
+      "confidence": "high",
+      "anchors": [
+        "four years",
+        "automatically downcoded"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s24",
+      "title": "Remedy, which argued people's bills, folds",
+      "publisher": "ClearHealthCosts",
+      "url": "https://clearhealthcosts.com/blog/2017/08/remedy-argued-peoples-bills-folds/",
+      "kind": "press",
+      "publishedOn": "2017-08-08",
+      "accessedOn": "2026-12-29",
+      "observation": "Reproduces the founder's closing note on savings achieved and barriers met.",
+      "establishes": "The closure and the founder's stated reason.",
+      "doesNotEstablish": "Unit economics, or any other causes. It served patients, not practices.",
+      "confidence": "medium",
+      "anchors": [
+        "nearly $2 million",
+        "Victor Echevarria"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s25",
+      "title": "California claim downcoding: payment reviews and provider disputes",
+      "publisher": "Horizon Revenue Solutions",
+      "url": "https://www.horizonrevenuesolutions.com/post/california-medical-claim-downcoding-dmhc-2026",
+      "kind": "vendor",
+      "publishedOn": "2026-11-03",
+      "accessedOn": "2026-12-29",
+      "observation": "Summarises state letter 26-015: disclosure on request, review of records, clear explanations and dispute access, with plan filings due November 23.",
+      "establishes": "The outline of California's approach, second-hand.",
+      "doesNotEstablish": "The letter's exact wording, which we could not open.",
+      "confidence": "medium",
+      "anchors": [
+        "26-015",
+        "October 23, 2026",
+        "November 23, 2026"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s26",
+      "title": "When Payers Downcode: How to Protect Your Practice",
+      "publisher": "American Academy of Ophthalmology",
+      "url": "https://www.aao.org/eyenet/article/how-to-fight-downcoding",
+      "kind": "practitioner",
+      "publishedOn": "2025-11-01",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports that Humana agreed to remove ophthalmologists and optometrists from its downcoding program.",
+      "establishes": "That a payer has exempted a whole specialty after society pressure.",
+      "doesNotEstablish": "Humana's reasons, or whether the exemption lasts.",
+      "confidence": "medium",
+      "anchors": [
+        "Humana agreed",
+        "as of Sept. 1"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s27",
+      "title": "Smaller share of doctors in private practice than ever before",
+      "publisher": "American Medical Association",
+      "url": "https://www.ama-assn.org/practice-management/private-practices/smaller-share-doctors-private-practice-ever",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "In 2024, 47.4% of physicians worked in practices with 10 or fewer physicians, down from 61.4% in 2012.",
+      "establishes": "The size and decline of the small-practice base.",
+      "doesNotEstablish": "How many of them face downcoding.",
+      "confidence": "high",
+      "anchors": [
+        "47.4%",
+        "61.4%"
+      ],
+      "problemEvidence": false
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-12-29",
+      "entry": "First research pass. The starting hypothesis (invisible loss, too small to appeal, sold on contingency) was partly rejected: detection is already cheap, and one operator's figures suggest filing pays. Reframed around exit from payer programs."
+    }
+  ]
+}

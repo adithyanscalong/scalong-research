@@ -1,0 +1,885 @@
+{
+  "slug": "india-health-claim-deductions",
+  "title": "Health claim deductions Indian families cannot check",
+  "oneLine": "Indian insurers cut more money from claims they approve than from claims they refuse. But the average cut is about ₹5,700, too small for a paid claim fighter, and the reasons often never reach the family. The useful moment is before discharge, and the family is the wrong payer.",
+  "sectors": [
+    "Health insurance",
+    "Hospital billing",
+    "Employee benefits",
+    "Consumer redress"
+  ],
+  "regions": [
+    "India"
+  ],
+  "status": "corroborated",
+  "statusReason": "The size of the shortfall, the missing explanations and the redress figures are supported by two regulator actions, the ombudsman's own tables and a consumer commission order. What is missing is any measure of how many deductions are wrong, any buyer evidence for the pre-discharge service, and a direct reading of the regulator's annual report.",
+  "confidence": {
+    "level": "low",
+    "reason": "High confidence that deductions are large in total and badly explained [s1][s2]. Low confidence in a business: single amounts are small, good intermediaries already help free [s17][s18], and the regulator is studying standard deduction codes that would remove part of the problem [s9]."
+  },
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-03-31",
+  "reviewTrigger": "Publication of the two IRDAI study-group reports due by 26 December 2026, any pilot of standard deduction codes, or an IRDAI annual report that splits deductions by reason.",
+  "problem": {
+    "summary": "In 2024-25 insurers disallowed about ₹18,521 crore under policy terms and refused outright another ₹11,412 crore. Together that is ₹29,933 crore, or 22.6% of the ₹1,32,488 crore claimed [s1]. They paid 87.5% of claims by number but 71.14% by value [s1]. So the larger loss sits inside claims that count as settled. The 2024-25 split comes from a claims firm quoting the regulator. A news agency reported the same pattern from the regulator's 2023-24 report: about ₹15,100 crore disallowed against ₹10,937 crore refused [s28].",
+    "visibleSymptom": "The family is told the claim is approved, then is asked for cash at the hospital counter. One Mumbai hospital says non-medical items, room-rent caps and co-payment are payable at discharge, and that a later shortfall in the approved amount is taken from the patient's deposit [s13].",
+    "rootCause": "Three kinds of cut arrive as one number. Some are valid terms the family bought: co-pay, sub-limits, deductibles. Some are valid only within limits: a room-rent cut may not touch pharmacy, consumables, implants, devices, diagnostics or ICU charges under the 2020 norms [s6]. Some have no clause behind them at all, as the regulator found in sampled Star Health claims [s2]. Without a line-by-line reason and clause, nobody outside the insurer can tell them apart."
+  },
+  "workflow": {
+    "performs": "The hospital's insurance desk sends the final bill. The insurer or its third-party administrator (TPA) assesses it and returns an approved amount [s5][s13].",
+    "feels": "The patient's family, who must find the difference in cash on the day of discharge [s13].",
+    "buys": "Families buy help only after a loss, at ₹999 plus 20% of the recovery and GST at one published rate [s15]. For help before discharge the more plausible buyer is a group-policy broker, a policy distributor or an employer. That is inference; no purchase was found.",
+    "steps": [
+      {
+        "step": "Choose a policy, with or without a room-rent limit",
+        "actor": "Family, or employer for group cover",
+        "tool": "Agent, website, HR enrolment",
+        "breaks": "The clause that causes the largest surprise is accepted here. New India sells a rider that removes proportionate deduction, at ₹770 for ₹5 lakh of cover in the youngest age band [s14]."
+      },
+      {
+        "step": "Pick a room at admission and request cashless approval",
+        "actor": "Family and hospital insurance desk",
+        "tool": "TPA form",
+        "breaks": "A room above the limit can shrink other charges too. One press example turns a ₹10,000 room difference into ₹50,000 out of pocket [s12]."
+      },
+      {
+        "step": "Send final bill and discharge summary for authorisation",
+        "actor": "Hospital insurance desk",
+        "tool": "Insurer or TPA portal, email",
+        "breaks": "The rule allows three hours, after which extra hospital charges fall on the insurer [s5]. The pressure is to leave, not to check."
+      },
+      {
+        "step": "Assess the bill and disallow items",
+        "actor": "Insurer or TPA",
+        "tool": "Bill assessment sheet",
+        "breaks": "In sampled Star Health cases the policy gave no power for the cuts made, and the insurer supplied no clause when asked [s2]."
+      },
+      {
+        "step": "Explain the deductions to the claimant, citing the policy term",
+        "actor": "Insurer",
+        "tool": "Settlement letter",
+        "breaks": "Required by the 2024 circular [s5]. Care Health sent explanations only to hospitals in several inspected cases [s3]."
+      },
+      {
+        "step": "Pay the difference, or pay a deposit and leave",
+        "actor": "Family",
+        "tool": "Cash, card, deposit",
+        "breaks": "Once paid, the family must start a dispute to get money back."
+      },
+      {
+        "step": "Complain to the insurer, wait up to 30 days, then go to the ombudsman within a year [s7]",
+        "actor": "Policyholder",
+        "tool": "Letter, email, online form",
+        "breaks": "In 2024-25, 1,715 health complaints were turned away because the insurer had not been approached first, and 1,781 for wrong jurisdiction [s4]."
+      }
+    ],
+    "cost": "Our arithmetic: ₹18,521 crore spread over about 3.26 crore settled claims [s1][s23] is roughly ₹5,700 a claim. Many claims have no cut, so real cuts are larger. In one claims firm's own cases with both amounts recorded, 71% had a deduction and the median shortfall was ₹17 per ₹100 claimed [s1]. Those are people who sought help, not a fair sample.",
+    "failureConsequence": "Valid and invalid cuts are both paid. In one Kerala case a ₹34,210 cut was upheld by the ombudsman, then reversed by the district commission in August 2024, on a complaint filed in December 2020 [s8].",
+    "whyAlternativesInadequate": "Free help exists but comes tied to a policy sale or after the money is gone [s17][s18]. Contingency firms need larger sums than most deductions offer. The ombudsman is free [s7] but slow in some cities, and is built for one dispute at a time."
+  },
+  "inflection": {
+    "changes": [
+      {
+        "when": "June 2020",
+        "change": "IRDAI limited what a room-rent cut may touch, and barred it where the hospital does not price by room category [s6]. It applied to existing policies from renewals after 1 April 2021."
+      },
+      {
+        "when": "May 2024",
+        "change": "A master circular required partial disallowance to be explained with reference to specific policy terms, final cashless authorisation within three hours, and ₹5,000 a day for ignoring an ombudsman award [s5]."
+      },
+      {
+        "when": "July 2026",
+        "change": "A Karnataka High Court bench held that a complainant may use an advocate before the ombudsman once a case passes from mediation to adjudication [s10]."
+      },
+      {
+        "when": "November 2026",
+        "change": "IRDAI fined Star Health ₹2 crore, half of it for deductions and poor explanation, and directed that settlement letters list each allowed, disallowed, non-payable and discount item [s2]."
+      },
+      {
+        "when": "December 2026",
+        "change": "Two IRDAI study groups were due to report by 26 December on standard codes for deductions and on claim tracking, with a pilot possible [s9]. No report was found."
+      }
+    ],
+    "buildableNow": "Reading an itemised bill, a policy schedule and a settlement letter is ordinary document work, and the 2020 room-rent limits are short enough to turn into checks [s6]. Two things are hard: getting the insurer's item list before the family pays, and judging what is a reasonable charge without local price data."
+  },
+  "competitors": [
+    {
+      "name": "Insurance Samadhan",
+      "url": "https://www.insurancesamadhan.com",
+      "product": "Complaint handling for rejected, delayed and short-settled claims, plus a policy-reading tool [s15]",
+      "targetCustomer": "Policyholders after a dispute",
+      "pricing": "₹999 registration after case acceptance, then 20% of recovery plus GST; policy check listed at ₹199 and offered at ₹25 [s15]",
+      "distribution": "Website, press, Hindi and English content",
+      "limitations": "In 2020 its chief executive said it accepted three or four cases in 100 [s16]. It reports over ₹8 crore recovered in short-settlement cases, its own figure [s1].",
+      "gap": "Small deductions, and any check before discharge."
+    },
+    {
+      "name": "Ditto",
+      "url": "https://joinditto.in/",
+      "product": "Policy advice and purchase with lifetime claim support [s17]",
+      "targetCustomer": "Salaried buyers comfortable online",
+      "pricing": "Free to the customer; paid by insurer commission [s17]",
+      "distribution": "Content and free calls",
+      "limitations": "Support is sold as part of buying through Ditto. The page gives no figures on deductions reversed.",
+      "gap": "People covered by an employer, an agent or a public insurer."
+    },
+    {
+      "name": "Nyvo",
+      "url": "https://nyvo.in/resources/claims/cashless-claim-deductions",
+      "product": "Guides, a grievance template and a claims team that will sort valid from doubtful deductions [s18]",
+      "targetCustomer": "Retail policy buyers",
+      "pricing": "No fee shown on the page read",
+      "distribution": "Search content, corporate-agent sales",
+      "limitations": "Asks for the settlement letter and final bill, so it mostly acts once the decision is made.",
+      "gap": "Automatic checks at the hospital desk."
+    },
+    {
+      "name": "Policybazaar Claim Samadhan Diwas",
+      "url": "https://www.policybazaar.com/health-insurance/claim-samadhan-diwas",
+      "product": "Meetings that bring insurer and customer together on stuck claims [s19]",
+      "targetCustomer": "Customers with stuck claims",
+      "pricing": "No fee shown on the page read",
+      "distribution": "India's large online policy marketplace",
+      "limitations": "Described as held once every two months [s19], which cannot serve a discharge.",
+      "gap": "Same-day help."
+    },
+    {
+      "name": "ClaimBuddy",
+      "url": "https://claimbuddy.in",
+      "product": "Runs insurance claims for hospitals and assists patients [s20]",
+      "targetCustomer": "Hospitals",
+      "pricing": "Not published",
+      "distribution": "Direct sales to hospitals; it claimed over 250 in 2024 [s20]",
+      "limitations": "Its paying client is the hospital, whose interest is a paid bill, whether insurer or family pays (our inference).",
+      "gap": "A check that answers to the patient."
+    },
+    {
+      "name": "New India No Proportionate Deduction Rider",
+      "url": "https://newindia.co.in/health-insurance/no-proportionate-deduction-rider",
+      "product": "Removes the proportionate cut; the insured still pays the room-rent difference [s14]",
+      "targetCustomer": "Holders of listed New India policies with ₹2 lakh or more of cover",
+      "pricing": "At ₹5 lakh cover: ₹770 in the youngest band, ₹4,995 above 65 [s14]",
+      "distribution": "Insurer and its agents",
+      "limitations": "Must be bought in advance, and covers one kind of cut.",
+      "gap": "Few families may know to ask; not measured."
+    }
+  ],
+  "failures": [
+    {
+      "name": "The disclosure rule itself",
+      "attempted": "Regulations from 2016 already required insurers to give reasons tied to policy conditions and to name the ombudsman [s2].",
+      "outcome": "Inspections of 2021 and 2022 found Care and Star falling short. The orders came years later, with fines of ₹1 crore and ₹2 crore [s2][s3].",
+      "why": "Star argued that 15 sampled customers had not complained, so they must have been satisfied. When the regulator pressed, it paid more in many of the sampled cases [s2].",
+      "lesson": "Silence is not agreement, and a duty to explain does not enforce itself. A product that waits for families to complain will miss most errors."
+    },
+    {
+      "name": "Contingency claim help for ordinary deductions",
+      "attempted": "Insurance Samadhan charged ₹500 plus 9% in 2020 [s16].",
+      "outcome": "It now lists ₹999 plus 20% and GST [s15]. The firm is alive; the low-fee version is what disappeared.",
+      "why": "The company does not say why. Our arithmetic: on a ₹5,700 recovery, today's fees take about ₹2,340, or 41%.",
+      "lesson": "A share of recovery works for large refusals, not for the typical cut."
+    },
+    {
+      "name": "InsurStaq.ai",
+      "attempted": "Generative AI tools for insurance teams, including policy comparison and claims support [s21].",
+      "outcome": "Announced its closure in September 2024, about two years after founding [s21].",
+      "why": "The founder cited key challenges without detail [s21].",
+      "lesson": "Weak evidence, but reading insurance documents with AI was not by itself enough to hold a business."
+    }
+  ],
+  "orders": {
+    "first": [
+      "Families pay cuts they cannot check, some valid and some not [s2]."
+    ],
+    "second": [
+      "Insurers read low complaint numbers as satisfaction [s2].",
+      "A discount agreed between insurer and hospital can be recovered from the patient as a disallowed item; the regulator warned Star to guard against this [s2]."
+    ],
+    "third": [
+      "If standard codes arrive [s9], deductions could be compared across insurers and hospitals, and advice would shift from reading letters to choosing policies (speculative)."
+    ]
+  },
+  "transfer": {
+    "from": "The Patna ombudsman's advice to TPAs: a processing sheet for every health claim with payable, not payable, co-pay, sub-limit and consumable heads, each tied to a clause [s4]",
+    "insight": "The needed form has already been described by the person who hears the disputes. The work is to get it produced before payment, not to invent a new appeal."
+  },
+  "insight": {
+    "obvious": "Upload a rejection letter, let AI write the appeal, and take a share of the money recovered.",
+    "deeper": "Refusals and deductions are different markets. A refused claim averages about ₹38,700 and a disallowance about ₹5,700 per settled claim (our arithmetic) [s1][s23]. Health awards and recommendations for complainants averaged about ₹78,600 [s4]. Existing help is shaped around the large ones, while the larger total sits in the small ones.",
+    "overlooked": "The often repeated 71% win rate covers all insurance lines, and we could not reproduce it. The ombudsman's tables show 15,547 of 29,156 health disposals ending in an award or recommendation for the complainant, which is 53%. Leaving out withdrawn and inadmissible cases gives 76% [s4]. Of the 4,928 health complaints listed as inadmissible, 71% failed on two filing errors: wrong office, or not writing to the insurer first [s4]. A free filing check would help more than a better argument.",
+    "timing": "Standard deduction codes are under study now [s9]. If adopted, explaining a letter becomes a free feature. If they stall, the Star direction still gives a template that other insurers can be asked to match [s2].",
+    "contrarian": "Many deductions are correct, and errors run both ways. The national auditor found public insurers failing to apply room-rent limits and co-pay, and treated that as overpayment [s11]. A tool that promises money back on every claim would be wrong often. For a family with a room-rent limit, the cheaper cure may be the rider at renewal, from ₹770 [s14].",
+    "strategic": "Sell a pre-discharge deduction check to those who serve many insured families: brokers of employer policies first. Group policies covered 27.51 crore lives in 2024-25 against 6.01 crore on individual policies [s22]. Keep it free to the family, and hand only large or clause-free cuts to a formal complaint."
+  },
+  "commercial": {
+    "whoPays": "First guess: mid-size brokers handling employer health cover. Second: policy distributors who already promise claim support, as Ditto does [s17]. The family should not pay for the basic check.",
+    "why": "They already answer the angry call from an employee or customer. A clause-by-clause sheet shortens that call and shows value at renewal. This is inference; no broker was interviewed.",
+    "how": "Untested price: ₹50 to ₹150 per claim checked, paid by the broker, set against an average cut near ₹5,700. A share-of-recovery model is a poor fit: current fees would take about 41% of that sum (our arithmetic from [s15]). Registered brokers also may not charge claim consultancy as a percentage of the claim, and may offer it only on commercial lines [s24], so the check must be part of servicing, not a separate retail fee.",
+    "firstCustomers": "Brokers with employers in Mumbai and Pune, where ombudsman backlogs were largest: 2,288 and 2,563 health complaints outstanding in March 2025 [s4]."
+  },
+  "validation": {
+    "exists": {
+      "answer": "Yes. Money disallowed inside settled claims exceeds money refused [s1], and the regulator has documented unsupported and unexplained cuts at large insurers [s2][s3].",
+      "confidence": "high"
+    },
+    "frequency": {
+      "answer": "Unknown nationally. In a LocalCircles survey 33% said their claim was partly approved for reasons they thought invalid [s25]; that is opinion from volunteers. No public figure splits deductions by reason.",
+      "confidence": "low"
+    },
+    "pain": {
+      "answer": "Sharp on discharge day, modest in amount for most. A few large room-rent or reasonable-charge cuts do the real damage.",
+      "confidence": "medium"
+    },
+    "who": {
+      "answer": "Insured families in private hospitals, especially those with room-rent limits, co-pay or older policies. People without insurance are outside this entry and worse off.",
+      "confidence": "medium"
+    },
+    "buyer": {
+      "answer": "Families pay for recovery after a loss at published prices [s15]. No evidence was found of anyone paying for a check before discharge.",
+      "confidence": "low"
+    },
+    "alternatives": {
+      "answer": "Free intermediary help, contingency firms, the insurer's grievance officer, the free ombudsman, consumer commissions, or a better policy [s7][s15][s17].",
+      "confidence": "high"
+    },
+    "insufficiency": {
+      "answer": "Most act after payment, or only for their own customers. This is judged from product pages, not from users.",
+      "confidence": "medium"
+    },
+    "barriers": {
+      "answer": "Low for software. The hard parts are access to the insurer's item list in the three-hour window and trust at the hospital desk.",
+      "confidence": "medium"
+    },
+    "buildable": {
+      "answer": "Yes for clause checks on room rent, co-pay, sub-limits and arithmetic. Not reliably for reasonable-charge disputes, which need local price evidence.",
+      "confidence": "medium"
+    },
+    "reach": {
+      "answer": "Direct advertising to families at the moment of illness looks costly and intrusive. Employer brokers and distributors are the practical route, untested. Material must work by phone in regional languages.",
+      "confidence": "low"
+    },
+    "size": {
+      "answer": "About 3.26 crore settled claims a year [s23] is the countable base. At ₹100 each, one in a hundred would be ₹3.3 crore a year (our arithmetic). That is a small business unless it is part of something larger.",
+      "confidence": "low"
+    },
+    "failure": {
+      "answer": "Standard codes making the explanation free, brokers treating it as a cost they already bear, or insurers withholding item lists until after payment.",
+      "confidence": "medium"
+    }
+  },
+  "risks": [
+    {
+      "risk": "The regulator solves the reading problem. Standard codes and claim tracking are being studied [s9].",
+      "severity": "high",
+      "mitigation": "Build on the check against policy terms, not on translating the letter. Adopt any official codes at once."
+    },
+    {
+      "risk": "The tool tells a family that a valid cut is wrong, and they delay discharge or lose a fight.",
+      "severity": "high",
+      "mitigation": "Use three labels: matches a term, no clause given, needs a person. Never promise recovery."
+    },
+    {
+      "risk": "The legal ground for room-rent limits is unclear. The 2024 circular replaced a list of older circulars [s5], and we could not open that list to see whether the 2020 norms [s6] are on it.",
+      "severity": "high",
+      "mitigation": "Rely on the policy wording, which had to carry the 2020 limits, and get a lawyer's reading before launch."
+    },
+    {
+      "risk": "Paid help faces limits. Advocates may not take a share of the outcome [s26], and brokers may not charge a percentage or sell retail claim consultancy [s24].",
+      "severity": "medium",
+      "mitigation": "Charge institutions a flat fee and refer adjudication-stage cases to advocates on fixed fees."
+    },
+    {
+      "risk": "Health records and bills are sensitive, and the payer may be the patient's employer.",
+      "severity": "medium",
+      "mitigation": "Give employers totals only, delete bills after the claim closes, and take consent from the patient."
+    }
+  ],
+  "killCriteria": [
+    "In 200 anonymised settlement sheets, fewer than 1 in 10 contain a cut that breaks a policy term or has no clause.",
+    "Insurers or TPAs release item-level reasons only after payment in most of 50 observed discharges.",
+    "Fewer than 3 of 15 employer-policy brokers would pay any per-claim fee.",
+    "IRDAI mandates coded, clause-linked settlement letters with an effective date inside a year."
+  ],
+  "nextTests": [
+    "Collect 200 anonymised final bills, policy schedules and settlement letters through three brokers. Have two claims assessors label every cut valid, invalid or unexplained.",
+    "Sit at two hospital insurance desks for a week, with permission, and record who sees the item list, when, and in what language.",
+    "Offer a free filing check to 50 people about to approach the ombudsman, and count how many had the wrong office or had not written to the insurer first.",
+    "Ask 15 brokers to pre-pay for 100 claim checks at ₹100 each.",
+    "Ask IRDAI under the Right to Information Act for deductions by reason, and for the status of the 2020 room-rent norms."
+  ],
+  "purchasingEvidence": [],
+  "openQuestions": [
+    "What share of the ₹18,521 crore was wrongly deducted? No source measures it.",
+    "How many ombudsman complaints concern partial payment? The tables merge partial and total refusal under Rule 13(1)(b): 26,507 of 27,575 admissible health complaints [s4].",
+    "Do the 2020 room-rent norms survive as a stand-alone rule after the 2024 repeal list, or only through policy wordings?",
+    "Will the National Health Claims Exchange show patients the reason for a cut? In December 2025 the industry council chair said all insurers had joined but hospitals were slow [s27]. The material read is about insurers and hospitals, not about a patient view.",
+    "Why do the ombudsman's own tables differ? One counts 15,547 favourable health outcomes, another 19,121 with amounts attached [s4]."
+  ],
+  "coverage": {
+    "investigated": [
+      "Council for Insurance Ombudsmen annual report 2024-25: disposal, amount and nature tables, read as page images",
+      "IRDAI order on Star Health, November 2026",
+      "IRDAI health master circular 2024, policyholder circular 2024 and room-rent circular 2020, through reposted copies",
+      "Ombudsman procedure page and 2017 rules",
+      "Karnataka High Court judgments of March and July 2026 on advocates before the ombudsman",
+      "A Kerala district consumer commission order on a partial settlement",
+      "Comptroller and Auditor General report on TPAs at public insurers",
+      "Hospital insurance-desk page, claim-help providers and one insurer's rider price table",
+      "Press on proposed deduction codes, the claims exchange and the Care Health order"
+    ],
+    "unavailable": [
+      "IRDAI annual report 2024-25: not opened. Its figures are used through press and a company release",
+      "Annexure 6 of the 2024 health circular, the repeal list: not in the copies read",
+      "Care Health order: read through press only",
+      "Parliament digital library reply on claims (timed out)",
+      "LocalCircles survey page (403), Value Research and Moneylife (blocked)",
+      "Recent ombudsman award texts on room-rent cuts: the April 2021 file did not open",
+      "Department of Financial Services copy of the broker regulations did not open; a law-firm summary was used",
+      "ClaimForSure: a site appeared in search with fees, but its text could not be read, so it is not listed",
+      "Beshak: home page read, no claim-help price found. SureClaim: only a 2021 profile found, current status unknown",
+      "Plum and Onsurity: pages read, no per-employee price or deduction data found",
+      "No family, hospital desk, TPA, broker or HR team was interviewed. Reddit was not attempted"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Health insurance made up 64.5% of complaints at Insurance Samadhan",
+      "publisher": "MediaInfoline, carrying an Insurance Samadhan release",
+      "url": "https://www.mediainfoline.com/health/health-insurance-made-up-64-5-of-complaints-at-insurance-samadhan-court-route-takes-close-to-3-years",
+      "kind": "vendor",
+      "publishedOn": "2026-12-03",
+      "accessedOn": "2026-12-29",
+      "observation": "The release quotes IRDAI's 2024-25 annual report for refused, disallowed, paid and claimed amounts, and adds figures from the firm's own case register.",
+      "establishes": "The split between refusals and disallowances as a named firm reports it, and the pattern of deductions among people who sought its help.",
+      "doesNotEstablish": "The regulator's figures at first hand, or how common deductions are among all claimants.",
+      "confidence": "medium",
+      "anchors": [
+        "18,521 crore",
+        "11,412 crore",
+        "71.14%",
+        "3,744",
+        "₹17 for every ₹100"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "Order in the matter of Star Health and Allied Insurance, 20 November 2026",
+      "publisher": "IRDAI, hosted by LiveLaw",
+      "url": "https://www.livelaw.in/pdf_upload/2026/11/21/final-order-in-the-matter-of-star-health-and-allied-insurance-co-ltd-20112026-713438.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-11-20",
+      "accessedOn": "2026-12-29",
+      "observation": "A 2022 inspection found cuts with no basis in the policy and no proof that reasons were sent. The insurer said nobody had complained, then paid more in many sampled cases.",
+      "establishes": "Unsupported and unexplained deductions at a large health insurer, the penalty, and the itemised-letter direction.",
+      "doesNotEstablish": "How widespread this was. The sample was small and centred on Covid-19 claims.",
+      "confidence": "high",
+      "anchors": [
+        "IRDAI/E&C/ORD/MISC/153/11/2026",
+        "Bill Assessment Sheet",
+        "disallowed items",
+        "15 cases"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s3",
+      "title": "IRDAI fines Care Health Insurance ₹1 crore after inspection",
+      "publisher": "Outlook Money",
+      "url": "https://www.outlookmoney.com/insurance/irdai-fines-care-health-insurance-rs-1-crore-after-inspection-flags-failures-in-claims-and-internal-controls",
+      "kind": "press",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The report says explanations of deductions went only to hospitals in several inspected cases, and that ombudsman details were left out of replies.",
+      "establishes": "A second insurer where the family may not have been told what was cut.",
+      "doesNotEstablish": "Current practice; the inspection was in 2021. The order itself was not read.",
+      "confidence": "medium",
+      "anchors": [
+        "Rs 1 crore",
+        "sent only to hospitals",
+        "2021"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s4",
+      "title": "Annual Report 2024-2025",
+      "publisher": "Council for Insurance Ombudsmen",
+      "url": "https://cioins.co.in/annualreports/AnnualReport2024-2025.pdf",
+      "kind": "primary",
+      "publishedOn": "2025",
+      "accessedOn": "2026-12-29",
+      "observation": "Statement H2 gives health outcomes by centre, H4 gives amounts (₹1,503,557 thousand over 19,121 health cases), and H8 gives reasons for inadmissibility. Page 8 records the Patna office's advice to TPAs.",
+      "establishes": "Health complaints received (32,655), how they ended, how long they took and why some were not heard.",
+      "doesNotEstablish": "How many concerned partial payment. The tables are images, so our automatic check can confirm only the report's title page; figures were read by eye from pages 8, 34, 40, 49 and 63.",
+      "confidence": "high",
+      "anchors": [
+        "Annual Report 2024 - 2025"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "Master Circular on Health Insurance Business, 29 May 2024",
+      "publisher": "IRDAI, copy hosted by CAalley",
+      "url": "https://mail.caalley.com/irda24/Master_Circular_on_Health_Insurance_Business_29052024.pdf",
+      "kind": "primary",
+      "publishedOn": "2024-05-29",
+      "accessedOn": "2026-12-29",
+      "observation": "Partial disallowance must be explained with the policy term. Discharge authorisation is due in three hours, and delay costs fall on the insurer.",
+      "establishes": "The present duties on explanation, timing and obeying ombudsman awards, and that older circulars were replaced.",
+      "doesNotEstablish": "Compliance, or which circulars were replaced; the annexure is missing from this copy.",
+      "confidence": "high",
+      "anchors": [
+        "disallowed partially",
+        "three hours",
+        "Rs. 5000/- per day",
+        "Annexure-6"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s6",
+      "title": "Norms on Proportionate Deductions, circular of 11 June 2020",
+      "publisher": "IRDAI, reproduced by TaxGuru",
+      "url": "https://taxguru.in/corporate-law/health-insurance-revised-norms-proportionate-deductions.html",
+      "kind": "primary",
+      "publishedOn": "2020-06-11",
+      "accessedOn": "2026-12-29",
+      "observation": "The circular lists costs that a room-rent cut may not reach and bars the cut where hospitals do not bill by room category.",
+      "establishes": "The line between a valid and an excessive room-rent deduction as set in 2020.",
+      "doesNotEstablish": "That the circular still stands alone after the 2024 consolidation.",
+      "confidence": "high",
+      "anchors": [
+        "IRDAI/HLT/REG/CIR/151/06/2020",
+        "differential billing",
+        "Cost of diagnostics",
+        "ICU charges"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s7",
+      "title": "Procedure to lodge a complaint with the Insurance Ombudsman",
+      "publisher": "Council for Insurance Ombudsmen",
+      "url": "https://www.cioins.co.in/Procedure/",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The complainant must write to the insurer first, allow 30 days, and file within one year of the refusal or partial settlement.",
+      "establishes": "The route is free, covers partial refusal and has a ₹50 lakh ceiling.",
+      "doesNotEstablish": "How long a decision takes.",
+      "confidence": "high",
+      "anchors": [
+        "50 lakhs",
+        "within 30 days",
+        "does not charge any fees"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s8",
+      "title": "Sabu U v Oriental Insurance, CC/20/431",
+      "publisher": "Ernakulam District Consumer Disputes Redressal Commission, hosted by LiveLaw",
+      "url": "https://livelaw.in/pdf_upload/124-sabu-u-vs-oriental-insurance-company-ltd-559237.pdf",
+      "kind": "primary",
+      "publishedOn": "2024-08-16",
+      "accessedOn": "2026-12-29",
+      "observation": "A family was paid ₹61,200 of ₹95,410 for eye procedures. The commission ordered the balance paid because the insurer gave no evidence for its reasonable-charge cut.",
+      "establishes": "One real deduction, its size, the ombudsman's contrary view and nearly four years of delay.",
+      "doesNotEstablish": "A typical outcome.",
+      "confidence": "high",
+      "anchors": [
+        "34,210",
+        "95,410",
+        "22 Dec 2020",
+        "16 Aug 2024"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s9",
+      "title": "Proposed health claim codes may explain deductions but not change cover",
+      "publisher": "Outlook Money",
+      "url": "https://www.outlookmoney.com/personal-finance/irdais-proposed-health-claim-codes-may-explain-deductions-but-not-change-cover",
+      "kind": "press",
+      "publishedOn": "2026-12-01",
+      "accessedOn": "2026-12-29",
+      "observation": "Two study groups will look at common codes for cuts and refusals and at claim tracking. Policy terms would not change.",
+      "establishes": "The regulator is working on the explanation gap, with a stated report date.",
+      "doesNotEstablish": "That any code will be adopted, or when.",
+      "confidence": "medium",
+      "anchors": [
+        "December 26",
+        "standard codes",
+        "two study groups"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s10",
+      "title": "Office of the Insurance Ombudsman v M.V. Narasimha Prasad, WA 1534 of 2026",
+      "publisher": "High Court of Karnataka, hosted by LiveLaw",
+      "url": "https://www.livelaw.in/pdf_upload/2026/07/16/17-687275.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-07-01",
+      "accessedOn": "2026-12-29",
+      "observation": "The bench dismissed the ombudsman office's appeal and agreed with a Telangana ruling that lawyers have a place at the award stage but not in mediation.",
+      "establishes": "When an advocate may appear, at least in Karnataka and Telangana.",
+      "doesNotEstablish": "Practice in other states, or the position of paid agents who are not advocates.",
+      "confidence": "high",
+      "anchors": [
+        "WA No. 1534 of 2026",
+        "N. Vijaya Laxmi",
+        "Rule 17"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s11",
+      "title": "Report No. 1 of 2022 on third party administrators at public insurers",
+      "publisher": "Comptroller and Auditor General of India",
+      "url": "https://cag.gov.in/webroot/uploads/download_audit_report/2022/Report%20No.%201%20of%202022_TPA_English_PDF-A-062ed04af719210.03574372.pdf",
+      "kind": "primary",
+      "publishedOn": "2022",
+      "accessedOn": "2026-12-29",
+      "observation": "Auditors list claims where room-rent limits, proportionate cuts and other deductions were missed, and call for recovery of overpayments.",
+      "establishes": "Assessment errors also favour patients, and audit pressure pushes towards more deductions.",
+      "doesNotEstablish": "The rate of wrongful deductions; the audit looked for overpayment.",
+      "confidence": "high",
+      "anchors": [
+        "2,176",
+        "Proportionate deduction not applied",
+        "1,154 claims"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s12",
+      "title": "How room rent limits affect health insurance claims",
+      "publisher": "Outlook Money",
+      "url": "https://www.outlookmoney.com/personal-finance/a-hospital-room-upgrade-could-cost-you-rs-50000-extra-how-room-rent-limits-affect-health-insurance-claims",
+      "kind": "press",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A worked example shows a ₹3,000 room limit, a ₹5,000 room and linked charges of ₹1 lakh producing a ₹50,000 family share.",
+      "establishes": "How the cut multiplies, and that the 2020 exclusions are still cited in press advice.",
+      "doesNotEstablish": "A real case or average.",
+      "confidence": "medium",
+      "anchors": [
+        "Rs 50,000",
+        "June 11, 2020",
+        "60 per cent"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s13",
+      "title": "Mediclaim and TPA information for patients",
+      "publisher": "Bombay Hospital",
+      "url": "https://bombayhospital.com/mediclaim.php",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The hospital describes deposits, final approval taking about two to four hours, items payable at discharge, and use of the deposit to cover later shortfalls.",
+      "establishes": "How one large hospital passes deductions to the patient, including after discharge.",
+      "doesNotEstablish": "Practice elsewhere, or when the page was last updated.",
+      "confidence": "high",
+      "anchors": [
+        "room rent capping",
+        "refundable security deposit",
+        "2 to 4 hrs"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s14",
+      "title": "No Proportionate Deduction Rider",
+      "publisher": "The New India Assurance Company",
+      "url": "https://newindia.co.in/health-insurance/no-proportionate-deduction-rider",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A premium table by age and cover prices the removal of the proportionate cut.",
+      "establishes": "That this risk can be bought off in advance at a public price from a public-sector insurer.",
+      "doesNotEstablish": "Uptake, tax treatment or suitability for a given family.",
+      "confidence": "high",
+      "anchors": [
+        "5,00,000 770 817",
+        "4,995",
+        "Removes proportionate deduction clause"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s15",
+      "title": "Insurance Samadhan home page and fees",
+      "publisher": "Insurance Samadhan",
+      "url": "https://www.insurancesamadhan.com",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The process section gives the registration fee, the success fee and a discounted policy check.",
+      "establishes": "Current published prices for paid claim help.",
+      "doesNotEstablish": "Success rate or the number of paying customers.",
+      "confidence": "high",
+      "anchors": [
+        "₹999",
+        "20% + GST",
+        "Rs 199",
+        "Short-settled"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s16",
+      "title": "This startup helps customers fight insurance claim rejection",
+      "publisher": "Business Today",
+      "url": "https://www.businesstoday.in/amp/personal-finance/insurance/story/this-startup-helps-customers-fight-insurance-claim-rejection-243124-2020-01-28",
+      "kind": "press",
+      "publishedOn": "2020-01-28",
+      "accessedOn": "2026-12-29",
+      "observation": "The founders describe a ₹500 fee, a 9% share and accepting only a few cases in each hundred.",
+      "establishes": "Earlier prices and selectivity of the same firm.",
+      "doesNotEstablish": "Why prices rose, or today's acceptance rate.",
+      "confidence": "medium",
+      "anchors": [
+        "Rs 500",
+        "9 per cent",
+        "three-four cases out of 100"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s17",
+      "title": "Ditto home page",
+      "publisher": "Ditto Insurance",
+      "url": "https://joinditto.in/",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The adviser offers free advice and lifetime claim support, and says insurers pay it commission.",
+      "establishes": "Free claim support is already bundled with buying a policy.",
+      "doesNotEstablish": "Results on deductions, or help for people who bought elsewhere.",
+      "confidence": "high",
+      "anchors": [
+        "Lifetime Claim Support",
+        "small commission"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s18",
+      "title": "Cashless claim only partly paid: deductions explained",
+      "publisher": "Nyvo",
+      "url": "https://nyvo.in/resources/claims/cashless-claim-deductions",
+      "kind": "vendor",
+      "publishedOn": "2026-09-28",
+      "accessedOn": "2026-12-29",
+      "observation": "The page sorts seven kinds of deduction by likely validity and invites readers to send their letter and bill.",
+      "establishes": "The explain-my-deductions idea is already offered by a licensed agent.",
+      "doesNotEstablish": "Usage or recovery results.",
+      "confidence": "high",
+      "anchors": [
+        "CA1085",
+        "Proportionate deduction",
+        "Reasonable"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s19",
+      "title": "Claim Samadhan Diwas",
+      "publisher": "Policybazaar",
+      "url": "https://www.policybazaar.com/health-insurance/claim-samadhan-diwas",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The marketplace holds periodic sessions to settle stuck claims with insurers.",
+      "establishes": "A large distributor already offers dispute help after the event.",
+      "doesNotEstablish": "Outcomes for partial payments.",
+      "confidence": "medium",
+      "anchors": [
+        "once in every two months",
+        "16th May 2024"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s20",
+      "title": "ClaimBuddy raises $5 million",
+      "publisher": "Entrepreneur India",
+      "url": "https://india.entrepreneur.com/news-and-trends/claimbuddy-raises-usd-5-mn-in-series-a-led-by-bharat/472669",
+      "kind": "press",
+      "publishedOn": "2024-04-15",
+      "accessedOn": "2026-12-29",
+      "observation": "The firm planned to expand its hospital network and claimed 35,000 patients assisted and over 250 hospital partners.",
+      "establishes": "Venture money has backed the hospital-side claims desk.",
+      "doesNotEstablish": "Pricing, profit or patient results; the figures are the company's.",
+      "confidence": "medium",
+      "anchors": [
+        "250 hospitals",
+        "35,000 patients",
+        "Bharat Innovation Fund"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s21",
+      "title": "InsurStaq.ai shuts operations",
+      "publisher": "Inc42",
+      "url": "https://inc42.com/?p=477535",
+      "kind": "press",
+      "publishedOn": "2024-09-09",
+      "accessedOn": "2026-12-29",
+      "observation": "The founder announced the closure of a two-year-old company building generative AI for insurers.",
+      "establishes": "A closed Indian insurance-AI company.",
+      "doesNotEstablish": "The cause; no detail was given.",
+      "confidence": "medium",
+      "anchors": [
+        "InsurStaq.ai",
+        "key challenges",
+        "Founded in 2022"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s22",
+      "title": "India health insurance payout gap analysis",
+      "publisher": "MediaInfoline",
+      "url": "https://www.mediainfoline.com/health/india-health-insurance-payout-gap-analysis",
+      "kind": "press",
+      "publishedOn": "2026-09-01",
+      "accessedOn": "2026-12-29",
+      "observation": "The article reports lives covered by policy type from IRDAI's annual report.",
+      "establishes": "Group cover reaches far more people than individual policies.",
+      "doesNotEstablish": "How many group members are employees, or how deductions differ by type.",
+      "confidence": "medium",
+      "anchors": [
+        "27.51 crore",
+        "6.01 crore",
+        "71.14%"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s23",
+      "title": "IRDAI monitoring gaps in health claim settlements",
+      "publisher": "Business Standard",
+      "url": "https://www.business-standard.com/amp/industry/news/irdai-flags-gaps-in-health-insurance-claim-settlement-ajay-seth-125111101040_1.html",
+      "kind": "press",
+      "publishedOn": "2025-11-11",
+      "accessedOn": "2026-12-29",
+      "observation": "The regulator's chair said many claims are settled but amounts, especially full amounts, sometimes fall short.",
+      "establishes": "The regulator acknowledges the gap; 3.26 crore claims were settled for ₹94,247 crore in 2024-25.",
+      "doesNotEstablish": "Why amounts fall short.",
+      "confidence": "high",
+      "anchors": [
+        "3.26 crore",
+        "94,247 crore",
+        "Ajay Seth"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s24",
+      "title": "Brokers Regulations 2018: significant changes and impact",
+      "publisher": "Mondaq, law-firm article",
+      "url": "https://www.mondaq.com/india/Insurance/681414/Brokers-Regulations-2018-Significant-Changes-And-Impact",
+      "kind": "analysis",
+      "publishedOn": "2018",
+      "accessedOn": "2026-12-29",
+      "observation": "Lawyers summarise that brokers may offer claims consultancy only on commercial lines and may not price it as a share of the claim.",
+      "establishes": "Limits on how a registered broker can sell claim help.",
+      "doesNotEstablish": "Later amendments, or limits on firms that are not registered brokers.",
+      "confidence": "medium",
+      "anchors": [
+        "Rs.10 crores",
+        "commercial lines",
+        "not a percentage of premium or claim amount"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s25",
+      "title": "Survey: over 50% of health claims faced rejection or partial approval",
+      "publisher": "Business Today, reporting LocalCircles",
+      "url": "https://www.businesstoday.in/amp/personal-finance/insurance/story/insurance-claims-over-50-health-cover-claims-faced-rejection-or-partial-approval-says-survey-459394-2025-01-02",
+      "kind": "press",
+      "publishedOn": "2025-01-02",
+      "accessedOn": "2026-12-29",
+      "observation": "A third of respondents reported partial approval for reasons they considered invalid, and many reported long discharge waits.",
+      "establishes": "How claimants on one platform felt.",
+      "doesNotEstablish": "Actual error rates. Respondents chose to take part, and reports of the survey differ on other figures.",
+      "confidence": "low",
+      "anchors": [
+        "33%",
+        "LocalCircles",
+        "30,366"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s26",
+      "title": "An advocate's duties to clients",
+      "publisher": "Nyaaya",
+      "url": "https://nyaaya.org/legal-explainer/an-advocates-duties-to-clients/",
+      "kind": "analysis",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The legal-aid explainer cites the Bar Council rule against fees that depend on the result.",
+      "establishes": "Advocates cannot work on a success fee.",
+      "doesNotEstablish": "That firms run by people who are not advocates are barred from doing so.",
+      "confidence": "medium",
+      "anchors": [
+        "Rule 20",
+        "Bar Council of India Rules, 1975"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s27",
+      "title": "Claims exchange will end insurer-hospital friction",
+      "publisher": "Financial Express, via Magzter",
+      "url": "https://www.magzter.com/stories/newspaper/Financial-Express-Delhi/CLAIMS-EXCHANGE-WILL-END-INSURERHOSPITAL-FRICTION",
+      "kind": "press",
+      "publishedOn": "2025-12-08",
+      "accessedOn": "2026-12-29",
+      "observation": "The General Insurance Council's chair says insurers have joined the exchange while hospital participation lags.",
+      "establishes": "Hospital adoption was the bottleneck in late 2025.",
+      "doesNotEstablish": "Adoption in 2026, or any patient-facing view.",
+      "confidence": "medium",
+      "anchors": [
+        "Tapan Singhel",
+        "hospital participation has been slow"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s28",
+      "title": "Health insurers disallowed claims worth Rs 15,100 crore during FY24",
+      "publisher": "Business Standard, from Press Trust of India",
+      "url": "https://business-standard.com/industry/news/health-insurers-disallowed-claims-worth-rs-15-100-cr-during-fy24-irdai-124123000562_1.html",
+      "kind": "press",
+      "publishedOn": "2024-12-30",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports the regulator's figures for the year before: Rs 15,100 crore disallowed, Rs 10,937.18 crore refused, and 71.29% of claimed value paid.",
+      "establishes": "The same split, with deductions above refusals, appears in independently reported regulator data for 2023-24.",
+      "doesNotEstablish": "The 2024-25 amounts, or whether any of the deductions were wrong.",
+      "confidence": "medium",
+      "anchors": [
+        "15,100 crore",
+        "10,937.18 crore",
+        "71.29 per cent"
+      ],
+      "problemEvidence": true
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-12-29",
+      "entry": "First investigation. The appeal-writing idea with a share of recovery was set aside because the typical deduction is too small. The 71% ombudsman figure was checked against source tables and could not be reproduced for health."
+    }
+  ]
+}

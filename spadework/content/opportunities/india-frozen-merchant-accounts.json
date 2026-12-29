@@ -1,0 +1,907 @@
+{
+  "slug": "india-frozen-merchant-accounts",
+  "title": "Small Indian shops whose bank account is frozen over a customer's UPI payment",
+  "oneLine": "The way out is now free, but only a bank branch can file it, and only if the branch is convinced the sale was real. A paid unfreezing app has nothing to sell. The gap is a sale record the shop never made and a branch officer who rarely sees such a case.",
+  "sectors": [
+    "Small retail and street vending",
+    "Digital payments",
+    "Banking operations",
+    "Legal help"
+  ],
+  "regions": [
+    "India"
+  ],
+  "status": "investigating",
+  "statusReason": "The problem is well proven by court orders, the Home Ministry procedure and local reporting. A business is not. We found no sign that shopkeepers, banks or payment companies pay for the one job that looks open, and the direct-to-shopkeeper version fails on cost. This stays at investigating until a sponsor pays for a prepared case file.",
+  "confidence": {
+    "level": "low",
+    "reason": "High confidence in the rules and in the harm. Low confidence in any business: the official route is free [s1], a fixed-fee helper already exists [s14], and the figures on how well the free route works come from one press report of a court filing [s7]."
+  },
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-04-30",
+  "reviewTrigger": "Any bank adopting the RBI procedure before 1 July 2027, publication of state-wise and bank-wise grievance figures in the Supreme Court case, or the Home Ministry letting account holders or payment companies file grievances directly.",
+  "problem": {
+    "summary": "A fraudster, or someone holding stolen money, buys goods and pays by UPI. When the victim complains, the national system traces the money from account to account and the shop's account is held or frozen, often on the word of police in another state. A liquor shop in Andhra Pradesh lost use of Rs 8,26,633 over a Rs 1,000 sale from 19 August 2025 until a High Court order of 22 June 2026, about ten months [s8]. A Delhi food vendor was frozen over Rs 105 [s9].",
+    "visibleSymptom": "A supplier payment fails. The branch says the account is frozen on a cyber police request, often without naming the complaint, the amount or the officer.",
+    "rootCause": "Tracing is automatic and fast; clearing is manual and slow. The money trail does not say whether a payment was a sale or a transfer between fraudsters. For the smallest shops nobody else in the chain holds the money or a description of the sale, because the payment goes straight from the customer's bank to the shop's bank [s12]."
+  },
+  "workflow": {
+    "performs": "The shopkeeper, a branch officer who files the grievance, and an investigating officer who may be in another state [s1]. A lawyer joins when that fails.",
+    "feels": "The shopkeeper, the staff and suppliers waiting for payment, and the family living off the same account.",
+    "buys": "Today the shopkeeper pays a lawyer or a document service [s14][s15]. Banks buy software that applies holds quickly [s16]. We found nobody buying help to clear an honest shop.",
+    "steps": [
+      {
+        "step": "Customer scans the QR code, pays and leaves",
+        "actor": "Shopkeeper",
+        "tool": "QR code, soundbox or phone alert",
+        "breaks": "The alert records an amount, not what was sold. A guide for frozen shops asks for a bill, stock entry or camera footage that matches the amount and time, and warns that footage gets overwritten [s13]."
+      },
+      {
+        "step": "Victim complains and the system marks accounts along the trail",
+        "actor": "National cyber fraud system, police and banks",
+        "tool": "NCRP-CFCFRMS",
+        "breaks": "A practising lawyer reports holds landing at the ninth and tenth layer of a trail, with little human checking afterwards [s6]."
+      },
+      {
+        "step": "Bank applies a hold on the amount, stops digital banking or freezes the account",
+        "actor": "Bank",
+        "tool": "Core banking system",
+        "breaks": "The procedure is written around the reported amount [s1], yet whole accounts were still frozen in 2026 over Rs 980 and Rs 36,000 [s4][s10]."
+      },
+      {
+        "step": "Shopkeeper learns of it and asks why",
+        "actor": "Shopkeeper and branch",
+        "tool": "Branch visit",
+        "breaks": "The Allahabad High Court found that at times even the bank does not know the disputed amount or what to do next [s4]."
+      },
+      {
+        "step": "Branch re-checks identity and papers, and files a grievance within 7 days if convinced the payment was genuine",
+        "actor": "Branch officer",
+        "tool": "Grievance Redressal Module",
+        "breaks": "The shopkeeper cannot file. The branch is a gate, and an unconvinced officer can stop the case there, leaving only court [s1][s18]."
+      },
+      {
+        "step": "Officer verifies, preferably by video, and decides within 15 days; silence sends it to a district officer",
+        "actor": "Investigating officer, then District Grievance Officer",
+        "tool": "Grievance Redressal Module",
+        "breaks": "By 30 September 2026 police had acted on 60,638 of 93,041 grievances [s7]. Acted on does not mean released."
+      },
+      {
+        "step": "If still stuck, go to a magistrate or the High Court",
+        "actor": "Lawyer",
+        "tool": "Application or writ petition",
+        "breaks": "Madhya Pradesh now says a writ should ordinarily wait until the 90-day grievance period has run [s10]."
+      }
+    ],
+    "cost": "The official route costs time only [s18]. A document service starts at Rs 5,000 [s14]. One lawyer's article puts the consultation at Rs 10,000 to 50,000 and says to plan for three to four months after filing a writ [s15]. Set against a disputed Rs 105 or Rs 1,000, legal help makes sense only because the rest of the balance is trapped too.",
+    "failureConsequence": "Stock cannot be bought and staff cannot be paid [s11]. Opening another account may not help: in the Allahabad case the trader's accounts at other banks were frozen as well [s4].",
+    "whyAlternativesInadequate": "The free route is better than its reputation, and a shop with a bill and a willing branch may need nothing else. It is weak where the shop has no record of the sale, does not know the route exists, or meets a branch officer handling a first case."
+  },
+  "inflection": {
+    "changes": [
+      {
+        "when": "2 January 2026",
+        "change": "The Home Ministry issued a national procedure with clocks for the bank (7 days) and the officer (15 days), and a route to end a contested hold after 90 days if nobody asks to keep it [s1]."
+      },
+      {
+        "when": "February 2026",
+        "change": "RBI told the industry that payments to the smallest merchants, known as P2PM, need no payment aggregator, and that checking those merchants is the acquiring bank's job [s12]."
+      },
+      {
+        "when": "April 2026",
+        "change": "The grievance module started working [s17]."
+      },
+      {
+        "when": "4 August 2026",
+        "change": "The Supreme Court said an affected person may ordinarily be encouraged to use the module first, without losing other remedies [s5]. Volume moves from courts to branches."
+      },
+      {
+        "when": "27 November 2026",
+        "change": "RBI's rules became final and start on 1 July 2027, or earlier if a bank chooses [s2]. They mainly govern holds a bank places by itself."
+      }
+    ],
+    "buildableNow": "Yes, and little of it is technical. The time limits and the facts an officer needs are public [s1]. Matching a UPI reference to a bill, and preparing a one-page explanation in the shopkeeper's language, is ordinary work. The hard parts are access to the shop on the day of sale and a branch willing to accept the file."
+  },
+  "competitors": [
+    {
+      "name": "Grievance Redressal Module, through the bank branch",
+      "url": "https://caakhilesh.in/blog/grm-portal-cyber-crime-bank-account-unfreeze-lien-removal-process/",
+      "product": "The official route: the branch files, the police decide, district and state officers review [s1][s18]",
+      "targetCustomer": "Any account holder restricted after a complaint on the national portal",
+      "pricing": "Free [s18]",
+      "distribution": "About 1.28 lakh branches of 109 banks by 30 September 2026 [s7]",
+      "limitations": "No public login. The bank must be convinced first. Release still depends on an officer who may be in another state [s1].",
+      "gap": "Turning a shopkeeper's story and scraps of proof into a file the branch will accept on the first visit."
+    },
+    {
+      "name": "ApniLaw Services",
+      "url": "https://www.apnilaw.com/resources/frozen-bank-account-cyber-complaint-in-india-process-documents-cost/",
+      "product": "Online help to find the complaint, trace the payment and draft the representation [s14]",
+      "targetCustomer": "Frozen account holders across India, with a page aimed at shops [s13]",
+      "pricing": "From Rs 5,000 including GST; court representation is separate [s14]",
+      "distribution": "Search pages for each state and city",
+      "limitations": "No promise of release. The fee is about fifty times the disputed payment in the Rs 105 case (our arithmetic).",
+      "gap": "Shops that cannot pay Rs 5,000, or cannot find and use an English-language page."
+    },
+    {
+      "name": "Independent advocates",
+      "url": "https://sudhirrao.com/insights/bank-account-frozen-cyber-fraud-lien-legal-remedies-india.md",
+      "product": "Notices, magistrate applications and writ petitions [s15]",
+      "targetCustomer": "Account holders with a large trapped balance",
+      "pricing": "One advocate's article gives Rs 10,000 to 50,000 for consultation, depending on the case; no total is published [s15]",
+      "distribution": "Local bar, search articles and referrals",
+      "limitations": "Slow and out of proportion for a tea stall. Some courts now send people to the grievance route first [s10].",
+      "gap": "Everything below the amount at which a lawyer is worth hiring."
+    },
+    {
+      "name": "Clari5 Cybercrime Complaint Processing",
+      "url": "https://www.clari5.com/clari5-i4c-automation-solution",
+      "product": "Bank software that takes in portal complaints, finds accounts, marks liens and reports back [s16]",
+      "targetCustomer": "Large banks; the vendor says it is live at several public sector banks [s16]",
+      "pricing": "Not published",
+      "distribution": "Direct sales to banks",
+      "limitations": "The product page describes applying holds without manual work. It does not mention releasing them or handling grievances [s16].",
+      "gap": "The clearing side of the same desk. Clari5 could add it easily."
+    },
+    {
+      "name": "Razorpay and other full payment gateways",
+      "url": "https://razorpay.com/blog/how-payment-gateways-handle-law-enforcement-agency-lea-hold-requests-in-india/",
+      "product": "Payment gateway with a ledger that can hold one disputed payment and show it to the merchant [s19]",
+      "targetCustomer": "Online and larger merchants",
+      "pricing": "Not published on the page read",
+      "distribution": "Online sign-up and sales",
+      "limitations": "Works while the money is in the gateway's pooled account. Once settled, the shop's own bank account can still be frozen [s19].",
+      "gap": "Small counter shops, whose money never passes through a pooled account [s12]."
+    },
+    {
+      "name": "Vyapar and similar billing apps",
+      "url": "https://echai.ventures/startingup/r/vyapar-plans-and-pricing--t5-su-tools-money-r003",
+      "product": "Phone billing with stock and invoices in several Indian languages [s20]",
+      "targetCustomer": "Shops, traders and small manufacturers",
+      "pricing": "Basic Android billing free; Android Silver listed at Rs 699 a year, according to a third-party directory [s20]",
+      "distribution": "App store and resellers",
+      "limitations": "Needs someone to enter each sale. Hard to imagine at a food cart selling Rs 20 items (our judgement).",
+      "gap": "A record made only for the few unusual payments, in one tap."
+    }
+  ],
+  "failures": [
+    {
+      "name": "Fixing it with court rulings",
+      "attempted": "In 2023 the Kerala High Court held that a freeze should be limited to the amount police named. The Home Ministry's own procedure cites that ruling [s1].",
+      "outcome": "In August 2026 the Allahabad High Court still described itself as flooded with such petitions [s4].",
+      "why": "Each ruling frees one account. The same court noted that even after ordering a lien instead of a freeze, there had been no mechanism to release the lien [s4].",
+      "lesson": "A legal right did not reach the branch counter. Work on the counter, not on another precedent."
+    },
+    {
+      "name": "Indore garment traders' UPI boycott, December 2024",
+      "attempted": "A traders' association refused UPI and took cash or cards to protest against frozen accounts [s21].",
+      "outcome": "Police warned that refusing UPI could be illegal and said accounts would reopen once holders gave proper documents [s21]. Similar freezes were still being reported in 2026 [s11].",
+      "why": "Shops cannot easily drop UPI, and the boycott did not supply the papers that police wanted.",
+      "lesson": "Trader associations care enough to act together, which makes them a possible channel. Their demand was a policy change, not a product."
+    },
+    {
+      "name": "Akosha, a consumer complaint service",
+      "attempted": "An Indian company that helped people pursue complaints against businesses online [s22].",
+      "outcome": "It became Helpchat, a chat assistant, in July 2015 [s22].",
+      "why": "Its founder said more users were contacting companies for information than to complain [s22]. That is the founder's account and does not prove the complaint work lost money.",
+      "lesson": "Complaints are rare events for any one person. A service that waits for them has to find each customer again."
+    }
+  ],
+  "orders": {
+    "first": [
+      "Shops lose working money over sales they had no way to vet [s8][s9]."
+    ],
+    "second": [
+      "Branches become the first judge of whether a sale was real, a job most of them seldom do.",
+      "Shops that have been frozen may push customers back to cash, which costs payment companies volume (inference; the Indore boycott points that way [s21])."
+    ],
+    "third": [
+      "If banks keep good hold and release records from July 2027, wrongful holds could be measured by bank and police district for the first time (inference from the record-keeping duty [s2])."
+    ]
+  },
+  "transfer": {
+    "from": "Insurance Samadhan, which takes insurance complaints for a Rs 500 registration fee and 9% of the money recovered, as reported in 2020 [s23]",
+    "insight": "A success fee works when the disputed sum is large and is the prize. Here the disputed sum can be Rs 105 and the real loss is time without the account. A percentage fee fails, so the cost has to be tiny or carried by a sponsor. The useful part to copy is its screening: it accepts only a few cases in every hundred [s23]."
+  },
+  "insight": {
+    "obvious": "Build an app or legal service that unfreezes accounts, or wait for RBI's new rules to end the problem.",
+    "deeper": "The official route already has tens of thousands of cases, but they are spread thin. Reported figures give 93,041 grievances across about 1.28 lakh branches in roughly six months [s7]. That is under one case per branch (our arithmetic; the real spread is uneven). So the typical officer who decides whether a shop is honest may be doing it for the first time.",
+    "overlooked": "The smallest shops are the least protected by design. When money passes through a payment aggregator, the procedure tells the aggregator to hold it before settlement, or to upload settlement details if goods were delivered, and it spares pooled accounts from some holds [s1]. A P2PM payment skips all that: it lands directly in the shop's bank account, and the QR or soundbox company is only a technology provider [s12]. No one in the middle has a duty to say that it was a sale.",
+    "timing": "The final RBI rules do not erase this, and they are harsher than the draft in two ways. A customer gets 7 days to explain, where the draft gave 20 [s2][s3]. The draft capped a bank's own hold at 60 days; the final text lifts it on day 31 only if the bank is satisfied, and otherwise lets it continue [s2][s3]. When police have issued a direction, the bank must follow it [s2]. A shop without a ready record will have less time, not more.",
+    "contrarian": "Do not charge the shopkeeper, and do not sell unfreezing. The filing is free and cannot be done by an outsider [s18], and paid unfreeze agents are what a careful free guide warns against [s18]. The thing worth making is dull: a note of what was sold, made at the counter when an unusual payment arrives, plus a one-page file a branch can check in ten minutes.",
+    "strategic": "Start with the groups who meet the problem repeatedly: a traders' association in one market town, or an acquiring bank with many small QR merchants. Give the shop the note and the file free. Test whether the sponsor pays per file. The Rs 1,000 liquor sale shows the prize: one matched bill might have saved ten months [s8] (inference; the court never tested such a bill)."
+  },
+  "commercial": {
+    "whoPays": "Not the shopkeeper. The best guess is an acquiring bank or the soundbox company working for it; next, a traders' association; last, a bank's grievance desk. None was found paying today.",
+    "why": "Acquirers now earn from active small shops. NPCI's November 2026 scheme pays acquiring banks Rs 750 for a soundbox and Rs 300 for a QR code at a new small merchant, but only after 25 eligible payments in any two months of a quarter, and it also rewards volume growth [s24]. A frozen shop probably stops taking QR payments, so keeping it open has some value (inference).",
+    "how": "Price hypothesis, untested: Rs 300 to 500 per completed file, paid by the sponsor, below the Rs 750 soundbox payment [s24] and a tenth or less of the Rs 5,000 private fee [s14]. Free to the shop. The ceiling is low: grievances at the reported pace, about 1.86 lakh a year, at Rs 500 each come to about Rs 9.3 crore a year for every kind of account holder, not only shops (our arithmetic from [s7]).",
+    "firstCustomers": "Liquor, mobile phone, fuel, grocery and garment shops, through their associations. Liquor and garment trade bodies have already spoken up [s11][s21]. Begin in one city and one language, such as Telugu in Hyderabad or Hindi in Indore."
+  },
+  "validation": {
+    "exists": {
+      "answer": "Yes. Shops frozen over ordinary sales appear in High Court orders and in reports from Kerala, Haryana, Delhi, Telangana and Madhya Pradesh from 2023 to 2026 [s8][s9][s10][s11][s25][s26].",
+      "confidence": "high"
+    },
+    "frequency": {
+      "answer": "Rare for one shop, common across the country. The grievance portal took 93,041 cases by 30 September 2026 [s7]. How many were merchants is not published. We found no official count of frozen accounts: Parliament was given complaints and money held, not accounts frozen [s17][s27].",
+      "confidence": "medium"
+    },
+    "pain": {
+      "answer": "Severe when the whole account is frozen, since stock, wages and household money stop together [s11][s25]. Mild when only a small amount is held.",
+      "confidence": "high"
+    },
+    "who": {
+      "answer": "Shops selling goods that are easy to resell or consume (our inference from the cases), and street vendors who use a personal savings account for trade. The Delhi vendor's account was a savings account [s9].",
+      "confidence": "medium"
+    },
+    "buyer": {
+      "answer": "Unproven. Shopkeepers pay lawyers in a crisis. Banks buy hold-marking software [s16]. No budget for clearing honest merchants was found.",
+      "confidence": "low"
+    },
+    "alternatives": {
+      "answer": "Free bank-filed grievance, a Rs 5,000 document service, lawyers, and free or cheap billing apps [s14][s15][s18][s20].",
+      "confidence": "high"
+    },
+    "insufficiency": {
+      "answer": "They act after the event, or need a bill that a small counter does not write. That small shops lack such records is our inference; no survey was found.",
+      "confidence": "medium"
+    },
+    "barriers": {
+      "answer": "Low for software. High for trust: shopkeepers are warned about fake unfreeze agents [s18], and only a bank can file [s1].",
+      "confidence": "medium"
+    },
+    "buildable": {
+      "answer": "Yes. A one-tap or voice note tied to a UPI reference, a checklist and a printed file use existing tools. A pilot could run on paper and WhatsApp.",
+      "confidence": "high"
+    },
+    "reach": {
+      "answer": "Only through associations, soundbox field staff or bank branches. Finding single shops through adverts would cost more than any fair fee.",
+      "confidence": "medium"
+    },
+    "size": {
+      "answer": "Probably too small for a stand-alone company. Our ceiling is about Rs 9.3 crore a year, before asking who would pay [s7].",
+      "confidence": "low"
+    },
+    "failure": {
+      "answer": "Branches that ignore outside files, police who do not respond whatever the evidence, or the government opening direct filing.",
+      "confidence": "medium"
+    }
+  },
+  "risks": [
+    {
+      "risk": "The free route improves enough that no helper is needed. About two in three grievances had been acted on within the first six months or so [s7].",
+      "severity": "high",
+      "mitigation": "Treat that as success for shopkeepers. Offer the record and checklist as a free public guide first, and build only what branches still ask for."
+    },
+    {
+      "risk": "A fraudster uses the service to make a false sale look genuine.",
+      "severity": "high",
+      "mitigation": "Accept only records made at the time of sale. Never create a bill afterwards. Turn away cash-for-UPI swaps, which PhonePe warns can lead to a frozen account [s28]."
+    },
+    {
+      "risk": "Shopkeepers mistake it for one of the fake unfreeze agents.",
+      "severity": "medium",
+      "mitigation": "Charge the shop nothing, never ask for an OTP or a password, and work under the name of a known association or bank."
+    },
+    {
+      "risk": "Good evidence does not move an officer in another state, so the file changes nothing. In the Andhra case the bank and the Patna cyber cell did not even appear in court [s8].",
+      "severity": "high",
+      "mitigation": "Measure days to release for prepared and unprepared cases before charging anyone."
+    },
+    {
+      "risk": "Holding customer and sale details creates privacy duties.",
+      "severity": "medium",
+      "mitigation": "Keep the note on the shopkeeper's phone and share one transaction at a time."
+    }
+  ],
+  "killCriteria": [
+    "In 30 real cases, branches file grievances just as fast without a prepared file.",
+    "No acquiring bank, soundbox company or traders' association will pay Rs 300 per file after a free pilot of 50 cases.",
+    "Fewer than 1 in 10 shopkeepers still make the sale note after one month.",
+    "The Home Ministry allows direct filing by account holders, or payment companies are told to label merchant sales in the tracing system."
+  ],
+  "nextTests": [
+    "Sit with one traders' association and list every member frozen in 2026: amount, police state, days frozen, what proof was asked for, what was spent.",
+    "Visit 20 branches in one city and ask who files on the grievance module, how many they have filed, and what papers convinced them.",
+    "Ask 10 cyber police officers which single document most often clears a shop.",
+    "Give 50 small shops a way to note unusual payments, by voice in their own language or on paper, and count how many still do it after four weeks.",
+    "Ask two acquiring banks whether they can see frozen merchants, and what a dormant QR merchant costs them."
+  ],
+  "purchasingEvidence": [],
+  "openQuestions": [
+    "How many of the 93,041 grievances came from merchants, and how many ended in release?",
+    "Does the 90-day period run from the grievance or from the hold? The procedure's main text says the grievance, but its model notice says the hold [s1].",
+    "Does the 90-day release cover every amount? The main text sets no limit [s1]; a practising lawyer reads it as covering only sums below Rs 50,000 [s6].",
+    "Do officers accept a soundbox or app record without a bill? Nothing public answers this.",
+    "Will banks apply the RBI procedure before July 2027, and will they review older holds, which a footnote says they may [s2]?",
+    "Is the procedure available at branches in Indian languages? The copies we read are in English."
+  ],
+  "coverage": {
+    "investigated": [
+      "Home Ministry procedure of 2 January 2026, full text from a bank's copy",
+      "RBI final directions of 27 November 2026 for commercial banks, and a legal comparison with the September draft",
+      "Supreme Court order of 4 August 2026",
+      "High Court orders from Allahabad, Andhra Pradesh and Madhya Pradesh; report of the Delhi order",
+      "Two Parliament replies published by PIB, July and December 2026",
+      "Local and national reporting from Kerala, Haryana, Telangana and Madhya Pradesh",
+      "Prices or product pages for legal help, bank software, a payment gateway and billing apps",
+      "NPCI small-merchant scheme and RBI's position on P2PM, both through press reports"
+    ],
+    "unavailable": [
+      "RBI's statement on feedback received (rbidocs.rbi.org.in showed a CAPTCHA page; not attempted further), so reasons for the changes from the draft are unknown",
+      "The I4C status report of 7 October 2026 itself; its grievance figures come from a press report",
+      "An I4C letter of July 2026 said to list 857 pending writ petitions and state-wise backlogs; seen only on a blog, so not used",
+      "Moneylife report on the Rajasthan High Court rules (connection timed out)",
+      "Lok Sabha answer PDF on eparlib.sansad.in (connection timed out)",
+      "ThePrint reports (blocked page)",
+      "PhonePe soundbox price page (502); Vyapar's own price page returned no text, so a directory listing was used",
+      "Paytm and BharatPe: no merchant page on police freezes was found; not profiled",
+      "NPCI circulars on P2PM and the small-merchant scheme (not opened)",
+      "Reddit and trader WhatsApp groups (not attempted)",
+      "No shopkeeper, branch officer, police officer or lawyer was interviewed"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Standard Operating Procedure for NCRP-CFCFRMS, Custody, Restoration of Money and Grievance Redressal",
+      "publisher": "Ministry of Home Affairs (copy hosted by Zoroastrian Co-operative Bank)",
+      "url": "https://www.zoroastrianbank.bank.in/download/SOP-NCRP.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-01-02",
+      "accessedOn": "2026-12-29",
+      "observation": "Sets out who holds money at each stage, separate steps for merchants and payment aggregators, and a grievance path that starts when a bank is convinced a payment was genuine.",
+      "establishes": "The official route, its time limits, the bank's role as gatekeeper and the different handling of pooled accounts.",
+      "doesNotEstablish": "Whether banks and police follow it. It is an administrative procedure, and the copy is on a bank's site, not the ministry's.",
+      "confidence": "high",
+      "anchors": [
+        "Grievance Redressal Module",
+        "07 calendar days",
+        "15 calendar days",
+        "90 calendar days",
+        "Dr Sajeer"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s2",
+      "title": "Commercial Banks - Know Your Customer Second Amendment Directions, 2026",
+      "publisher": "Reserve Bank of India",
+      "url": "https://rbi.org.in/scripts/FS_Notification.aspx?Id=13763",
+      "kind": "primary",
+      "publishedOn": "2026-11-27",
+      "accessedOn": "2026-12-29",
+      "observation": "Lets a bank hold a suspicious amount or account, notify the customer, take an explanation within seven days, and refer the case to police. Holds may outlast 30 days if the bank is not satisfied.",
+      "establishes": "The rules are final, start on 1 July 2027 or earlier, and leave police directions binding on the bank.",
+      "doesNotEstablish": "How banks will apply them, or that they will reduce freezes ordered by police.",
+      "confidence": "high",
+      "anchors": [
+        "July 1, 2027",
+        "seven calendar days",
+        "31st day",
+        "mechanical application of hold",
+        "RBI/2026-27/311"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "Towards Certainty: RBI's Draft Directions on Debit Freeze",
+      "publisher": "Conventus Law",
+      "url": "https://conventuslaw.com/report/india-towards-certainty-rbis-draft-directions-on-debit-freeze/",
+      "kind": "analysis",
+      "publishedOn": "2026-10-06",
+      "accessedOn": "2026-12-29",
+      "observation": "Describes the September draft: 20 days for the customer to explain, a 60-day limit on a bank's own hold, and gaps left when police ask for the hold to continue.",
+      "establishes": "What the draft proposed, for comparison with the final text.",
+      "doesNotEstablish": "The final rules; the article was written before them.",
+      "confidence": "medium",
+      "anchors": [
+        "20-day window",
+        "60-day window",
+        "September 11, 2026",
+        "Malabar Gold"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "Ritesh Yadav v. Reserve Bank of India, 2026 LiveLaw (AB) 578",
+      "publisher": "Allahabad High Court, Lucknow Bench (hosted by LiveLaw)",
+      "url": "https://www.livelaw.in/pdf_upload/2026/08/14/ritesh-yadav-vs-reserve-bank-of-india-new-delhi-thru-its-governor-and-6-others-2026-livelaw-ab-578-allahabad-high-court-693898.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-08-06",
+      "accessedOn": "2026-12-29",
+      "observation": "A building-materials trader had accounts at several banks restricted over one Rs 36,000 credit traced by police in Karnataka. The court limited the hold and told banks to display the grievance route.",
+      "establishes": "Whole-account freezes continued in 2026, spread across banks, and reached courts in large numbers.",
+      "doesNotEstablish": "A count of petitions, or that the trader's credit was a genuine sale; that was not decided.",
+      "confidence": "high",
+      "anchors": [
+        "flooded with writ petitions",
+        "36,000",
+        "Vijayapura",
+        "Khalsa Medical Store",
+        "August 6, 2026"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "Order in Re: Victims of Digital Arrest Related to Forged Documents",
+      "publisher": "Supreme Court of India",
+      "url": "https://api.sci.gov.in/supremecourt/2025/59769/59769_2025_1_30_72575_Order_04-Aug-2026.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-08-04",
+      "accessedOn": "2026-12-29",
+      "observation": "Tells states to put the grievance module into use, asks High Courts to make it known, and asks for state-wise and bank-wise disposal figures.",
+      "establishes": "The grievance route is the encouraged first step, but not a bar to other remedies.",
+      "doesNotEstablish": "How well the module works.",
+      "confidence": "high",
+      "anchors": [
+        "1,23,590 branches",
+        "03.08.2026",
+        "in the first instance",
+        "36,290 cases"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s6",
+      "title": "Problem With CFCFRMS: Reading MHA's New Account-Freeze SOP",
+      "publisher": "LiveLaw",
+      "url": "https://www.livelaw.in/articles/cfcfrms-reading-mha-new-account-freeze-sop-537503",
+      "kind": "practitioner",
+      "publishedOn": "2026-06-11",
+      "accessedOn": "2026-12-29",
+      "observation": "A lawyer describes a firm held over transactions at the ninth and tenth layer, unanswered calls to police, and uneven use of the new procedure five months in.",
+      "establishes": "First-hand professional account of where the process stalls.",
+      "doesNotEstablish": "Typical durations or national rates. Some of its readings differ from the procedure's text.",
+      "confidence": "medium",
+      "anchors": [
+        "layers 9 and 10",
+        "Rs 13.5 lakh",
+        "11 Jun 2026",
+        "Rs. 50,000"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "Report on the MHA and I4C status report filed in the Supreme Court",
+      "publisher": "The420.in",
+      "url": "https://the420.in/digital-arrest-fraud-supreme-court-mha-i4c/",
+      "kind": "press",
+      "publishedOn": "2026-10-23",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports grievance portal coverage and volumes as of 30 September 2026, taken from a filing dated 7 October.",
+      "establishes": "Best available figures for how many people used the grievance route and how many cases police acted on.",
+      "doesNotEstablish": "How many were merchants, how many holds were released, or how long it took. The filing itself was not opened.",
+      "confidence": "medium",
+      "anchors": [
+        "93,041",
+        "60,638",
+        "109 banks",
+        "1.28 lakh"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s8",
+      "title": "Writ Petition 969 of 2026, order of 22 June 2026",
+      "publisher": "High Court of Andhra Pradesh (hosted by LiveLaw)",
+      "url": "https://www.livelaw.in/pdf_upload/2026/07/06/1-2-684649.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-06-22",
+      "accessedOn": "2026-12-29",
+      "observation": "A licensed liquor shop's current account was frozen after a Rs 1,000 UPI sale to a person later accused of cheating in Bihar.",
+      "establishes": "Dates, trapped balance and disputed sum for one ordinary retail sale.",
+      "doesNotEstablish": "How common a ten-month freeze is.",
+      "confidence": "high",
+      "anchors": [
+        "8,26,633",
+        "19.08.2025",
+        "969/2026",
+        "Patna"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s9",
+      "title": "Delhi High Court orders de-freezing of food vendor's account",
+      "publisher": "LiveLaw",
+      "url": "https://www.livelaw.in/high-court/delhi-high-court/delhi-high-court-cholle-bhature-vendor-bank-account-freezing-cyber-fraud-right-to-livelihood-278818",
+      "kind": "press",
+      "publishedOn": "2024-12-19",
+      "accessedOn": "2026-12-29",
+      "observation": "A small food seller's savings account was frozen over a Rs 105 credit linked to alleged cyber fraud. The court ordered it reopened.",
+      "establishes": "Even a street vendor with a tiny payment can lose the whole account, and that one had to go to the High Court.",
+      "doesNotEstablish": "What the case cost him. The full report is behind a paywall.",
+      "confidence": "high",
+      "anchors": [
+        "Rs. 105",
+        "19 Dec 2024",
+        "Ashok Vihar",
+        "savings bank account"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s10",
+      "title": "Archana v. State of Madhya Pradesh, Writ Petition 29117 of 2026",
+      "publisher": "High Court of Madhya Pradesh (hosted by LiveLaw)",
+      "url": "https://www.livelaw.in/pdf_upload/2026/07/28/archana-v-state-of-madhya-pradesh-689886.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-07-27",
+      "accessedOn": "2026-12-29",
+      "observation": "An operator of seven liquor shops had an account holding over Rs 2.5 crore frozen for a Rs 980 credit. The court sent the case back to the officer and set guidelines.",
+      "establishes": "Courts are steering cases to the grievance route and ordinarily expect 90 days to pass first.",
+      "doesNotEstablish": "That every High Court agrees. The petitioner is a mid-sized business, not a small shop.",
+      "confidence": "high",
+      "anchors": [
+        "2,51,72,192.57",
+        "Rs. 980",
+        "29117",
+        "period of 90 days"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s11",
+      "title": "Shopkeepers pay the price for fraudsters' QR payments in Telangana",
+      "publisher": "Telangana Today",
+      "url": "https://telanganatoday.com/shopkeepers-pay-the-price-for-fraudsters-qr-payments-in-telangana",
+      "kind": "press",
+      "publishedOn": "2026-06-24",
+      "accessedOn": "2026-12-29",
+      "observation": "Merchants around Hyderabad describe frozen business accounts, unpaid wages and missed stock. A liquor dealers' association speaks for them.",
+      "establishes": "The problem continued months after the new procedure, and trade bodies are engaged.",
+      "doesNotEstablish": "Numbers of shops affected.",
+      "confidence": "medium",
+      "anchors": [
+        "Telangana Wine Dealers Association",
+        "24 June 2026",
+        "No Objection Certificates"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s12",
+      "title": "RBI gives compliance breather for small-merchant UPI transactions",
+      "publisher": "Business Standard",
+      "url": "https://www.business-standard.com/finance/news/rbi-gives-compliance-breather-for-small-merchant-upi-transactions-126022601192_1.html",
+      "kind": "press",
+      "publishedOn": "2026-02-27",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports an RBI reply to an industry body: payments to the smallest merchants move bank to bank, need no aggregator, and leave merchant checks with the acquiring bank.",
+      "establishes": "Why no payment company holds a small shop's money or carries an aggregator's duties for it.",
+      "doesNotEstablish": "How RBI views freezes; the article is about compliance cost. RBI's letter itself was not opened.",
+      "confidence": "medium",
+      "anchors": [
+        "P2PM",
+        "technology service provider",
+        "Feb 27 2026",
+        "acquiring bank"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s13",
+      "title": "Shop account frozen after a customer's UPI payment",
+      "publisher": "ApniLaw",
+      "url": "https://www.apnilaw.com/resources/merchant-account-frozen-customer-upi-payment/",
+      "kind": "vendor",
+      "publishedOn": "2026-12-17",
+      "accessedOn": "2026-12-29",
+      "observation": "Lists the proof a shop should gather, from bills to camera footage, and warns against writing a bill after the event.",
+      "establishes": "What a paid helper considers useful evidence.",
+      "doesNotEstablish": "What police actually accept. The page sells a service.",
+      "confidence": "medium",
+      "anchors": [
+        "Rs 5,000",
+        "Camera footage",
+        "17 December 2026",
+        "Delivery challan"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s14",
+      "title": "Frozen Bank Account Unfreeze: process, documents, cost",
+      "publisher": "ApniLaw",
+      "url": "https://www.apnilaw.com/resources/frozen-bank-account-cyber-complaint-in-india-process-documents-cost/",
+      "kind": "vendor",
+      "publishedOn": "2026-12-17",
+      "accessedOn": "2026-12-29",
+      "observation": "Offers a nationwide online service at a stated starting fee and excludes court work and any promise of release.",
+      "establishes": "A direct-to-customer product with a public price already exists.",
+      "doesNotEstablish": "Sales volume or success rate.",
+      "confidence": "high",
+      "anchors": [
+        "₹5,000",
+        "inclusive of GST",
+        "17 December 2026"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s15",
+      "title": "Bank account frozen under a cyber fraud lien: legal roadmap",
+      "publisher": "Sudhir Rao, advocate",
+      "url": "https://sudhirrao.com/insights/bank-account-frozen-cyber-fraud-lien-legal-remedies-india.md",
+      "kind": "vendor",
+      "publishedOn": "2026-08-09",
+      "accessedOn": "2026-12-29",
+      "observation": "An advocate gives a broad consultation fee range and a rough time to a writ outcome, and says there is no fixed total.",
+      "establishes": "One published indication of what a lawyer may cost and how long a writ may take.",
+      "doesNotEstablish": "Market rates; it is one author promoting legal services.",
+      "confidence": "low",
+      "anchors": [
+        "10,000 to 50,000",
+        "3–4 months",
+        "Article 226"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s16",
+      "title": "Cybercrime Complaint Processing Solution",
+      "publisher": "Clari5",
+      "url": "https://www.clari5.com/clari5-i4c-automation-solution",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Markets hands-off intake of portal complaints and lien marking to banks, and claims use at several public sector banks.",
+      "establishes": "Banks have a commercial product for applying holds.",
+      "doesNotEstablish": "Its price, its results, or that it lacks a release feature; the page simply does not mention one.",
+      "confidence": "medium",
+      "anchors": [
+        "lien marking",
+        "public sector bank",
+        "Golden Hour",
+        "No manual intervention"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s17",
+      "title": "CFCFRMS 2.0 Platform, Lok Sabha reply",
+      "publisher": "Press Information Bureau, Ministry of Home Affairs",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2290377",
+      "kind": "primary",
+      "publishedOn": "2026-07-28",
+      "accessedOn": "2026-12-29",
+      "observation": "The government says the grievance and restoration modules have worked since April 2026 and reports money saved and complaints handled.",
+      "establishes": "Official start of the grievance module and scale of the tracing system.",
+      "doesNotEstablish": "Any count of accounts frozen or wrongly held.",
+      "confidence": "high",
+      "anchors": [
+        "11,158 Crore",
+        "32.80 lakh",
+        "April, 2026",
+        "1,586 entities"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s18",
+      "title": "GRM Portal: how to unfreeze a bank account or remove a lien through your bank",
+      "publisher": "CA Akhilesh Kumar",
+      "url": "https://caakhilesh.in/blog/grm-portal-cyber-crime-bank-account-unfreeze-lien-removal-process/",
+      "kind": "practitioner",
+      "publishedOn": "2026-12-02",
+      "accessedOn": "2026-12-29",
+      "observation": "A chartered accountant explains that people cannot log in themselves, lists documents, supplies a sample letter and warns against paid agents.",
+      "establishes": "The route is free and starts at the branch, and good free guidance exists in English.",
+      "doesNotEstablish": "How branches behave in practice. Its section on RBI still describes the draft.",
+      "confidence": "medium",
+      "anchors": [
+        "There is no public login",
+        "02 Dec 2026",
+        "7 calendar days",
+        "unfreeze fee"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s19",
+      "title": "How payment gateways handle law enforcement hold requests in India",
+      "publisher": "Razorpay",
+      "url": "https://razorpay.com/blog/how-payment-gateways-handle-law-enforcement-agency-lea-hold-requests-in-india/",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Separates a hold inside the gateway's pooled account from a seizure of the merchant's own bank account after settlement.",
+      "establishes": "Merchants on a full gateway can have one transaction held instead of a whole account.",
+      "doesNotEstablish": "How often this works, or anything about counter shops using simple QR codes.",
+      "confidence": "medium",
+      "anchors": [
+        "Scenario B",
+        "UTR",
+        "Day 75",
+        "9.5"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s20",
+      "title": "Vyapar plans and pricing",
+      "publisher": "eChai Ventures",
+      "url": "https://echai.ventures/startingup/r/vyapar-plans-and-pricing--t5-su-tools-money-r003",
+      "kind": "analysis",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A startup directory lists a free phone plan, yearly prices and support for several Indian languages.",
+      "establishes": "Basic billing records can be made free on a phone.",
+      "doesNotEstablish": "Current official prices, or that small shops use it for every sale.",
+      "confidence": "low",
+      "anchors": [
+        "₹699",
+        "₹3,799",
+        "Telugu"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s21",
+      "title": "Garment traders protest UPI payment freeze in Indore",
+      "publisher": "Devdiscourse, with agency inputs",
+      "url": "https://www.devdiscourse.com/article/business/3208368-garment-traders-protest-upi-payment-freeze-in-indore",
+      "kind": "press",
+      "publishedOn": "2024-12-27",
+      "accessedOn": "2026-12-29",
+      "observation": "A garment traders' body stopped taking UPI over members' frozen accounts. Police defended freezing and asked for documents.",
+      "establishes": "Organised trader anger, and police saying that papers are the way out.",
+      "doesNotEstablish": "How many shops were frozen or how the protest ended.",
+      "confidence": "medium",
+      "anchors": [
+        "27-12-2024",
+        "Indore",
+        "proper documentation"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s22",
+      "title": "Akosha is now chat-based personal assistant Helpchat",
+      "publisher": "BW Businessworld",
+      "url": "https://businessworld.in/article/akosha-is-now-chat-based-personal-assistant-helpchat-83671",
+      "kind": "press",
+      "publishedOn": "2015-07-15",
+      "accessedOn": "2026-12-29",
+      "observation": "The founder of a complaint service explains the move to a general assistant.",
+      "establishes": "An Indian consumer complaint company left that business.",
+      "doesNotEstablish": "That complaint handling was unprofitable.",
+      "confidence": "medium",
+      "anchors": [
+        "Jul 15, 2015",
+        "Akosha",
+        "Ankur Singla"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s23",
+      "title": "This startup helps customers fight insurance claim rejection",
+      "publisher": "Business Today",
+      "url": "https://www.businesstoday.in/amp/personal-finance/insurance/story/this-startup-helps-customers-fight-insurance-claim-rejection-243124-2020-01-28",
+      "kind": "press",
+      "publishedOn": "2020-01-28",
+      "accessedOn": "2026-12-29",
+      "observation": "Describes a grievance company with a small entry fee and a share of the money recovered, which rejects most enquiries.",
+      "establishes": "A working fee model for complaint help in India at that date.",
+      "doesNotEstablish": "Its current fees, or that the model suits very small sums.",
+      "confidence": "medium",
+      "anchors": [
+        "Rs 500 registration fee",
+        "9 per cent",
+        "three-four cases out of 100"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s24",
+      "title": "NPCI unveils MDR-funded scheme to promote UPI among small merchants",
+      "publisher": "Inc42",
+      "url": "https://inc42.com/buzz/npci-unveils-new-mdr-funded-scheme-to-promote-upi-among-small-merchants/",
+      "kind": "press",
+      "publishedOn": "2026-11-12",
+      "accessedOn": "2026-12-29",
+      "observation": "Acquiring banks are paid for new QR codes and soundboxes once a small merchant is active, and for growth in small payments.",
+      "establishes": "Someone other than the shopkeeper now earns money from active small merchants.",
+      "doesNotEstablish": "That acquirers lose noticeable money when shops are frozen, or would pay to prevent it.",
+      "confidence": "medium",
+      "anchors": [
+        "₹750",
+        "₹300",
+        "25 eligible transactions",
+        "UPI Vyapaar Saksham Scheme"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s25",
+      "title": "Bank accounts can be frozen for no fault of yours: what UPI users learned in Kerala",
+      "publisher": "The News Minute",
+      "url": "https://www.thenewsminute.com/kerala/bank-acs-can-be-frozen-no-fault-yours-what-upi-users-learned-kerala-175940",
+      "kind": "press",
+      "publishedOn": "2023-04-15",
+      "accessedOn": "2026-12-29",
+      "observation": "Interviews with small food sellers whose accounts were frozen on instructions from police in other states, with little help from banks.",
+      "establishes": "First-hand accounts from shopkeepers, and that the problem was plain by early 2023.",
+      "doesNotEstablish": "Current conditions; it predates the new procedure.",
+      "confidence": "medium",
+      "anchors": [
+        "15 Apr 2023",
+        "Gujarat cyber police",
+        "Federal Bank",
+        "poultry shop"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s26",
+      "title": "A Rs 4.43 crore scam, 36,000 frozen accounts",
+      "publisher": "The420.in",
+      "url": "https://the420.in/faridabad-cyber-scam-upi-fraud-accounts-frozen-home-ministry/",
+      "kind": "press",
+      "publishedOn": "2025-12-15",
+      "accessedOn": "2026-12-29",
+      "observation": "One fraud investigated in Faridabad is said to have led to more than 36,000 frozen accounts, many held by small merchants, with 10 to 12 reactivation requests a week at the police station.",
+      "establishes": "How widely one case can spread, and that police themselves asked for a check before freezing.",
+      "doesNotEstablish": "An audited count; the figure is a press report.",
+      "confidence": "low",
+      "anchors": [
+        "36,000",
+        "₹826",
+        "10–12 new requests",
+        "Faridabad"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s27",
+      "title": "Cyber Fraud Mitigation Centre, Lok Sabha reply",
+      "publisher": "Press Information Bureau, Ministry of Home Affairs",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2352987",
+      "kind": "primary",
+      "publishedOn": "2026-12-22",
+      "accessedOn": "2026-12-29",
+      "observation": "Gives cumulative complaints, money under lien and first-layer mule accounts shared with banks up to 30 November 2026.",
+      "establishes": "Scale of holds by value: Rs 13,485 crore across all cases.",
+      "doesNotEstablish": "How many accounts were frozen or how many holders were innocent.",
+      "confidence": "high",
+      "anchors": [
+        "82.82 lakh",
+        "13,485 Crore",
+        "36,13,200",
+        "30.11.2026"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s28",
+      "title": "Digital-for-physical cash scam: why you shouldn't accept UPI transfers in return for cash",
+      "publisher": "PhonePe",
+      "url": "https://www.phonepe.com/blog/trust-and-safety/digital-for-physical-cash-scam-why-you-shouldnt-accept-upi-transfers-in-return-for-physical-cash/",
+      "kind": "vendor",
+      "publishedOn": "2026-08-05",
+      "accessedOn": "2026-12-29",
+      "observation": "Warns shopkeepers that giving cash for a UPI transfer can end in a frozen account or a blocked merchant profile.",
+      "establishes": "One avoidable cause, and that a leading QR company answers with advice.",
+      "doesNotEstablish": "Any PhonePe help for shops frozen after a real sale; none was found on the page.",
+      "confidence": "medium",
+      "anchors": [
+        "05 August, 2026",
+        "frozen bank accounts",
+        "QR for ATM"
+      ],
+      "problemEvidence": false
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-12-29",
+      "entry": "First investigation. Dropped the paid unfreezing service because filing is free, bank-only and out of proportion for small sums. Kept a sponsor-paid sale record and case file as an untested idea. Confirmed that the RBI rules are final."
+    }
+  ]
+}

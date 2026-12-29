@@ -1,0 +1,227 @@
+{
+  "slug": "agents-that-know-what-you-want",
+  "title": "Agents that trade shifts for you, once they can prove they understood you",
+  "oneLine": "When AI agents bargain for people, the larger loss may come from misunderstanding the person, not from weak bargaining. Build the measuring stick now, using work shifts, before anyone lets agents trade them.",
+  "field": "AI agents",
+  "horizon": "later",
+  "horizonReason": "Agents trading for people has been shown only in small trials, such as one with 201 staff at one AI company swapping books [s1]. Understanding people well enough, across languages and for things that matter, has not been shown.",
+  "kind": "bet",
+  "whatChanged": "In September 2026 Anthropic reported a book-swapping trial in which agents interviewed people and then traded for them. After a five-minute chat, the agent's ranking agreed with the person's own on 61% of pairs, where guessing gives 50%. The authors put 85% of the lost value down to imprecise knowledge of the person and 15% to the open trading floor [s1]. This is a maker studying its own models, so it needs outside repetition.",
+  "crowded": "The crowded version is a tougher negotiating bot. Benchmarks and simulated markets for agents are already well supplied, including Microsoft's open-source Magentic Marketplace [s6]. Work on shift scheduling software is an old field too.",
+  "angle": "Compete on understanding, not on bargaining. Shifts are a good test because a person's reasons are specific (a school run, a last bus, a second job) and because swaps can be painful: at IKEA stores in one US study, a swap had needed a paper form signed by both workers and their managers [s4]. If the bottleneck is knowing the person, a cheap model with a better interview might serve a low-paid worker as well as a costly one. That is a hypothesis, and it can be tested with a few dozen people.",
+  "hardPart": "Learning true preferences without tiring people out, and knowing when the agent is unsure. Researchers had 25 shift workers build models of their own preferences by comparing pairs of schedules and then checking the result [s2]; chat is easier but may be less exact. Language is a second gap: the best of eight tested text-matching models ranked the right instruction first for only 27.4% of cases across 12 Indian languages [s5]. That test is not an interview, but it warns against assuming English results carry over.",
+  "firstBuild": {
+    "what": "Make 10 cards describing made-up shifts, with day, hours, travel and pay. Ask 20 adult volunteers to rank them, then learn each person's order in three ways: a five-minute AI chat, 12 fixed either-or questions, and a one-page form. Vary which method comes first. Score each by how often it orders two cards as the person did, then run a simple swap rule on the results. Test the scoring code first on the public sushi rankings from 5,000 people [s7]. No employer, real shift or pay is involved.",
+    "effort": "Estimate: three to five weeks part-time for one experienced developer, including finding volunteers.",
+    "needs": [
+      "20 willing adults and a plain consent note; store no names",
+      "One AI model for the chat, hosted or local; check its current price first",
+      "The sushi ranking data, under its research-only and no-redistribution terms [s7]",
+      "A published swap method such as Top Trading Cycles, which finds rings of people who can all trade up",
+      "For a second round: speakers of one Indian language and a fluent reviewer"
+    ],
+    "doneWhen": "All 20 people have a ranking and three learned rankings, and a short report gives pair agreement for each method with an uncertainty range and minutes spent. It must state whether the chat beat the 12 fixed questions. A no is a useful result."
+  },
+  "whoCares": "Hourly workers whose week is set by others, shift managers, and worker groups that want a say in scheduling software. Later uses could include swapping duty rosters or school places. The point is to serve people who cannot buy the strongest agent.",
+  "whoPays": "Nobody was found paying for this. If it ever works, employers or scheduling software firms would be the likely payers, not workers. That creates a conflict, because the payer may want the agent to accept bad shifts, so the worker must be able to see and correct what it believes.",
+  "alreadyThere": [
+    {
+      "name": "Anthropic Project Swap",
+      "note": "The nearest demonstration: 201 staff, books and real swaps. The report lists its own limits, including staff who may trust the product more than most people [s1]."
+    },
+    {
+      "name": "Participatory worker models, University of Texas and others",
+      "note": "Let shift workers build and check a model of their own preferences. It shows a careful method on a small group, without agents trading [s2]."
+    },
+    {
+      "name": "Agentic-Priors",
+      "note": "Uses a language model's first guess about a user, then learns from actual choices. It was tested on seven choice datasets, which include transport and vehicle purchase [s8]."
+    },
+    {
+      "name": "Magentic Marketplace",
+      "note": "An open-source simulated market of buying and selling agents. Useful for studying trading, but its customers are simulated [s6]."
+    }
+  ],
+  "kills": [
+    "Short fixed questions match or beat the chat every time; then a form is enough and no agent is needed.",
+    "People's stated rankings change so much from day to day that there is no stable target to learn.",
+    "Employers use the preference data to push the least wanted shifts onto the most flexible people.",
+    "Labour rules or rest-time limits make automatic swaps impractical."
+  ],
+  "watch": [
+    "An independent repeat of the 61% result outside an AI company",
+    "Trials with real stakes, such as working hours, and with people who did not volunteer from a tech firm",
+    "Whether central matching keeps beating open haggling between agents; one 2026 simulation found it generally did [s3]",
+    "Published tests of preference interviews in Indian languages or by voice"
+  ],
+  "skills": [
+    "Interview and survey design",
+    "Basic statistics for rankings",
+    "Matching algorithms",
+    "Prompt and conversation design",
+    "Privacy-minded data handling"
+  ],
+  "difficulty": "months",
+  "confidence": {
+    "level": "low",
+    "reason": "The key finding comes from one company's study of its own staff and models, about books. The first test is cheap and informative, but the step to real shifts is unproven."
+  },
+  "notChecked": [
+    "The appendix and raw data of the book-swap study were not opened.",
+    "Results of the IKEA scheduling change were not read, only its baseline report.",
+    "Existing commercial shift-swap products were not compared.",
+    "No worker, manager or union was interviewed.",
+    "Rules on working hours and automated decisions in India, the EU or the US were not reviewed.",
+    "No study of preference interviews by voice for people who read little was found in our searches."
+  ],
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-09-30",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Project Swap: What happens when agents trade for us?",
+      "publisher": "Anthropic",
+      "url": "https://www.anthropic.com/research/project-swap",
+      "kind": "vendor",
+      "publishedOn": "2026-09-24",
+      "accessedOn": "2026-12-29",
+      "observation": "Staff were interviewed by an AI, whose agents then traded books for them. Outcomes were scored against rankings the agents never saw.",
+      "establishes": "In this setting, poor knowledge of the person cost more than poor trading.",
+      "doesNotEstablish": "That the split holds for other goods, other people or other makers' models.",
+      "confidence": "medium",
+      "anchors": [
+        "61% of pairs",
+        "201",
+        "0.60",
+        "85%"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "Participatory Algorithmic Management for Worker Well-Being",
+      "publisher": "University of Texas at Austin and co-authors",
+      "url": "https://minlee.ischool.utexas.edu/materials/Publication/2021-ParticipatoryWorkerWell-Being.pdf",
+      "kind": "academic",
+      "publishedOn": "2021",
+      "accessedOn": "2026-12-29",
+      "observation": "Shift workers compared pairs of possible schedules, and the tool showed them the learned model to check. Managers were interviewed as well.",
+      "establishes": "Workers can build and inspect a model of their own schedule preferences.",
+      "doesNotEstablish": "That such a model leads to better shifts.",
+      "confidence": "high",
+      "anchors": [
+        "25 shift workers",
+        "pairwise comparisons"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "Do Matching Mechanisms Work with LLM Agents?",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2606.03030",
+      "kind": "academic",
+      "publishedOn": "2026-06-02",
+      "accessedOn": "2026-12-29",
+      "observation": "In simulated one-to-one markets, central matching rules generally gave more stable and efficient results than free negotiation among agents.",
+      "establishes": "The market's rules matter when agents act for people.",
+      "doesNotEstablish": "Results with real people behind the agents.",
+      "confidence": "medium",
+      "anchors": [
+        "DO MATCHING MECHANISMS WORK WITH LLM AGENTS",
+        "EADA"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "IKEA Self-Scheduling Intervention: Baseline Report",
+      "publisher": "The Shift Project, Harvard Kennedy School",
+      "url": "https://shift.hks.harvard.edu/wp-content/uploads/2024/05/Ikea-Baseline-Report.pdf",
+      "kind": "academic",
+      "publishedOn": "2024-05",
+      "accessedOn": "2026-12-29",
+      "observation": "Before a change in software, swapping needed a paper form and signatures from both workers and their managers. The new process lets workers accept or reject swaps on screen.",
+      "establishes": "Shift swapping was cumbersome at a large employer, and simple software is a real rival.",
+      "doesNotEstablish": "That workers wanted an agent, or how the change turned out.",
+      "confidence": "high",
+      "anchors": [
+        "Kronos",
+        "swap shifts"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "One Instruction Does Not Fit All: How Well Do Embeddings Align Personas and Instructions in Low-Resource Indian Languages?",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2601.10205",
+      "kind": "academic",
+      "publishedOn": "2026-01-15",
+      "accessedOn": "2026-12-29",
+      "observation": "Eight models that match text by meaning were tested on pairing user descriptions with suitable instructions in Indian languages. The best put the right item first about a quarter of the time.",
+      "establishes": "Matching people to suitable requests in Indian languages is still weak for this class of model.",
+      "doesNotEstablish": "How well a chat model interviews a person in those languages.",
+      "confidence": "medium",
+      "anchors": [
+        "12 Indian languages",
+        "27.4"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "multi-agent-marketplace (Magentic Marketplace)",
+      "publisher": "GitHub",
+      "url": "https://github.com/microsoft/multi-agent-marketplace",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Microsoft's open repository for simulating markets of agents, under an MIT licence.",
+      "establishes": "A free simulator for agent trading already exists.",
+      "doesNotEstablish": "Current maintenance; dates of recent changes were not visible in the text we read.",
+      "confidence": "medium",
+      "anchors": [
+        "Simulate Agentic Markets",
+        "MIT license"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s7",
+      "title": "Sushi Data (00014)",
+      "publisher": "PrefLib",
+      "url": "https://preflib.github.io/PrefLib-Jekyll/dataset/00014",
+      "kind": "primary",
+      "publishedOn": "2014-07-09",
+      "accessedOn": "2026-12-29",
+      "observation": "Holds complete rankings of ten kinds of sushi from thousands of people, with terms that allow research use and forbid passing the data on.",
+      "establishes": "Real human rankings are available for testing scoring code.",
+      "doesNotEstablish": "Anything about shifts or conversations.",
+      "confidence": "high",
+      "anchors": [
+        "5000 Voters, 10 Alternatives",
+        "must not redistribute"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s8",
+      "title": "Agentic-Priors: Using Large Language Models to Address the Cold Start Problem in Preference Elicitation",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2610.21938",
+      "kind": "academic",
+      "publishedOn": "2026-10",
+      "accessedOn": "2026-12-29",
+      "observation": "A language model gives a first estimate of a user's trade-offs, which is then corrected by the choices the user makes. Gains were largest for the first users.",
+      "establishes": "Combining a model's guess with observed choices can beat starting from nothing.",
+      "doesNotEstablish": "That it works from open conversation or for shifts.",
+      "confidence": "medium",
+      "anchors": [
+        "seven choice datasets",
+        "Cold Start Problem"
+      ],
+      "problemEvidence": false
+    }
+  ]
+}

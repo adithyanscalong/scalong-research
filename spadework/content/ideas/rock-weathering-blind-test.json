@@ -1,0 +1,248 @@
+{
+  "slug": "rock-weathering-blind-test",
+  "title": "A blind test for carbon removal by crushed rock: can the soil samples really tell?",
+  "oneLine": "Companies spread crushed rock on farms and sell the carbon it is meant to remove. The signal in the soil is small and noisy. Build a public simulator that hides the true answer and shows which sampling plans and calculation methods find it.",
+  "field": "Energy and climate",
+  "horizon": "later",
+  "horizonReason": "The chemistry works, but how much carbon leaves the air, and when, is still disputed. A five-year trial found strong weathering [s3], while a 101-day pot experiment found weathering but no carbon removal in that time [s2]. Settling this needs years of field data. The simulator can be built now.",
+  "kind": "bet",
+  "whatChanged": "In November 2025 researchers published a fuller method for working out from soil samples how much rock has dissolved, with a study of when the signal beats the noise [s1]. In March 2026 the ERW Data Quarry added data from 635 rice farmers in Chhattisgarh, India, on request for non-commercial use [s5]. In April 2026 the non-profit CarbonPlan publicly questioned a credit issue that claimed 8.3 tonnes of CO2 per hectare per year, and said the published papers were not enough to check it [s4].",
+  "crowded": "The crowded version is another company spreading rock, or a dashboard that turns a developer's samples into credits. Buyers are already there: Frontier, a group that buys carbon removal in advance, lists eight contracted companies and $121.3M [s6]. Few people are paid to show when a measurement cannot support the claim.",
+  "angle": "Borrow the blind test from other sciences. Generate made-up fields where the true answer is known, hand out only the soil samples, and score each method on error and on false alarms in fields where nothing was removed. The 2025 paper gives the need: even at more than 100 tonnes of rock per hectare and over 10 samples per hectare, it expects average errors below 15% rather than near zero, and says many projects cannot meet such conditions [s1]. The unusual part is a second hidden number: rock dissolved is not the same as carbon removed, because soil can hold on to the dissolved minerals, as the pot experiment showed [s2].",
+  "hardPart": "Making false fields that behave like real ones. Soil varies within a few metres, samples are never taken in exactly the same place, and farmers add lime and manure. The delay between rock dissolving and carbon being locked away is the least known part. In the pot test most of the released minerals stayed in the topsoil [s2]. A simulator with the wrong delay would give false comfort, so it must show a range, not one answer.",
+  "firstBuild": {
+    "what": "Take the open SOMBA Python code [s7] and wrap it in a simulator. Inputs: field size, soil variation, rock dose, share dissolved, share of minerals held back by the soil, and number of samples. Produce 1,000 made-up fields per setting, including fields with zero dissolution, and hide the truth in a separate file. Score SOMBA's simple and full versions, then compare your planning results with Monty, an earlier open package written in Julia [s8]. Last, check that the made-up soil spread looks plausible beside the open German field dataset [s9].",
+    "effort": "Estimate: four to six weeks for one experienced developer, plus time to learn the chemistry. An hour with a soil scientist early on would save days.",
+    "needs": [
+      "Python with numpy, pandas and scipy, which SOMBA uses [s7]",
+      "SOMBA is under the GPL-3.0 licence, so code built on it must follow those terms [s7]",
+      "The German dataset on Zenodo, open without a request; the page we read points to a newer version, so use that [s9]",
+      "Access to the Indian rice data is by request, for non-commercial use only [s5]",
+      "A laptop; no lab or field"
+    ],
+    "doneWhen": "A public page shows, for a dose of 50 tonnes per hectare, how many samples keep the average error under 20% and false alarms under 5%, or states that no tested number does. A stranger can submit a method and get a score. With mineral hold-back switched on, the page shows how far 'rock dissolved' overstates 'carbon removed so far'."
+  },
+  "whoCares": "Buyers who want to know what they bought, honest developers who suffer when weak claims pass, and registries. Farmers matter too: Mati's Indian data comes from small rice farms [s5], and those farmers need to know if a carbon payment may later be withdrawn. Students get a rare open problem with real stakes.",
+  "whoPays": "We found nobody paying for an independent blind test. Buyers do spend on the credits: Frontier reports an average price of $362 a tonne under its purchase agreements [s6]. A buyer group, a registry or a research funder could sponsor it, but that is a guess. Taking money from developers would weaken its independence.",
+  "alreadyThere": [
+    {
+      "name": "SOMBA",
+      "note": "The 2025 method and code, with scripts that test it on made-up data [s1][s7]. It is a calculator for users, not a blind contest between methods. The repository had no stars when we looked."
+    },
+    {
+      "name": "Monty",
+      "note": "A simulation package in Julia for sample planning and uncertainty, written by staff of Lithos, the company whose credits were questioned [s8]. Close to this idea. Its authors work for a seller of credits, which is one reason for an outside test."
+    },
+    {
+      "name": "CarbonPlan",
+      "note": "Independent critics who publish their working in a notebook [s4]. They examine single claims. A shared test would let others do so at scale."
+    },
+    {
+      "name": "ERW Data Quarry (Cascade Climate)",
+      "note": "Collects real project data; its pipeline reached 26 datasets in March 2026 [s5]. It supplies data, not scores."
+    }
+  ],
+  "kills": [
+    "A direct and cheap way to measure carbon leaving the field replaces soil sampling.",
+    "Buyers leave this method after a scandal or a run of poor results, and nobody needs the test.",
+    "Real fields prove so varied that made-up ones tell you nothing useful. Comparing with open data early will show this.",
+    "A registry or university releases the same thing first, with better chemistry."
+  ],
+  "watch": [
+    "Whether Lithos or its registry publishes the data CarbonPlan asked for [s4].",
+    "Field trials of three years or more, like the Danish one [s3].",
+    "New open sets in the Data Quarry, above all from hot, wet places [s5].",
+    "Whether Frontier's price range of $270 to $500 a tonne moves [s6]."
+  ],
+  "skills": [
+    "Statistics and simulation",
+    "Python",
+    "Basic soil chemistry (can be learned)",
+    "Fair benchmark design",
+    "Explaining uncertainty"
+  ],
+  "difficulty": "months",
+  "confidence": {
+    "level": "medium",
+    "reason": "The measurement problem is well shown in peer-reviewed work [s1][s2][s3]. Whether developers or buyers would accept an outside score is unknown. If the whole method fails, the skills still apply to other noisy claims, such as soil carbon or fertiliser trials."
+  },
+  "notChecked": [
+    "Lithos's reply to CarbonPlan. We saw that a trade paper reported one, but the page was closed to us.",
+    "The credit registries' current calculation rules.",
+    "The Monty source code; we read the paper that describes it.",
+    "The contents of the German dataset; its page says it was made to study clay formation, so it may not hold every element SOMBA needs.",
+    "The Indian rice data, which needs an access request.",
+    "The health risk of fine rock dust and metals in the rock, which matters for farm work but not for a simulator."
+  ],
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-09-30",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "An Updated Framework and Signal-to-Noise Analysis of Soil Mass Balance Approaches for Quantifying Enhanced Weathering on Managed Lands",
+      "publisher": "Environmental Science & Technology (via PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12713775/",
+      "kind": "academic",
+      "publishedOn": "2025-11-20",
+      "accessedOn": "2026-12-29",
+      "observation": "Presents the SOMBA method and uses 998 soil samples from five fields to simulate error. Errors average below 15% only with over 100 tonnes per hectare in total and over 10 samples per hectare in its cautious case. Paired sampling does better.",
+      "establishes": "How large the measurement problem is and what drives it.",
+      "doesNotEstablish": "How well any commercial project measured its own fields.",
+      "confidence": "high",
+      "anchors": [
+        "998 total samples",
+        "100 t ha",
+        "Tim Jesper Suhrhoff"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "Weathering without realizing inorganic CO2 removal revealed through base cation monitoring",
+      "publisher": "SOIL (Copernicus)",
+      "url": "https://soil.copernicus.org/articles/12/421/2026/",
+      "kind": "academic",
+      "publishedOn": "2026-04-09",
+      "accessedOn": "2026-12-29",
+      "observation": "Maize grown in containers with basalt at up to 200 tonnes per hectare was followed for 101 days. The rock weathered, but no significant inorganic carbon removal was seen; most released minerals stayed in the topsoil.",
+      "establishes": "That dissolved rock and removed carbon can differ over a season.",
+      "doesNotEstablish": "What happens over several years or in open fields.",
+      "confidence": "high",
+      "anchors": [
+        "101 d",
+        "no significant realized inorganic"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s3",
+      "title": "Enhanced weathering of glacial rock flour drives coupled inorganic and organic carbon sequestration in a five-year field experiment",
+      "publisher": "Biogeosciences (Copernicus)",
+      "url": "https://bg.copernicus.org/articles/23/7727/2026/",
+      "kind": "academic",
+      "publishedOn": "2026-11-04",
+      "accessedOn": "2026-12-29",
+      "observation": "A Danish trial applied 50 tonnes per hectare of very fine glacial rock. The authors estimate that at least 56% dissolved in five years, with initial CO2 uptake of 3.2 to 4.9 tonnes per hectare.",
+      "establishes": "The best case for the method: a randomised field trial over five years.",
+      "doesNotEstablish": "The same result for basalt, or in other soils and climates.",
+      "confidence": "high",
+      "anchors": [
+        "five-year field experiment",
+        "randomized",
+        "04 Nov 2026"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "Questions about Lithos' first ERW credit issuance",
+      "publisher": "CarbonPlan",
+      "url": "https://carbonplan.org/blog/lithos-first-issuance",
+      "kind": "analysis",
+      "publishedOn": "2026-04-20",
+      "accessedOn": "2026-12-29",
+      "observation": "CarbonPlan finds a claimed 8.3 tonnes per hectare per year higher than about 90% of published rates and says it would need unlikely physical conditions. 2,362 credits were issued. It asks for the data or a correction.",
+      "establishes": "That an issued credit cannot be checked from public papers.",
+      "doesNotEstablish": "That the claim is false; the authors say they may be missing something.",
+      "confidence": "high",
+      "anchors": [
+        "8.3 tCO₂",
+        "2,362",
+        "Puro.earth"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "Rock On: The ERW Data Quarry Just Doubled Its Data",
+      "publisher": "Cascade Climate",
+      "url": "https://cascadeclimate.org/blog/data-quarry-update-spring-26",
+      "kind": "primary",
+      "publishedOn": "2026-03-31",
+      "accessedOn": "2026-12-29",
+      "observation": "Announces three datasets, including one from 635 rice farmers in Chhattisgarh sampled from February 2024 to December 2025. The Indian set needs a short request and is for non-commercial use. The pipeline stands at 26.",
+      "establishes": "That real project data, including Indian data, can now be reached.",
+      "doesNotEstablish": "Data quality or what each file contains.",
+      "confidence": "high",
+      "anchors": [
+        "635 rice paddy farmers",
+        "26 commitments",
+        "Chhattisgarh"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s6",
+      "title": "Enhanced weathering purchasing perspective",
+      "publisher": "Frontier",
+      "url": "https://frontierclimate.com/pathway/enhanced-weathering",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The buyer group lists 333K tonnes contracted for $121.3M with eight companies, an average offtake price of $362 a tonne and a current range of $270 to $500. It names measurement uncertainty as a near-term challenge.",
+      "establishes": "That real money rests on these measurements.",
+      "doesNotEstablish": "That the tonnes have been delivered.",
+      "confidence": "high",
+      "anchors": [
+        "$362",
+        "333K",
+        "$270–500"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s7",
+      "title": "SOMBA repository",
+      "publisher": "tjsuhrhoff on GitHub",
+      "url": "https://github.com/tjsuhrhoff/SOMBA",
+      "kind": "primary",
+      "publishedOn": "2025-11",
+      "accessedOn": "2026-12-29",
+      "observation": "Holds the Python scripts and spreadsheets for the 2025 paper, including scripts that check the method on synthetic data. Licensed GPL-3.0.",
+      "establishes": "That the first build can start from published code.",
+      "doesNotEstablish": "Active upkeep or use by others.",
+      "confidence": "high",
+      "anchors": [
+        "SOMBA_verification.py",
+        "GPL-3.0 license"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s8",
+      "title": "Mass-Balance MRV for Carbon Dioxide Removal by Enhanced Rock Weathering: Methods, Simulation, and Inference",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2407.01949v1",
+      "kind": "vendor",
+      "publishedOn": "2024-07-02",
+      "accessedOn": "2026-12-29",
+      "observation": "Describes Monty, a public Julia package that simulates sampling campaigns, and shows a statistical model that recovers a known answer from made-up data.",
+      "establishes": "That simulation is an accepted planning tool and prior work exists.",
+      "doesNotEstablish": "An independent comparison of competing methods.",
+      "confidence": "medium",
+      "anchors": [
+        "Monty",
+        "Julia programming language"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s9",
+      "title": "CDI-1200t Secondary Clay Formation Research",
+      "publisher": "Zenodo: Carbon Drawdown Initiative and University of Mainz",
+      "url": "https://zenodo.org/records/18868784",
+      "kind": "primary",
+      "publishedOn": "2026-03-05",
+      "accessedOn": "2026-12-29",
+      "observation": "An open dataset from German fields and greenhouse tests that used one basanite rock, with control samples and amended samples after about three years.",
+      "establishes": "A free real dataset to compare against.",
+      "doesNotEstablish": "That it was designed for measuring carbon removal.",
+      "confidence": "medium",
+      "anchors": [
+        "CDI-1200t",
+        "Eifelgold"
+      ],
+      "problemEvidence": false
+    }
+  ]
+}

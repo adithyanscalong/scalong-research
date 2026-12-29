@@ -1,0 +1,200 @@
+{
+  "slug": "captions-that-cope-with-many-voices",
+  "title": "Captions for glasses that stay useful when three people talk at once",
+  "oneLine": "Glasses that show live captions now exist, but a few lines of text cannot hold a noisy family table. Build and test rules for what to show, whose words come first and when to say 'unclear', using a phone before anyone buys glasses.",
+  "field": "Glasses and wearables",
+  "horizon": "soon",
+  "horizonReason": "The software kits opened in 2026, but a 2026 price guide says Meta's glasses with a screen are not sold in India [s6]. The display rules can be tested on a phone today.",
+  "kind": "project",
+  "whatChanged": "Meta says version 1.0 of its toolkit for glasses, giving apps the camera and microphone, began rolling out on 30 September 2026 [s1]. Google's May 2026 Android XR preview added tools to create and test apps for glasses with and without a display [s2]. Several caption glasses are already on sale [s3].",
+  "crowded": "The crowded version is another caption app or another pair of caption glasses. Makers compete on languages and claimed accuracy: one app advertises translation for 223 languages [s3].",
+  "angle": "Compete on what to leave out. In a US study of TV captions, delay lowered viewers' average rating of machine captions from 5.20 to 4.81 [s4], so waiting for perfect text has a cost. Names of speakers matter to viewers as well [s4]. On glasses, a 2026 survey says text helps only when it is worth the attention it takes [s5]. So test simple rules on the same recorded talk: show everything, show only the person being faced, or show a short line and mark the rest 'unclear'. Use mixed Hindi and English talk, which we did not find in the caption studies we opened.",
+  "hardPart": "Separating voices when people talk over each other, in a noisy room, with small microphones. Hiding words is also a serious choice: a deaf person may rightly want everything, so the rules must be theirs to change. And the test must be led with deaf and hard-of-hearing people, not only tried on them at the end.",
+  "firstBuild": {
+    "what": "Record six short table conversations in Hindi, English and a mix, with consent, and write exact transcripts with speaker names. Build a phone page that plays each one with captions in a small window shaped like a glasses display, under three rules: everything, one chosen speaker, and short with 'unclear' marks. Ask viewers what was said and by whom, and which version they would keep.",
+    "effort": "Estimate: three to four weeks, most of it finding and paying participants.",
+    "needs": [
+      "Consenting speakers and careful transcripts",
+      "At least eight deaf or hard-of-hearing people who read Hindi or English, paid for their time",
+      "A web page and an ordinary phone; no glasses",
+      "Advice from a deaf-led group before the design is fixed"
+    ],
+    "doneWhen": "Eight or more people have used all three versions, with a table of questions answered correctly, speakers named correctly and preference for each, and the recordings with consent are shared for others to reuse."
+  },
+  "whoCares": "People who are hard of hearing or became deaf later and rely on reading speech, along with their families. Glasses cost far more than an app, so what works should also be offered on an ordinary phone.",
+  "whoPays": "Caption glasses are sold today, some with paid plans for better service [s3], so buyers exist for the product. We found nobody paying for display rules or for Indian mixed-language testing. Users should not pay for the study.",
+  "alreadyThere": [
+    {
+      "name": "Caption glasses",
+      "note": "A review site compares five caption glasses and notes that results depend on noise, accents and distance [s3]."
+    },
+    {
+      "name": "Meta toolkit",
+      "note": "Gives phone apps access to the glasses' microphone, but its simulator does not support display glasses [s1]."
+    },
+    {
+      "name": "University of Toronto study",
+      "note": "An earlier project measured how much caption delay people accept on a head-mounted display [s7]."
+    }
+  ],
+  "kills": [
+    "Deaf testers simply want every word, and the rules only get in the way.",
+    "Glasses makers ship good speaker separation and display control themselves.",
+    "Hindi and mixed speech recognition stays so poor in noise that no display rule can rescue it.",
+    "Glasses with screens stay too costly or unavailable in India."
+  ],
+  "watch": [
+    "A launch of glasses with a screen in India",
+    "Meta adding display support to its simulator",
+    "Android XR leaving preview",
+    "New studies of captions in groups led by deaf researchers"
+  ],
+  "skills": [
+    "Web audio and captions",
+    "Accessible interface design",
+    "Running fair user studies",
+    "Speech recognition basics"
+  ],
+  "difficulty": "weeks",
+  "confidence": {
+    "level": "medium",
+    "reason": "The toolkits and the effect of delay are well sourced, but the delay study used TV, not glasses. The need for mixed Hindi and English testing is our inference from not finding any."
+  },
+  "notChecked": [
+    "No deaf or hard-of-hearing person was interviewed.",
+    "We did not try any glasses or toolkit.",
+    "Meta's list of supported countries was not opened, so toolkit access in India is unconfirmed.",
+    "We did not test how well current models handle several Hindi speakers at once.",
+    "The makers' accuracy claims were not independently checked."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Wearables frequently asked questions",
+      "publisher": "Meta for Developers",
+      "url": "https://developers.meta.com/wearables/faq/",
+      "kind": "primary",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-30",
+      "observation": "Meta says toolkit 1.0 begins rolling out on 30 September 2026, gives camera and microphone access, and that its simulator does not yet support display glasses.",
+      "establishes": "What developers can use and one present limit.",
+      "doesNotEstablish": "That the toolkit works fully in India; access depends on a country list.",
+      "confidence": "high",
+      "anchors": [
+        "September 30, 2026",
+        "support display glasses"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "Updates to the Android XR SDK: Introducing Developer Preview 4",
+      "publisher": "Android Developers (Google)",
+      "url": "https://developer.android.com/blog/posts/updates-to-the-android-xr-sdk-introducing-developer-preview-4.md",
+      "kind": "primary",
+      "publishedOn": "2026-05-19",
+      "accessedOn": "2026-12-30",
+      "observation": "Google adds interfaces to create and test apps for audio and display glasses and opens a hardware access programme.",
+      "establishes": "A second large platform is preparing for glasses apps.",
+      "doesNotEstablish": "When consumer products will be sold, or where.",
+      "confidence": "high",
+      "anchors": [
+        "display glasses",
+        "Catalyst"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "AR Live Captioning Glasses Review",
+      "publisher": "HearingTracker",
+      "url": "https://www.hearingtracker.com/hearing-glasses/hear-with-your-eyes-five-ar-live-captioning-glasses",
+      "kind": "practitioner",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-30",
+      "observation": "A hearing-technology site reviews caption glasses, their plans and their limits in noise.",
+      "establishes": "Products are on sale and results depend on the listening place.",
+      "doesNotEstablish": "Independent accuracy figures.",
+      "confidence": "medium",
+      "anchors": [
+        "223 languages",
+        "background noise"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s4",
+      "title": "Are Caption Metrics Broken? Latency, Deaf and Hard of Hearing User Ratings, and Bias across Technologies",
+      "publisher": "arXiv (Gallaudet University)",
+      "url": "https://arxiv.org/pdf/2609.11408",
+      "kind": "academic",
+      "publishedOn": "2026-09",
+      "accessedOn": "2026-12-30",
+      "observation": "In a US online survey, average ratings of machine captions were 5.20 without delay and 4.81 with it.",
+      "establishes": "Delay lowers how viewers rate captions.",
+      "doesNotEstablish": "The size of the effect on glasses or in live talk.",
+      "confidence": "high",
+      "anchors": [
+        "5.20 (SD=1.41)",
+        "4.81 (SD=1.43)",
+        "speaker identification"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "From Seeing to Acting: Smart Glasses as First-Person Intelligence Platforms",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2608.24877",
+      "kind": "academic",
+      "publishedOn": "2026-08",
+      "accessedOn": "2026-12-30",
+      "observation": "A survey of smart glasses says displayed information must justify the visual and attention cost.",
+      "establishes": "Researchers see attention as a limit on glasses displays.",
+      "doesNotEstablish": "Which caption design works best.",
+      "confidence": "high",
+      "anchors": [
+        "attentional costs",
+        "captioning"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "Meta glasses price in India 2026",
+      "publisher": "Aichashma",
+      "url": "https://www.aichashma.com/blogs/guides/meta-glasses-price-in-india",
+      "kind": "press",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-30",
+      "observation": "An Indian buying guide says the model with a screen is not sold in India.",
+      "establishes": "Availability in India as one guide reports it.",
+      "doesNotEstablish": "Meta's future plans.",
+      "confidence": "low",
+      "anchors": [
+        "not sold in India"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s7",
+      "title": "Evaluating Usability of a Real Time Augmented Reality Audio Captioning System",
+      "publisher": "University of Toronto",
+      "url": "https://www.cs.toronto.edu/~sliaqat/augmented_reality_glasses.pdf",
+      "kind": "academic",
+      "publishedOn": null,
+      "accessedOn": "2026-12-30",
+      "observation": "Researchers studied acceptable delay for captions on a head-mounted display and tried it in conversation.",
+      "establishes": "Caption delay on such displays has been studied before.",
+      "doesNotEstablish": "Results for several speakers or Indian languages.",
+      "confidence": "medium",
+      "anchors": [
+        "head-mounted display",
+        "latency requirements"
+      ],
+      "problemEvidence": false
+    }
+  ],
+  "researchedOn": "2026-12-30",
+  "reviewBy": "2027-06-30"
+}

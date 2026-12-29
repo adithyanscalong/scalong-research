@@ -1,0 +1,870 @@
+{
+  "slug": "elevator-outage-parts",
+  "title": "Long elevator outages when a failed part falls outside the maintenance contract",
+  "oneLine": "Most outages end within a day. The long ones start when a part is unavailable or excluded, and a routine repair becomes a quote, an approval and a search for money. Lookup tools are already free; an agreed plan and a tested spare are not.",
+  "sectors": [
+    "Affordable and public housing",
+    "Condominiums",
+    "Elevator maintenance"
+  ],
+  "regions": [
+    "United States",
+    "Canada"
+  ],
+  "status": "corroborated",
+  "statusReason": "Prolonged outages, scarce parts and obsolescence exclusions are shown by an audit, a public outage file, contracts and news reports. The claim that a prepared owner would lose fewer days is our inference. No source splits an outage into days for diagnosis, approval, sourcing and labour, and no buyer evidence was found.",
+  "confidence": {
+    "level": "low",
+    "reason": "High confidence that long outages exist and that contracts move obsolete parts to the owner [s8][s9]. Low confidence that preparation shortens them enough for someone to pay, because the waiting time has never been broken down in anything we could open."
+  },
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-06-30",
+  "reviewTrigger": "A San Francisco law on prolonged outages, a change to Ontario's reporting rule or cause codes, or any dataset that separates approval time from parts time.",
+  "problem": {
+    "summary": "An elevator with a common fault is usually running again within a day [s3]. A few stay down for weeks or months. In Ontario's public file of outages of two days or more, the median was 10 days, and the 17% that passed 30 days made up 58% of all days lost (our calculation) [s1].",
+    "visibleSymptom": "Residents who cannot use stairs are stuck at home. One Lowell public housing tenant lost the building's only elevator for ten weeks [s6].",
+    "rootCause": "Two things happen at once when an unusual part fails. The part is hard to find, and the maintenance contract may stop covering it. The obsolete part then needs a separate proposal, an owner's approval and money that was not budgeted [s8][s9]. We infer that these steps run one after another because nobody prepared them in advance."
+  },
+  "workflow": {
+    "performs": "The maintenance contractor diagnoses, quotes, sources and installs. The property manager or housing authority approves and finds the money [s8].",
+    "feels": "Residents, above all older and disabled tenants [s4][s6]. Site staff carry the complaints.",
+    "buys": "The owner: a housing authority, a nonprofit landlord, a condominium board or a private landlord. Large repairs come from capital money, which often needs its own approval. Lowell says its $6.5 million a year of federal modernization money is not enough [s6].",
+    "steps": [
+      {
+        "step": "Diagnose the fault",
+        "actor": "Contractor's mechanic",
+        "tool": "Controller display, manuals, maker's service tool",
+        "breaks": "Knowledge of old systems retires with the people who hold it [s12]. Some makers' tools are restricted; one Canadian maker sells its own for C$7,000 a site plus C$3,500 per controller [s25]."
+      },
+      {
+        "step": "Decide whether the part is covered",
+        "actor": "Contractor",
+        "tool": "Maintenance contract",
+        "breaks": "One TK Elevator contract lets the provider alone decide that a part is obsolete, and the customer then pays [s9]. KONE's UK terms also exclude obsolete parts [s10]."
+      },
+      {
+        "step": "Quote, approve and fund the work",
+        "actor": "Owner, manager or board",
+        "tool": "Proposal, purchase order, capital budget",
+        "breaks": "New York State's contract requires approval before obsolescence work starts [s8]. The Ontario study lists delay in authorizing repair beside parts and mechanics as a cause of long outages [s3]."
+      },
+      {
+        "step": "Find, repair or make the part",
+        "actor": "Contractor, board repair shop or manufacturer",
+        "tool": "Used stock, repair, custom manufacture",
+        "breaks": "A Washington DC agency tells users to expect 2 to 6 weeks for a failed processor board and 4 to 12 weeks for a custom part [s11]."
+      },
+      {
+        "step": "Install, inspect and return to service",
+        "actor": "Contractor and state or city inspector",
+        "tool": "Permit, test and inspection",
+        "breaks": "A 2014 California memo treats replacing an obsolete controller component as a modification, with review beforehand and an inspection before normal service [s14]."
+      }
+    ],
+    "cost": "The San Francisco audit saw a $39,247 order for door work and a $262,400 modernization proposal [s4]. One shop lists repair of one Otis board at $1,800 [s24]. New York's housing agency spent $64,960 on three emergency elevator cases, about $21,700 each by our arithmetic [s17].",
+    "failureConsequence": "Tenants miss food, medicine and appointments [s4]. Penalties are weak: Boston's housing authority was fined $363,000 and asked to pay $3,630 [s7].",
+    "whyAlternativesInadequate": "Monitoring says that an elevator has stopped, which residents already know. Lookup tables say a controller is ageing [s21]. Neither puts a tested part on a shelf or a signed spending limit in the contractor's file."
+  },
+  "inflection": {
+    "changes": [
+      {
+        "when": "By 2017",
+        "change": "Obsolescence exclusions were common enough for the Ontario study to compare how contracts defined them [s3]."
+      },
+      {
+        "when": "July 2022",
+        "change": "Ontario began requiring owners to report residential outages of 48 hours or more, which created a public record of long outages [s2]."
+      },
+      {
+        "when": "January 2025",
+        "change": "A Chicago contractor reported a manufacturer's letter ending a processor board used in elevators from the 2000s and 2010s [s13]. The parts problem is not confined to very old equipment."
+      },
+      {
+        "when": "August 2026",
+        "change": "A free public index of controller obsolescence appeared [s21]. The information part of this idea lost its price."
+      },
+      {
+        "when": "November 2026",
+        "change": "San Francisco's Controller recommended a city law on prolonged outages and multi-year elevator plans [s4]."
+      }
+    ],
+    "buildableNow": "Everything needed exists: a nameplate survey, a contract reading, a parts search, a bench test and a pre-signed spending limit. The outage file needed to choose targets is a free download [s1]. The hard part is elevator expertise and part testing, not software."
+  },
+  "competitors": [
+    {
+      "name": "Elevator Blueprint",
+      "url": "https://elevatorblueprint.com/",
+      "product": "Free controller obsolescence index, contract scan and owner tools [s21]",
+      "targetCustomer": "Property managers; a separate product for consultants",
+      "pricing": "Tools free; a full contract reading costs $29 [s22]",
+      "distribution": "Search content and a weekly newsletter",
+      "limitations": "Information only. It tells an owner to ask about a repair path but does not secure one.",
+      "gap": "Holding the part and pre-agreeing the spend."
+    },
+    {
+      "name": "Independent elevator consultants",
+      "url": "https://elevatorblueprint.com/blog/elevator-consultant-cost/",
+      "product": "Contract reviews, equipment evaluations and modernization oversight",
+      "targetCustomer": "Owners with larger portfolios or projects",
+      "pricing": "$3,000 to $8,000 per contract review and $300 to $500 an hour, according to a site that sells against them [s23]",
+      "distribution": "Referrals and public tenders",
+      "limitations": "Usually hired for a contract or a project, not for a failure plan. This is our reading, not a survey.",
+      "gap": "A small fixed-price readiness file. A consultant could easily add it."
+    },
+    {
+      "name": "Flexa Systems",
+      "url": "https://flexa-systems.com/products/aca26800alr",
+      "product": "Repair and resale of industrial and elevator boards",
+      "targetCustomer": "Contractors and facilities teams",
+      "pricing": "$1,800 to repair one listed Otis board; replacements by quote [s24]",
+      "distribution": "Web catalogue",
+      "limitations": "Turnaround of 5 to 30 business days starts after the failure [s24].",
+      "gap": "Repairing or testing a spare before it is needed."
+    },
+    {
+      "name": "Delta Elevator parts and diagnostic tool",
+      "url": "https://delta-elevator.com/maintenance-repairs/parts-price-list/",
+      "product": "Spare parts and a diagnostic interface for its own controllers",
+      "targetCustomer": "Owners and other contractors",
+      "pricing": "Boards C$850 to C$2,950; diagnostic licence C$7,000 a site plus C$3,500 per controller [s25]",
+      "distribution": "Direct",
+      "limitations": "Covers one maker's equipment.",
+      "gap": "Owners with mixed equipment from several makers."
+    },
+    {
+      "name": "Avire SmartView Hub",
+      "url": "https://www.avire-global.com/en-us/product/smartview-2-two-way-visual-communication/smartview-hub/",
+      "product": "Online monitoring of elevator emergency communication units",
+      "targetCustomer": "Owners, monitoring agencies and contractors",
+      "pricing": "$9.99 per device a month [s26]",
+      "distribution": "Through its hardware",
+      "limitations": "Does not watch the controller or find parts.",
+      "gap": "Everything after the elevator stops."
+    }
+  ],
+  "failures": [
+    {
+      "name": "Remote monitoring at New York's housing authority",
+      "attempted": "The authority had to put remote monitoring on at least 70% of its elevators and reports reaching 80.4% [s16].",
+      "outcome": "At least 1,300 of about 2,300 devices were not sending data to the central office. Mechanics could still read most of them on site [s16].",
+      "why": "The report blames data transmission from the motor room. Experienced mechanics have been assigned full-time to repair and maintain the devices [s16].",
+      "lesson": "Sensors add equipment to maintain. An alert still leaves the owner needing a mechanic and a part."
+    },
+    {
+      "name": "San Francisco's $10 million elevator fund",
+      "attempted": "The city approved $10 million in July 2022 to repair elevators in single-room housing [s4].",
+      "outcome": "The funds were released in February 2024, first awards came that summer, and money was paid out in October 2024 [s4].",
+      "why": "The audit records a missed release deadline. Applicants also needed a recent consultant estimate and an evaluation [s4][s20].",
+      "lesson": "Money alone does not start the work. Owners with a current condition file are ready when a fund opens."
+    },
+    {
+      "name": "Ontario's repair deadlines",
+      "attempted": "A 2017 bill would have required repair within 14 days in most buildings and seven in care homes [s27].",
+      "outcome": "A later Act passed in 2018 but was not in force when the source was written. What we could confirm is the 2022 duty to report [s2][s27].",
+      "why": "Contractors and others warned that fixed deadlines could lead firms to refuse older equipment or charge more for it [s3].",
+      "lesson": "Do not build a business on a legal repair deadline. The reporting duty that followed is more useful as data than as pressure."
+    }
+  ],
+  "orders": {
+    "first": [
+      "Residents without another elevator lose access to food, care and work until the part, the approval and the money line up [s4][s6]."
+    ],
+    "second": [
+      "High-floor flats stay empty during outages, according to Lowell commissioners [s6].",
+      "Contractors draw on the same small stock of used boards, so a run of failures lengthens the queue [s13]."
+    ],
+    "third": [
+      "Owners may replace working equipment early to escape a maker's support window, which raises demand for the same installers (inference)."
+    ]
+  },
+  "transfer": {
+    "from": "Full-service public contracts, such as New York State's, that set a four-business-day repair limit and define obsolescence narrowly [s8]",
+    "insight": "The state decides the argument in advance: what counts as obsolete, what the contractor must show and which labour it still pays for. A small owner could copy that page as an addendum and attach a spending limit, before anything breaks."
+  },
+  "insight": {
+    "obvious": "Old elevators break, mechanics are scarce, and owners need sensors or a database of obsolete parts.",
+    "deeper": "Controller age did not predict how long a reported outage lasted. For unplanned repairs and mechanic shutdowns in Ontario, the median was 10.4 days with controllers under 10 years old, 10.4 days at 10 to 19 years and 6.7 days at 45 years or more (our calculation; installation year used where no controller date is given) [s1]. The 2018 Ontario study also found no link between age and uptime [s3]. Age may still affect how often elevators fail, which this file cannot show. Otis told a reporter the opposite, that older elevators stay out longer because spare parts are limited [s28].",
+    "overlooked": "Ontario publishes start, end, cause and controller year for every reported long outage, as a free file [s1]. We found no published analysis of it in one search. It has a telling hole: no cause code for waiting on a part, a mechanic or an approval.",
+    "timing": "Modernization is itself a long outage. It was 3% of the Ontario records but 17% of the days, with a median of 86 days (our calculation) [s1]. In New York the median permit took 3 days, while permit to sign-off took 268 days [s18]. The permit desk is not the bottleneck there.",
+    "contrarian": "Mechanics are few: federal projections show about 1,900 openings a year in the whole country [s19]. That does not explain the whole tail. New York's housing authority wants 58 more teams for preventive work [s16], yet it clears an average outage in under seven hours [s15]. A sealed elevator in Pennsylvania waited about 13 months for modernization to begin, after the manager said a contract was signed [s28].",
+    "strategic": "Sell preparation, not prediction. For each elevator with no backup: name the few parts that would stop it, confirm a source, test one spare or repair route, and pre-sign a spending limit. A rival can copy the form; a tested shared stock across many buildings is harder to copy [s12][s13]."
+  },
+  "commercial": {
+    "whoPays": "A nonprofit or public landlord with roughly 10 to 50 elevators, too small for its own elevator department. Lowell, with 18 elevators, is the right shape [s6]. An independent maintenance contractor is the second route.",
+    "why": "A board repair can cost $1,800 [s24] against $262,400 for a modernization [s4]. Preparation lets the owner choose between them calmly. It also supplies the evaluation that funders such as San Francisco ask for [s20].",
+    "how": "Price hypothesis, untested: $750 to $1,500 per elevator for the file, below the $3,000 to $8,000 quoted for a consultant's contract review [s23], then parts at cost plus a storage fee. At 18 elevators that is $13,500 to $27,000 once, which is a service business.",
+    "firstCustomers": "Nonprofit owners of San Francisco single-room buildings, where 90 of 118 city-funded buildings have elevators and an audit has just asked for multi-year plans [s4]."
+  },
+  "validation": {
+    "exists": {
+      "answer": "Yes. An audit, a regulator's file, a state closure and resident accounts all show outages lasting weeks [s1][s4][s6][s28]. San Francisco elevator complaints rose from 258 in 2018 to 522 in 2025 [s5].",
+      "confidence": "high"
+    },
+    "frequency": {
+      "answer": "Rare per elevator. About 1% of devices a year had a shutdown longer than a week in 2017 contractor data; owners surveyed reported more [s3]. That is too rare for a daily-use product.",
+      "confidence": "medium"
+    },
+    "pain": {
+      "answer": "Severe for residents without another elevator. Much weaker for the owner, whose penalty may be small [s7].",
+      "confidence": "high"
+    },
+    "who": {
+      "answer": "Older and disabled residents of public, subsidised and older private buildings [s4][s6].",
+      "confidence": "high"
+    },
+    "buyer": {
+      "answer": "The owner or its board. We found grants and repair spending, but nobody buying a readiness plan.",
+      "confidence": "low"
+    },
+    "alternatives": {
+      "answer": "Free lookup and contract tools, a $29 contract reading, consultants, board repair shops and full modernization [s21][s22][s23][s24].",
+      "confidence": "high"
+    },
+    "insufficiency": {
+      "answer": "They inform, or they act after the failure. Whether owners see that as a gap is untested.",
+      "confidence": "low"
+    },
+    "barriers": {
+      "answer": "Low for the paperwork. Higher for parts: testing, liability, software matching and mechanics willing to install an owner's part.",
+      "confidence": "medium"
+    },
+    "buildable": {
+      "answer": "Yes, as a service with an elevator specialist. No new technology is needed. Boards that need matching software are the main technical doubt [s13].",
+      "confidence": "medium"
+    },
+    "reach": {
+      "answer": "Housing authority and nonprofit housing associations are small, known groups. Sales cycles with public owners are likely slow.",
+      "confidence": "medium"
+    },
+    "size": {
+      "answer": "Unknown. San Francisco has 225 single-room buildings with elevators [s4], and Ontario has 718 elevators in its cleaned outage file [s1]. We did not find a count of mid-sized owners.",
+      "confidence": "low"
+    },
+    "failure": {
+      "answer": "Contractors refusing owner-supplied parts, spares that do not work, or owners who will not spend before a failure.",
+      "confidence": "medium"
+    }
+  },
+  "risks": [
+    {
+      "risk": "The key assumption is unmeasured. If nearly all the lost time is manufacture and labour, early approval saves little.",
+      "severity": "high",
+      "mitigation": "Rebuild 20 real outages day by day from work orders before selling anything."
+    },
+    {
+      "risk": "A stored board may be the wrong version, need software or fail. One contractor rates board repair at about 50/50 [s12].",
+      "severity": "high",
+      "mitigation": "Bench-test, record version numbers, and start with door and relay parts that need no software."
+    },
+    {
+      "risk": "The incumbent contractor may refuse outside parts or claim the change voids its duties.",
+      "severity": "high",
+      "mitigation": "Sell through independent contractors first, and put the rule in the renewal contract."
+    },
+    {
+      "risk": "Local approval rules differ. California may require review and inspection for a substitute component [s14].",
+      "severity": "medium",
+      "mitigation": "Prefer identical parts, and check the current state position for each controller."
+    },
+    {
+      "risk": "A free tool adds a readiness checklist. Elevator Blueprint already owns the audience for it [s21].",
+      "severity": "medium",
+      "mitigation": "Compete on tested parts and signed agreements, or supply that site's readers."
+    }
+  ],
+  "killCriteria": [
+    "In 20 reconstructed outages of more than two weeks, quoting, approval and funding together take less than a fifth of the days.",
+    "Fewer than 3 of 15 owners with 10 to 50 elevators would pay $750 per elevator for a readiness file.",
+    "Most maintenance contractors say they will not install a spare supplied by the owner.",
+    "Owners' existing contracts already guarantee a named repair route for obsolete parts."
+  ],
+  "nextTests": [
+    "Ask five housing authorities, by public records request, for work orders, proposals and purchase orders on their ten longest outages, and split each into days.",
+    "Interview 10 nonprofit owners in San Francisco about who approved the last large elevator repair and how long it took.",
+    "Ask 10 independent contractors which five parts they would shelve for a mixed portfolio, and whether they would install them.",
+    "Match the longest repeat cases in the Ontario file to buildings and ask those owners what they were waiting for.",
+    "Offer one paid readiness file for a single-elevator building before building any software."
+  ],
+  "purchasingEvidence": [],
+  "openQuestions": [
+    "How many days of a long outage go to diagnosis, quoting, approval, funding, sourcing, fitting and inspection? This is the central unknown.",
+    "Why did Ontario reports fall from 432 outages starting in 2024 to 120 in 2025 [s1]? Fewer outages, or less reporting?",
+    "Is California's 2014 memo on controller components still applied, and how long does review take now [s14]?",
+    "Do the largest manufacturers sell diagnostic access to owners in the United States, and at what price?",
+    "Did Ontario's 2018 elevator law ever come fully into force?",
+    "Would insurers or grant funders pay for spare parts, or only for full modernization?"
+  ],
+  "coverage": {
+    "investigated": [
+      "Ontario outage file, downloaded and analysed in full; Ontario reporting rule and 2018 availability study",
+      "San Francisco Controller audit, city funding notice and city complaint reporting",
+      "New York housing authority results, monitors' report, housing agency elevator report and Department of Buildings permit data",
+      "Public elevator contracts from New York State and a Texas county, and KONE's UK terms",
+      "California memo on controller components",
+      "Massachusetts and Pennsylvania reporting on public and subsidised housing",
+      "Contractor blog posts, board repair, parts, monitoring and owner-tool pages with prices",
+      "Federal occupation data for elevator mechanics"
+    ],
+    "unavailable": [
+      "Mission Local stories on San Francisco technicians and the elevator audit (browser check; not bypassed), so the local mechanic-shortage case is thin",
+      "Elevator World articles (403)",
+      "Massachusetts hearing packet on Ruth Barkley Apartments (page not found), which may hold an outage log",
+      "Lee County, Florida, KONE service agreement and the Community Associations Institute article on contracts (403)",
+      "REMI Network articles on Ontario's elevator law (502)",
+      "HUD letter on fiscal 2025 capital grants (403)",
+      "Uptime, a French monitoring company: its own site did not open, so its current state is unknown",
+      "No failed elevator-monitoring startup was found in the searches made",
+      "Reddit and mechanics' forums (not opened)",
+      "Not profiled: monitoring from KONE, Otis, Schindler and TK Elevator, LiftNet, Motion Control Engineering, Smartrise, GAL, and larger consultants such as Lerch Bates"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Residential elevator outage records, CSV export",
+      "publisher": "Technical Standards and Safety Authority (Ontario)",
+      "url": "https://ea.tssa.org/export?page&_format=csv",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The public export held about 1,307 rows when opened. We removed withdrawn, repeated and under-two-day rows, leaving 1,233 outages on 718 elevators, and calculated durations from the start and end times.",
+      "establishes": "Owner-reported start, end, cause code, installation year and last controller year for each long outage. Our medians, shares and age bands all come from this file.",
+      "doesNotEstablish": "True frequency. Reports come from owners, are not checked by the regulator, and fell sharply after 2024. No cause code says waiting for a part, a mechanic or approval.",
+      "confidence": "medium",
+      "anchors": [
+        "15 SEWELLS RD",
+        "722",
+        "Safety Shutdown - by Mechanic",
+        "Last Control",
+        "Elevator Modernization"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "Elevator Availability FAQs for Elevator Owners",
+      "publisher": "Technical Standards and Safety Authority (Ontario)",
+      "url": "https://tssa.org/elevator-availability-faqs-elevator-owners",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Owners of residential buildings and long-term care homes must report any outage of 48 hours or more within 30 days of the elevator's return to service. Contractors cannot file.",
+      "establishes": "Why the Ontario file exists, who fills it in, and that planned modernization counts.",
+      "doesNotEstablish": "How many owners comply.",
+      "confidence": "high",
+      "anchors": [
+        "209/01",
+        "38.1",
+        "48 hours or longer",
+        "within 30 days"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "Elevator availability study by Justice Douglas Cunningham",
+      "publisher": "Technical Standards and Safety Authority (Ontario)",
+      "url": "https://www.tssa.org/sites/default/files/2024-03/TSSAElevatorAvailabilityStudy_English.pdf",
+      "kind": "primary",
+      "publishedOn": "2018",
+      "accessedOn": "2026-12-29",
+      "observation": "Contractor data put nearly all devices back in service within a day and about one percent a year in shutdowns longer than a week. Analysis found no link between uptime and installation or modernization date.",
+      "establishes": "Long outages are a thin tail. Causes named are rare parts, mechanic availability and delay in authorizing repair, and contracts define obsolescence differently.",
+      "doesNotEstablish": "Current rates. The figures are from about 2017, and the contractor records cover 5,500 devices supplied by industry.",
+      "confidence": "high",
+      "anchors": [
+        "98% of devices",
+        "5500 devices",
+        "authorizing repair",
+        "Obsolescence"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s4",
+      "title": "Citywide SRO Elevator Audit Report",
+      "publisher": "San Francisco Office of the Controller",
+      "url": "https://media.api.sf.gov/documents/Citywide_SRO_Elevator_Audit_Report_11.13.26.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-11-13",
+      "accessedOn": "2026-12-29",
+      "observation": "The audit found repeated violations, old equipment, scarce parts and thin budgets. Of 27 operators who answered its survey, 23 named funding and parts as a major roadblock. It also dates each step of the city's $10 million programme.",
+      "establishes": "Independent evidence of prolonged outages, real repair and modernization quotes, and a 19-month gap between approving money and releasing it.",
+      "doesNotEstablish": "The separate effect of money and parts, since the survey combined them. The response rate was 19%.",
+      "confidence": "high",
+      "anchors": [
+        "$39,247",
+        "$262,400",
+        "23 respondents (85%)",
+        "February 2024",
+        "27 (19%)"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "SF's broken-elevator complaints soar as enforcement stalls",
+      "publisher": "The San Francisco Standard",
+      "url": "https://sfstandard.com/2026/11/16/sf-broken-elevator-complaints-soar-enforcement-stalls/",
+      "kind": "press",
+      "publishedOn": "2026-11-16",
+      "accessedOn": "2026-12-29",
+      "observation": "The paper analysed city records and found complaints rising while violations stayed flat. It also reports that some parts must be custom-built.",
+      "establishes": "Complaint growth in all building types, and a median of 39 days from complaint to repair among cases marked resolved.",
+      "doesNotEstablish": "What used up the 39 days, or whether outages rose as fast as complaints.",
+      "confidence": "medium",
+      "anchors": [
+        "39 days",
+        "522",
+        "650",
+        "custom-built"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "Stranded: broken elevators in former mill cities",
+      "publisher": "GBH News",
+      "url": "https://www.wgbh.org/news/local/2026-12-07/stranded-broken-elevators-are-a-crisis-for-disabled-and-elderly-residents-in-former-mill-cities",
+      "kind": "press",
+      "publishedOn": "2026-12-07",
+      "accessedOn": "2026-12-29",
+      "observation": "A Lowell public housing resident lost the only elevator for ten weeks. The housing authority blamed uncommon parts and limited money, and a regional contractor said newer equipment goes obsolete sooner.",
+      "establishes": "First-hand resident harm, and a housing authority and a contractor both naming parts.",
+      "doesNotEstablish": "How many days were spent on ordering, approval or labour in the Lowell case.",
+      "confidence": "high",
+      "anchors": [
+        "117 High St",
+        "10 weeks",
+        "$6.5 million",
+        "Stanley Elevator"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "Boston Housing Authority fined over elevator outages",
+      "publisher": "GBH News",
+      "url": "https://www.wgbh.org/news/housing/2026-05-14/boston-housing-authority-faces-rare-fine-from-state-board-after-years-of-elevator-issues",
+      "kind": "press",
+      "publishedOn": "2026-05-14",
+      "accessedOn": "2026-12-29",
+      "observation": "A state access board set a fine of $363,000 but asked for only 1% of it, so that money would go to the elevator.",
+      "establishes": "Even a rare large penalty turned into a very small payment for a public owner.",
+      "doesNotEstablish": "How private owners are treated.",
+      "confidence": "high",
+      "anchors": [
+        "$363,000",
+        "$3,630",
+        "$10 million"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s8",
+      "title": "KONE contract PS70073, Group 71004 elevator maintenance",
+      "publisher": "New York State Office of General Services",
+      "url": "https://online.ogs.ny.gov/purchase/snt/awardnotes/7100423271EC_KONE.pdf",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The state's full-service contract sends obsolete components to a separate time-and-material proposal that needs the customer's approval first. It accepts obsolete and proprietary equipment as just cause for delay.",
+      "establishes": "The point where a covered repair becomes a priced decision by the owner, even under a strong public contract.",
+      "doesNotEstablish": "How often this clause is used, or how long approvals take.",
+      "confidence": "high",
+      "anchors": [
+        "Component Obsolescence",
+        "PS70073",
+        "four (4) business days",
+        "proprietary systems"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s9",
+      "title": "TK Elevator inspection and maintenance agreement with Williamson County, Texas",
+      "publisher": "Williamson County, Texas",
+      "url": "https://public.destinyhosted.com/wilcodocs/2021/COM/20211005_1634/27454%5FInspection%5FContract%5FProposal%5FRedacted%2Epdf",
+      "kind": "primary",
+      "publishedOn": "2021-10-05",
+      "accessedOn": "2026-12-29",
+      "observation": "The provider alone may judge that a part cannot be safely repaired and is no longer stocked. The customer then pays for it and for making the rest compatible.",
+      "establishes": "A supplier-written obsolescence clause that moves cost and decision to the owner.",
+      "doesNotEstablish": "That every residential contract has the same wording. This is a county contract.",
+      "confidence": "high",
+      "anchors": [
+        "sole opinion",
+        "no longer stocked",
+        "shall be considered obsolete"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s10",
+      "title": "General terms for maintenance services",
+      "publisher": "KONE (United Kingdom)",
+      "url": "https://www.kone.co.uk/existing-buildings/maintenance/terms-conditions-maintenance-services.aspx",
+      "kind": "primary",
+      "publishedOn": "2021-09",
+      "accessedOn": "2026-12-29",
+      "observation": "Standard terms exclude parts the company reasonably considers obsolete, and the related modernization work.",
+      "establishes": "The exclusion also appears in a manufacturer's standard terms, not just in one negotiated contract.",
+      "doesNotEstablish": "KONE's terms in the United States.",
+      "confidence": "high",
+      "anchors": [
+        "reasonable opinion are obsolete",
+        "September 2021"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s11",
+      "title": "Elevator repair questions and answers",
+      "publisher": "District of Columbia Department of General Services",
+      "url": "https://dgs.dc.gov/node/1832266",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A public building owner tells its users how long different elevator repairs take, from stocked parts to custom-made ones.",
+      "establishes": "Working ranges: two to six weeks when a processor board fails, four to twelve when a part must be made.",
+      "doesNotEstablish": "Measured averages. These are the agency's own guide figures for its buildings.",
+      "confidence": "medium",
+      "anchors": [
+        "2-6 weeks",
+        "4–12 weeks",
+        "CPU boards"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s12",
+      "title": "US Elevator three-board hydraulic control systems",
+      "publisher": "Colley Elevator",
+      "url": "https://colleyelevator.blogspot.com/2023/06/",
+      "kind": "vendor",
+      "publishedOn": "2023-06-25",
+      "accessedOn": "2026-12-29",
+      "observation": "An independent Chicago contractor says new boards no longer exist, repair works about half the time, and a specialist who knew the system has retired. It sells modernizations.",
+      "establishes": "A practitioner's account that parts and knowledge run out together.",
+      "doesNotEstablish": "General repair success rates. It is one firm's experience, and the firm benefits from replacement.",
+      "confidence": "medium",
+      "anchors": [
+        "50/50",
+        "8-12 weeks",
+        "US Elevator Wizard"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s13",
+      "title": "End of life: TAC 20 and TAC 22",
+      "publisher": "Colley Elevator",
+      "url": "https://colleyelevator.blogspot.com/2025/03/end-of-lifeobsolete-elevator-equipment.html",
+      "kind": "vendor",
+      "publishedOn": "2025-03-21",
+      "accessedOn": "2026-12-29",
+      "observation": "The contractor reports a manufacturer letter ending a processor board used in elevators installed in the 2000s and 2010s, and waits of weeks for replacement software.",
+      "establishes": "Controllers well under 25 years old can lose support, and software can be the missing part.",
+      "doesNotEstablish": "The letter itself was not seen.",
+      "confidence": "medium",
+      "anchors": [
+        "TAC 20",
+        "1/6/25",
+        "4-8 weeks"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s14",
+      "title": "Memo: component replacement for Group II solid state conveyance controllers",
+      "publisher": "California Division of Occupational Safety and Health",
+      "url": "https://www.dir.ca.gov/dosh/elevator/Memo.Component-replacement-for-Group-II-solid-state-conveyance-controllers.pdf",
+      "kind": "primary",
+      "publishedOn": "2014-12-17",
+      "accessedOn": "2026-12-29",
+      "observation": "California treats swapping an obsolete controller component as a modification. Diagrams and ratings go in for review first, and an inspection comes before normal service resumes.",
+      "establishes": "A substitute board can add a state review and an inspection to the outage.",
+      "doesNotEstablish": "Whether the 2014 memo is still applied as written, or how long the review takes.",
+      "confidence": "medium",
+      "anchors": [
+        "E-92-8",
+        "December 17, 2014",
+        "returned to normal service"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s15",
+      "title": "Mayor's Management Report, New York City Housing Authority chapter",
+      "publisher": "City of New York",
+      "url": "https://www.nyc.gov/assets/operations/downloads/pdf/mmr2026/nycha.pdf",
+      "kind": "primary",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "The authority reports an average of 6 hours 48 minutes to clear an outage in fiscal 2026, against 11 hours 49 minutes in fiscal 2022.",
+      "establishes": "A very large owner with its own elevator department clears the typical outage within a day.",
+      "doesNotEstablish": "The length of its worst outages, which an average hides, or that in-house staff caused the gain.",
+      "confidence": "high",
+      "anchors": [
+        "6:48",
+        "11:49",
+        "90.39%"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s16",
+      "title": "NYCHA Monitorship ninth report",
+      "publisher": "NYCHA Monitors",
+      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/reports/nycha-monitorship-ninth-report.pdf",
+      "kind": "primary",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "At least 1,300 of about 2,300 remote monitoring devices were not sending data to the central office, though most could still be read on site. The authority says it needs 58 more two-person teams.",
+      "establishes": "Installing monitoring did not guarantee usable monitoring, and labour does limit preventive work at this owner.",
+      "doesNotEstablish": "That monitoring has no value, or the share of outages caused by missing parts.",
+      "confidence": "high",
+      "anchors": [
+        "80.4%",
+        "1,300",
+        "58 additional field teams",
+        "7.7 hours"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s17",
+      "title": "Annual report on elevator referrals under Local Law 101",
+      "publisher": "NYC Department of Housing Preservation and Development",
+      "url": "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/elevator-report-fy25.pdf",
+      "kind": "primary",
+      "publishedOn": "2025-12",
+      "accessedOn": "2026-12-29",
+      "observation": "The city sent 176 buildings with uncorrected hazardous elevator violations to its housing agency. Owners later fixed 134, in an average of 56 days. The agency itself repaired three.",
+      "establishes": "A measured tail of long cases in one city, and the low cost of the three repairs the city carried out: $64,960 in all.",
+      "doesNotEstablish": "Why owners took that long. A referral is not the same as an outage.",
+      "confidence": "high",
+      "anchors": [
+        "$64,960",
+        "176",
+        "134",
+        "141"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s18",
+      "title": "Elevator permit applications, modernization and controller filings 2022 to 2024",
+      "publisher": "NYC Department of Buildings, NYC Open Data",
+      "url": "https://data.cityofnewyork.us/resource/kfp4-dz4h.json?$select=count(*)%20as%20n,median(date_diff_d(permit_entire_date,filing_date))%20as%20file_to_permit,median(date_diff_d(signedoff_date,permit_entire_date))%20as%20permit_to_signoff,median(estimated_cost::number)%20as%20cost&$where=elevatordevicetype=%27Elevator%27%20and%20filing_type=%27New%20Filing%27%20and%20filing_date%3E=%272022-01-01%27%20and%20filing_date%3C%272025-01-01%27%20and%20(upper(descriptionofwork)%20like%20%27%25MODERNI%25%27%20or%20upper(descriptionofwork)%20like%20%27%25CONTROLLER%25%27)",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Our query of new elevator filings that mention modernization or a controller returns 3,382 filings, a median of 3 days from filing to permit, and a median of 268 days from permit to sign-off.",
+      "establishes": "In New York the wait for a permit is short. The months fall between permit and sign-off.",
+      "doesNotEstablish": "How long the elevator was out of service. Sign-off time includes manufacture, construction, inspection and paperwork.",
+      "confidence": "medium",
+      "anchors": [
+        "3382",
+        "268",
+        "169800"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s19",
+      "title": "Elevator and Escalator Installers and Repairers",
+      "publisher": "US Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/ooh/construction-and-extraction/elevator-installers-and-repairers.htm",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Median pay was $109,910 in May 2025, with 6 percent growth projected over ten years and about 1,900 openings a year.",
+      "establishes": "A small, well-paid trade with steady replacement need.",
+      "doesNotEstablish": "A shortage, or that labour is what makes the longest outages long.",
+      "confidence": "high",
+      "anchors": [
+        "$109,910",
+        "1,900 openings",
+        "6 percent"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s20",
+      "title": "Funding notice 145, Elevator Modernization Project",
+      "publisher": "San Francisco Department of Homelessness and Supportive Housing",
+      "url": "https://hsh.archive.sf.gov/wp-content/uploads/2023/11/NOFA-Elevator-Modernization-Project-FINAL.pdf",
+      "kind": "primary",
+      "publishedOn": "2024-02",
+      "accessedOn": "2026-12-29",
+      "observation": "Applicants needed a consultant's cost estimate no more than six months old, an equipment evaluation, a schedule and open violation notices.",
+      "establishes": "Funders already ask for a condition file, and it goes stale quickly.",
+      "doesNotEstablish": "That owners would pay for such a file outside a grant round.",
+      "confidence": "high",
+      "anchors": [
+        "NOFA #145",
+        "6 months old",
+        "qualified elevator consultant"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s21",
+      "title": "Elevator Controller Obsolescence Index",
+      "publisher": "Elevator Blueprint",
+      "url": "https://elevatorblueprint.com/blog/elevator-controller-obsolescence-index/",
+      "kind": "vendor",
+      "publishedOn": "2026-08-04",
+      "accessedOn": "2026-12-29",
+      "observation": "A free table rates major controller families by manufacturer support, independent support and confidence, and links to a free comparison tool.",
+      "establishes": "The obvious product, an obsolescence lookup for owners, is already free.",
+      "doesNotEstablish": "The accuracy of its ratings, several of which it marks as moderate confidence.",
+      "confidence": "high",
+      "anchors": [
+        "Dover DMC",
+        "ConsultantOS",
+        "2026-08-04"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s22",
+      "title": "The elevator controller with no repair path",
+      "publisher": "Elevator Blueprint",
+      "url": "https://buttondown.com/ElevatorBlueprint/archive/the-elevator-controller-with-no-repair-path-still/",
+      "kind": "vendor",
+      "publishedOn": "2026-08-18",
+      "accessedOn": "2026-12-29",
+      "observation": "The newsletter offers a free contract scan and a paid line-by-line reading for $29.",
+      "establishes": "The price floor for contract analysis.",
+      "doesNotEstablish": "Sales volume, or its claim about how many units have no repair path.",
+      "confidence": "high",
+      "anchors": [
+        "$29",
+        "Contract Scanner",
+        "80,000 units"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s23",
+      "title": "What elevator consultants cost",
+      "publisher": "Elevator Blueprint",
+      "url": "https://elevatorblueprint.com/blog/elevator-consultant-cost/",
+      "kind": "vendor",
+      "publishedOn": "2026-03-26",
+      "accessedOn": "2026-12-29",
+      "observation": "The site puts a consultant's contract review at $3,000 to $8,000 and hourly work at $300 to $500.",
+      "establishes": "A published range for the human alternative.",
+      "doesNotEstablish": "Actual quotes. The site sells against consultants, and another of its pages gives lower figures.",
+      "confidence": "low",
+      "anchors": [
+        "$3,000 to $8,000",
+        "$300 to $500"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s24",
+      "title": "Otis ACA26800ALR circuit board",
+      "publisher": "Flexa Systems",
+      "url": "https://flexa-systems.com/products/aca26800alr",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The shop lists repair of this board at $1,800 with a two-year warranty and a turnaround of 5 to 30 business days. A replacement is by quote.",
+      "establishes": "A public price for one proprietary board repair, which is small next to a modernization.",
+      "doesNotEstablish": "That the repair works in the elevator, or that software and setup are included.",
+      "confidence": "medium",
+      "anchors": [
+        "ACA26800ALR",
+        "$1,800.00",
+        "2-Year Warranty"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s25",
+      "title": "Parts price list",
+      "publisher": "Delta Elevator",
+      "url": "https://delta-elevator.com/maintenance-repairs/parts-price-list/",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "An Ontario manufacturer publishes board prices and sells its diagnostic interface to owners and other contractors: $7,000 a site for the licence and $3,500 per controller, in Canadian dollars.",
+      "establishes": "Diagnostic access can be sold openly at a known price.",
+      "doesNotEstablish": "What the largest manufacturers charge, or whether they sell it at all.",
+      "confidence": "high",
+      "anchors": [
+        "$7,000",
+        "$3,500",
+        "Delta Diagnostic Interface"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s26",
+      "title": "SmartView Hub",
+      "publisher": "Avire",
+      "url": "https://www.avire-global.com/en-us/product/smartview-2-two-way-visual-communication/smartview-hub/",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Owners can monitor their emergency communication units for $9.99 per device a month.",
+      "establishes": "Elevator monitoring access has a very low public price for this narrow use.",
+      "doesNotEstablish": "Fault prediction. This watches the emergency communication unit, not the controller.",
+      "confidence": "high",
+      "anchors": [
+        "$9.99",
+        "SmartView 2"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s27",
+      "title": "The state of elevator repair law in Ontario",
+      "publisher": "Canadian Condominium Institute",
+      "url": "https://cci.ca/resource-centre/view/161",
+      "kind": "analysis",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The article describes a proposal for 14-day and seven-day repair limits and a 2018 Act that had passed but was not in force when it was written.",
+      "establishes": "Fixed repair deadlines were proposed and then stalled.",
+      "doesNotEstablish": "The legal position today, which was not confirmed.",
+      "confidence": "medium",
+      "anchors": [
+        "Bill 109",
+        "14 days",
+        "royal assent"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s28",
+      "title": "Residents of a Berks County building endure elevator outages",
+      "publisher": "Spotlight PA",
+      "url": "https://www.spotlightpa.org/berks/2026/08/sencit-housing-elevator-broken/",
+      "kind": "press",
+      "publishedOn": "2026-08-21",
+      "accessedOn": "2026-12-29",
+      "observation": "The manager said it signed a modernization agreement in November 2024. The state sealed one elevator in April 2025, work began in May 2026, and it passed inspection on 26 August 2026.",
+      "establishes": "A 16-month closure in which most of the time came before work started.",
+      "doesNotEstablish": "Why the start was late. The owner and manager did not answer the reporter. Otis blames limited spare parts for older equipment.",
+      "confidence": "high",
+      "anchors": [
+        "April 2025",
+        "May of this year",
+        "Otis Elevator Company",
+        "Aug. 26"
+      ],
+      "problemEvidence": true
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-12-29",
+      "entry": "First investigation. The sensor and obsolescence-database ideas were dropped: a free index exists, installed monitoring often did not transmit, and controller age did not predict outage length in Ontario's file. What remains is a preparation service, with its main assumption still unmeasured."
+    }
+  ]
+}

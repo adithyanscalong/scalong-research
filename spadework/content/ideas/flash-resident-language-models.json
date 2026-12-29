@@ -1,0 +1,65 @@
+{
+  "slug": "flash-resident-language-models",
+  "title": "Language models that keep most of their weights in cheap flash storage, for chips and phones short of RAM",
+  "oneLine": "A 28.9M-parameter model now writes text on a microcontroller because most of it sits in flash and is looked up, not computed. Test whether that lookup table can become a swappable language or topic pack, starting with Hindi.",
+  "field": "On-device AI",
+  "horizon": "later",
+  "horizonReason": "The memory trick is proven only for children's stories on a microcontroller and for benchmark scores on a flagship phone [s2][s3]. Useful skills on cheap hardware, and swappable packs, are not demonstrated; three years or more is honest.",
+  "kind": "bet",
+  "whatChanged": "In July 2026 an open project ran a 28.9M-parameter model on an ESP32-S3 microcontroller at 9.88 tokens per second, with 25M parameters in a flash lookup table [s1][s2]. Samsung researchers reported a 1.7B phone model with a storage-resident memory matching a 4B dense model while decoding 2.26 times faster [s3], and DeepSeek's Engram scaled lookup memory to 27B [s4]. At the same time memory became almost 60 percent of the parts cost of phones under $400, and their shipments were forecast to fall 22 percent in 2026 [s5].",
+  "crowded": "Shrinking dense models by quantisation and running 1B to 4B models on mid-range phones is crowded, and so is classic tiny machine learning such as wake-word detection. Earlier microcontroller language demos ran models of about 260K parameters [s7].",
+  "angle": "The ESP32 results show the flash table does the work: the same plumbing without the table was worse than baseline, and the gain grew fourfold when vocabulary went from 4,096 to 32,768 tokens [s2]. Large vocabularies are what Indian scripts need, and the table is just a file. The bet is that a table could be trained per language or topic and swapped while the small core stays, using open Hindi, Marathi and Bengali story data [s6].",
+  "hardPart": "The small dense core sets the ceiling: the ESP32 model cannot answer questions, follow instructions or state facts, and the table does not change that [s1][s2]. Nobody has shown a table can be swapped without retraining the core. Phone-scale results so far are on a flagship chip [s3], and Google's own Gemma 4 small model still needs about 1.5 GB of memory even on a Raspberry Pi 5 [s8].",
+  "firstBuild": {
+    "what": "Fork the esp32-ai code [s1] and train its recipe on the Hindi Regional TinyStories data (huggingface.co/TinyStories-Regional) [s6] with a Devanagari-aware tokenizer at a 32,768 vocabulary, against a same-core baseline, two seeds each. Flash the winner to an ESP32-S3 board. Then run the bet test: freeze the Hindi core and train only a new table on Marathi stories, and compare with a full Marathi retrain.",
+    "effort": "About 4 to 8 weeks for one experienced developer (estimate), mostly training runs.",
+    "needs": [
+      "An ESP32-S3 development board with 16 MB flash and 8 MB PSRAM",
+      "A rented GPU for a few days of small training runs",
+      "Python with PyTorch, and C with the ESP-IDF or Arduino toolchain"
+    ],
+    "doneWhen": "The Hindi table model beats its same-core baseline on validation perplexity over two seeds and generates Hindi text on the board at 5 or more tokens per second, and the frozen-core Marathi table result is reported as a perplexity gap against a full retrain."
+  },
+  "whoCares": "Makers of offline devices for people who cannot afford data or new phones: talking learning toys, kiosks, feature-phone-class gadgets. Also app makers facing a return of 4 GB phones as memory prices rise [s5]. What the build teaches, memory-tier inference and Indic tokenizers, stays useful if the bet fails.",
+  "whoPays": "Nobody found paying; this is research. If packs work, device makers would be the payers, which is unverified.",
+  "alreadyThere": [
+    { "name": "esp32-ai", "note": "MIT-licensed 28.9M-parameter story model on an ESP32-S3; 4.8k stars, last push September 2026 [s1][s2]." },
+    { "name": "esp32-llm", "note": "Earlier 260K-parameter story model on the same chip family at about 19 tokens per second [s7]." },
+    { "name": "MeKi", "note": "Samsung Research storage-resident memory for phone models, tested up to 1.7B [s3]." },
+    { "name": "Engram", "note": "DeepSeek's lookup memory at 27B parameters, in data-centre settings [s4]." },
+    { "name": "Gemma 4 E2B", "note": "Google's small model with per-layer embeddings and an export option to keep the embedder separate [s8]." }
+  ],
+  "kills": [
+    "At small core sizes the table cannot carry facts or instructions, only style.",
+    "A swapped table only works after retraining the core, so there are no cheap packs.",
+    "Memory prices fall back and 8 GB phones become cheap again, removing the pressure.",
+    "Cheap neural chips make dense compute so cheap that lookup tricks stop mattering."
+  ],
+  "watch": [
+    "Follow-ups to Engram and MeKi at sub-1B sizes",
+    "esp32-ai issues, including a reported SIMD decode speedup",
+    "Whether Gemma or other open models ship separable embedding files"
+  ],
+  "skills": ["PyTorch training", "Tokenizers for Indian scripts", "Embedded C on ESP32", "Reading memory-bandwidth profiles"],
+  "difficulty": "months",
+  "confidence": { "level": "low", "reason": "Each step is demonstrated in isolation [s2][s3][s4], but the useful version and swappable packs are speculation. The first build is cheap and teaches skills that keep their value." },
+  "notChecked": [
+    "Energy use of the ESP32 model per token; none was published",
+    "Results of Regional TinyStories models on the ESP32",
+    "Other flash-offload papers such as ActiveFlow and EdgeFlow",
+    "Prices of ESP32-S3 boards in India",
+    "Whether Engram code supports small models"
+  ],
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-12-31",
+  "sources": [
+    { "id": "s1", "title": "esp32-ai README: Running a 28.9M parameter LLM on a microcontroller", "publisher": "GitHub (slvDev)", "url": "https://raw.githubusercontent.com/slvDev/esp32-ai/main/README.md", "kind": "practitioner", "publishedOn": "2026-07", "accessedOn": "2026-12-29", "observation": "28.9M stored parameters, 25M in a flash table, 14.9 MB at 4-bit, 9.88 tokens per second on an ESP32-S3; trained on TinyStories, so no questions, instructions or facts.", "establishes": "Flash-resident lookup weights make a far larger model fit a microcontroller.", "doesNotEstablish": "Any practical capability.", "confidence": "high", "anchors": ["9.88", "28.9M", "14.9MB"], "problemEvidence": false },
+    { "id": "s2", "title": "esp32-ai RESULTS", "publisher": "GitHub (slvDev)", "url": "https://raw.githubusercontent.com/slvDev/esp32-ai/main/RESULTS.md", "kind": "practitioner", "publishedOn": "2026-07-21", "accessedOn": "2026-12-29", "observation": "Table model beats a same-core baseline by 0.098 nats over two seeds; the gain was about a quarter as large at a 4,096 vocabulary; the plumbing without the table was worse than baseline; PSRAM reads at 60.7 MB/s set the speed floor.", "establishes": "The flash table is the source of the gain and scales with vocabulary.", "doesNotEstablish": "Results beyond the TinyStories domain, or independent replication.", "confidence": "medium", "anchors": ["0.098 nats", "60.7 MB/s", "TinyStories-domain"], "problemEvidence": false },
+    { "id": "s3", "title": "MeKi: Memory-based Expert Knowledge Injection for Efficient LLM Scaling", "publisher": "arXiv (Samsung Research)", "url": "https://arxiv.org/pdf/2602.03359", "kind": "academic", "publishedOn": "2026-02-03", "accessedOn": "2026-12-29", "observation": "A 1.7B model with per-layer memory in storage scores 59.7 on average against 60.5 for a 4B dense model, decoding 2.26 times faster on a Snapdragon 8 Elite.", "establishes": "Storage-resident memory helps at phone scale.", "doesNotEstablish": "Results on low-cost phones, or swappable memory.", "confidence": "medium", "anchors": ["59.7", "60.5", "2.26"], "problemEvidence": false },
+    { "id": "s4", "title": "Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models", "publisher": "arXiv (DeepSeek-AI)", "url": "https://arxiv.org/html/2601.07372", "kind": "academic", "publishedOn": "2026-01-12", "accessedOn": "2026-12-29", "observation": "Introduces conditional memory, hashed n-gram lookups, and scales it to 27B, beating a matched mixture-of-experts model; lookups can be prefetched from host memory.", "establishes": "Lookup memory is a serious research direction at large scale.", "doesNotEstablish": "Anything about microcontrollers or small models.", "confidence": "medium", "anchors": ["Engram-27B", "conditional memory"], "problemEvidence": false },
+    { "id": "s5", "title": "DRAM prices are killing the cheap smartphone", "publisher": "The Register", "url": "https://www.theregister.com/a/5267643", "kind": "press", "publishedOn": "2026-07-07", "accessedOn": "2026-12-29", "observation": "Citing Omdia, memory was almost 60 percent of the bill of materials of sub-$400 phones in Q1 2026, and their shipments were expected to fall 22 percent in 2026.", "establishes": "RAM is becoming the scarce resource on cheap phones.", "doesNotEstablish": "Effects on India specifically, or how long prices stay high.", "confidence": "medium", "anchors": ["60 percent", "22 percent"], "problemEvidence": true },
+    { "id": "s6", "title": "Regional Tiny Stories: Using Small Models to Compare Language Learning and Tokenizer Performance", "publisher": "arXiv", "url": "https://arxiv.org/html/2504.07989v2", "kind": "academic", "publishedOn": "2025-04-22", "accessedOn": "2026-12-29", "observation": "Releases translated and synthetic story datasets in Hindi, Bengali and Marathi, trains small models from about 5M to 153M parameters, and finds language-specific tokenizers help.", "establishes": "Open Indic training data at the right scale exists.", "doesNotEstablish": "Anything about flash tables.", "confidence": "medium", "anchors": ["TinyStories-Regional", "Marathi"], "problemEvidence": false },
+    { "id": "s7", "title": "esp32-llm", "publisher": "GitHub (DaveBben)", "url": "https://github.com/DaveBben/esp32-llm", "kind": "practitioner", "publishedOn": null, "accessedOn": "2026-12-29", "observation": "A 260K-parameter story model on an ESP32-S3 using llama2.c at 19.13 tokens per second; the author calls it possible but probably not very useful.", "establishes": "The prior state of microcontroller language models.", "doesNotEstablish": "Anything beyond stories.", "confidence": "high", "anchors": ["260K", "19.13 tok/s"], "problemEvidence": false },
+    { "id": "s8", "title": "Gemma 4 on LiteRT-LM", "publisher": "Google AI Edge", "url": "https://developers.google.com/edge/litert-lm/models/gemma-4.md.txt", "kind": "primary", "publishedOn": null, "accessedOn": "2026-12-29", "observation": "Gemma 4 E2B is 2.58 GB, uses about 1.5 GB peak CPU memory on a Raspberry Pi 5 at 8 tokens per second, and its export command has an option to externalise the embedder.", "establishes": "The smallest mainstream open model still needs gigabytes; the embedder can be kept separate.", "doesNotEstablish": "Figures on low-cost phones.", "confidence": "high", "anchors": ["--externalize_embedder", "2.58 GB"], "problemEvidence": false }
+  ]
+}

@@ -1,0 +1,787 @@
+{
+  "slug": "tariff-refund-tracing",
+  "title": "After the tariff refund: a ledger for surcharges, not a tracer for duties",
+  "oneLine": "Importers returning IEEPA money to business customers mostly work from what they billed, not from which duty sat on which SKU; the part that might last is a record of which tariff each surcharge was for and what happens if it is struck down.",
+  "sectors": [
+    "Trade compliance",
+    "Wholesale distribution",
+    "Industrial manufacturing",
+    "Finance operations"
+  ],
+  "regions": [
+    "United States"
+  ],
+  "status": "corroborated",
+  "statusReason": "Company filings, a Federal Reserve survey and trade sources independently show that sharing refunds with business customers is real and sometimes laborious. The original product idea, duty-to-SKU-to-customer tracing, was weakened by the evidence, and nobody was found paying for software that does this job.",
+  "confidence": {
+    "level": "low",
+    "reason": "The problem is well documented, but most refund recipients in the one relevant survey planned to share nothing with customers [s3], the clearest examples were handled by the companies themselves [s7][s8], and the longer-lasting version is our inference, not something buyers have asked for on the record."
+  },
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-03-01",
+  "reviewTrigger": "A Federal Circuit ruling on the Section 122 surcharge, CBP opening its refund system to the importer class, or a first court decision on a business customer's claim to a supplier's refund.",
+  "problem": {
+    "summary": "CBP pays IEEPA refunds to the importer of record and does not ask who bore the cost. Companies that charged customers a tariff surcharge then have to decide who gets money back, how much, and on what evidence, sometimes across thousands of old invoices [s3][s4][s11].",
+    "visibleSymptom": "Business customers ask suppliers for a share; suppliers book customer liabilities, issue credit memos or stay quiet. One importer contacted by the Richmond Fed did not claim its refund at all because it feared a fight with customers over the split [s3].",
+    "rootCause": "Customs records are organised by entry, while customer promises are organised by invoice. Surcharges were often set as a rate or flat fee that never matched the duty paid, so finding the duty does not reveal the debt [s5][s6][s8]."
+  },
+  "workflow": {
+    "performs": "Finance and pricing staff at the importer, with sales operations. Trade counsel or forensic accountants join when the sums or disputes are large [s13]. Couriers that billed duty per shipment built their own return process [s9].",
+    "feels": "The controller who has to defend the number, account managers facing the customer, and the customer's purchasing team, which cannot see the supplier's customs entries.",
+    "buys": "Most likely the CFO or controller at the importer; general counsel once a dispute exists. This is our reading of who signs, not a finding from interviews.",
+    "steps": [
+      {
+        "step": "Claim the refund from CBP",
+        "actor": "Importer or its customs broker",
+        "tool": "CAPE tab in the ACE portal, using a CSV of entry numbers",
+        "breaks": "No customer or SKU data is needed here [s20]. What does stop payment is missing bank details: 18,072 refunds worth about $737 million were stuck for that reason on 5 November [s1]."
+      },
+      {
+        "step": "Decide whether anything is owed to customers",
+        "actor": "CFO, sales leadership and counsel",
+        "tool": "Contracts, price letters and surcharge notices",
+        "breaks": "Many agreements covered tariffs going up and said nothing about refunds; the strongest claims rest on separate invoice lines or explicit promises [s11]."
+      },
+      {
+        "step": "Find the affected sales",
+        "actor": "Finance or pricing analyst",
+        "tool": "ERP invoice history and spreadsheets",
+        "breaks": "Easy where there was a surcharge line [s8]. Where there was not, one business rebuilt transactions for about 1,500 customers line by line [s3]."
+      },
+      {
+        "step": "Set the amount and record the liability",
+        "actor": "Controller and auditors",
+        "tool": "General ledger",
+        "breaks": "The amount owed can be far below or above the duty recovered, so it cannot be derived from the CBP payment alone [s5][s6]."
+      },
+      {
+        "step": "Issue credits and answer disputes",
+        "actor": "Accounts receivable and account managers",
+        "tool": "Credit memos, email",
+        "breaks": "Late shipments, past-due balances and later tariffs need cut-off rules. Endress+Hauser needs a second credit round for orders shipping before March 2027 [s7]."
+      }
+    ],
+    "cost": "No published figure for the customer-side work was found. The Richmond Fed illustrates claim preparation with a hypothetical $5,000 spend, but that is an example about claiming, not a measured cost of sharing [s3].",
+    "failureConsequence": "A wrong or silent answer risks a contract dispute or a lost account. An equipment maker told the Richmond Fed that which suppliers shared refunds would affect whom it buys from [s3].",
+    "whyAlternativesInadequate": "For companies with a clean surcharge line, existing tools are adequate and this product is not needed [s8]. For blended prices, software cannot settle the question either, because attribution becomes an expert estimate [s13]. The gap is the middle: surcharges that were billed but never labelled by legal authority."
+  },
+  "inflection": {
+    "changes": [
+      {
+        "when": "February to April 2026",
+        "change": "The Supreme Court voided the IEEPA tariffs and CBP opened its CAPE refund system on 20 April [s1][s2]."
+      },
+      {
+        "when": "5 November 2026",
+        "change": "About $128.4 billion, including interest, had already been certified and sent to Treasury, so most of the IEEPA wave has passed [s1]."
+      },
+      {
+        "when": "2 December 2026",
+        "change": "A proposed class action sought more than $31 billion in Section 122 surcharges, a second possible refund round. The trade court ruling behind it is stayed on appeal [s19]."
+      },
+      {
+        "when": "18 December 2026",
+        "change": "The trade court ordered relief for importers that never sued, potentially more than $30 billion. CBP has 60 days to build it and 30 more to give notice [s2]."
+      }
+    ],
+    "buildableNow": "Reading invoice history, tagging surcharge lines by date and tariff authority, applying a credit rule and exporting credit memos is ordinary ERP integration work. ERP add-ons already calculate tariffs from item, origin and HS code [s18], and one vendor already compares invoice surcharges with entry duty [s14]."
+  },
+  "competitors": [
+    {
+      "name": "GingerControl",
+      "url": "https://gingercontrol.com/services/po-reconciliation",
+      "product": "Service matching purchase order, invoice, receipt and customs entry, including a check of the billed tariff surcharge against duty paid [s14].",
+      "targetCustomer": "Manufacturers and importers with many supplier invoice lines [s14].",
+      "pricing": "Services are quoted by scope; its separate self-serve app is $150 a month for 300 credits [s21].",
+      "distribution": "Direct sales and a large library of tariff articles.",
+      "limitations": "The check depends on the import entry. A buyer that was not the importer normally does not hold its supplier's entry (our inference).",
+      "gap": "It works from the buyer's side. The page does not describe a seller calculating and issuing credits across its own customers."
+    },
+    {
+      "name": "Pax AI",
+      "url": "https://www.paxai.com/product/ieepa-refund-assist",
+      "product": "Audits entries, files CAPE declarations, sets up ACE and bank enrolment, and handles drawback [s15].",
+      "targetCustomer": "Larger importers with several brokers [s15].",
+      "pricing": "Not published; the page says only that it is not contingency-based [s15].",
+      "distribution": "Direct sales, with an in-house licensed brokerage.",
+      "limitations": "Its described workflow ends when the claim is filed and monitored [s15].",
+      "gap": "No mention of customer credits. It holds the entry data, though, and could extend downstream."
+    },
+    {
+      "name": "BRG",
+      "url": "https://www.thinkbrg.com/insights/publications/the-ieepa-tariff-refunds-series-part3/",
+      "product": "Forensic accounting that ties duties to inventory, prices and customer claims, including expert testimony [s13].",
+      "targetCustomer": "Trade and white-collar counsel, and companies in disputes [s13].",
+      "pricing": "Not published",
+      "distribution": "Law firm relationships and published guidance.",
+      "limitations": "Bespoke expert work built around a dispute, with assumptions chosen case by case [s13].",
+      "gap": "Likely too heavy for a mid-sized distributor with a few hundred thousand dollars at stake (our judgement)."
+    },
+    {
+      "name": "AIterated",
+      "url": "https://aiterated.com/chronicles/ieepa-tariff-refund-process-reconcile-every-entry-line",
+      "product": "Custom module beside the ERP that joins customs lines, inventory lots and ledger entries [s16].",
+      "targetCustomer": "Mid-market manufacturers and distributors.",
+      "pricing": "Not published",
+      "distribution": "Content marketing and scoped projects.",
+      "limitations": "Its article is about booking the refund correctly inside the importer [s16].",
+      "gap": "Stops at cost of goods sold; the customer side is not the focus."
+    },
+    {
+      "name": "Withum U.S. Tariff Calculator",
+      "url": "https://www.withum.com/resources/managing-import-duties-and-landed-cost-in-business-central/",
+      "product": "Business Central extension that applies tariff rules by item category, origin and HS code on purchase documents [s18].",
+      "targetCustomer": "Importers running Microsoft Dynamics 365 Business Central [s18].",
+      "pricing": "Not published on the page",
+      "distribution": "Microsoft AppSource and an accounting firm's client base.",
+      "limitations": "Works on purchase orders and invoices, so it records cost, not what customers were charged [s18].",
+      "gap": "Shows how cheaply an ERP partner could add the missing sales-side tag."
+    }
+  ],
+  "failures": [
+    {
+      "name": "Telephone excise tax refund, 2006-07",
+      "attempted": "The IRS returned a tax that courts had rejected, letting individuals take a standard $30-$60 amount in place of reconstructing old phone bills.",
+      "outcome": "Requests came in below projections, including 2 percent of those expected from people with no filing obligation [s22].",
+      "why": "GAO recorded the shortfall while the season was still running. Our reading is that small sums and unfamiliar paperwork deter claims, and a flat amount replaces tracing when tracing is costly.",
+      "lesson": "Expect companies to choose a rough formula over precise tracing. Sell a defensible rule, not perfect attribution."
+    },
+    {
+      "name": "Discount trade in IEEPA refund claims",
+      "attempted": "Funds bought importers' refund rights before it was clear the government would pay.",
+      "outcome": "Reported prices moved from about $0.20 on the dollar to $0.50-$0.90 after the Supreme Court ruling [s17].",
+      "why": "The margin came from legal uncertainty, which one decision largely removed.",
+      "lesson": "A business priced on one refund event shrinks as that event resolves. The same applies to IEEPA-only tracing."
+    }
+  ],
+  "orders": {
+    "first": [
+      "Suppliers issue credits, book liabilities or refuse, and customers remember which [s3]."
+    ],
+    "second": [
+      "Sales contracts and surcharge notices start to say what happens if a tariff is voided (our expectation).",
+      "Buyers ask suppliers to name the legal authority behind each surcharge."
+    ],
+    "third": [
+      "If tariffs keep being imposed under statutes that courts later test, a surcharge becomes a conditional charge that needs its own accounting, much like a deposit."
+    ]
+  },
+  "transfer": {
+    "from": "Federal excise tax refunds",
+    "insight": "Section 6416 generally makes a claimant show it did not pass the tax on, or has repaid the buyer, before it gets certain excise refunds [s23]. CAPE asks only for entry numbers [s20]. That missing condition is why no tracing industry was forced into existence here."
+  },
+  "insight": {
+    "obvious": "Importers are getting large refunds, and the customers who paid higher prices want some of the money.",
+    "deeper": "The duty is a poor guide to the debt. By our arithmetic, booked customer pass-through was about 40% of the refund claim at Keysight [s5], about 74% at LCI [s4], and about 187% of the duties to be reclaimed at TransAct [s6], because each company owed what it had billed or promised, not what it had paid.",
+    "overlooked": "The useful record is made at invoicing: which tariff a surcharge covered, at what rate, and whether it is refundable. A small brand with a flat $5 surcharge could refund customers almost at once [s8], while a business without that trail rebuilt about 1,500 customers' transactions by hand [s3].",
+    "timing": "IEEPA work is late: most money had been sent by November [s1] and companies such as Endress+Hauser have already set credit dates [s7]. The live question is the expired Section 122 surcharge, where refunds are contested and records can still be put in order before an appeal ruling [s19].",
+    "contrarian": "Most companies may simply keep the money. Only 11 of 69 surveyed firms used or planned to use any of it for customers [s3], a federal judge dismissed a claim on Sony's refunds [s24], and the multidistrict panel found pricing too company-specific to group [s10], which also suggests the work resists standard software.",
+    "strategic": "Do not sell tracing to importers with refunds in hand. Sell sellers a surcharge register that tags each line by tariff authority and holds the credit rule in advance, starting with firms that still bill surcharges, as Endress+Hauser does for Section 301 and 232 costs [s7]."
+  },
+  "commercial": {
+    "whoPays": "Controllers at mid-sized importers and master distributors that bill tariffs as a separate line to repeat business customers, the group whose customers have the strongest claims [s11].",
+    "why": "To put a supportable number in the accounts and give every customer the same answer. LCI carried $31.2 million still owed to customers at 30 September, which shows the liability can be material [s4].",
+    "how": "Our untested price hypothesis: a fixed-fee look-back of $10,000-$30,000 per company, then $500-$1,500 a month for the register. For comparison, one adjacent self-serve trade tool lists $150 a month [s21].",
+    "firstCustomers": "Industrial, electronics and chemical distributors that published surcharge notices in 2025 and still charge one. Reach them through ERP partners and trade counsel, not through refund advertising."
+  },
+  "validation": {
+    "exists": {
+      "answer": "Yes. Public companies have booked and paid customer pass-throughs, and the Richmond Fed heard of line-by-line reconstruction [s3][s4]. Whether it needs a new product is a separate and weaker claim.",
+      "confidence": "high"
+    },
+    "frequency": {
+      "answer": "Once per invalidated tariff. IEEPA is one event and Section 122 may be a second [s19]; surcharge changes between those events are more frequent, but we have no count.",
+      "confidence": "medium"
+    },
+    "pain": {
+      "answer": "Uneven: trivial with a surcharge line [s8], heavy without one [s3], and avoided entirely by firms that keep the refund.",
+      "confidence": "medium"
+    },
+    "who": {
+      "answer": "Importers with repeat business customers and itemised surcharges, plus distributors one step down that hold no refund right themselves [s11][s12].",
+      "confidence": "high"
+    },
+    "buyer": {
+      "answer": "Probably the controller or CFO. No buyer was interviewed.",
+      "confidence": "low"
+    },
+    "alternatives": {
+      "answer": "Spreadsheets and ERP reports, forensic accountants [s13], a buyer-side surcharge check [s14], custom modules [s16], or a flat credit policy.",
+      "confidence": "high"
+    },
+    "insufficiency": {
+      "answer": "They are often sufficient. The weak spot is unlabelled surcharges and rules that must hold across several overlapping tariffs.",
+      "confidence": "medium"
+    },
+    "barriers": {
+      "answer": "Low. ERP partners and refund-filing vendors already hold half the data [s15][s18]. Any advantage would come from ERP connectors and credit rules accepted by auditors.",
+      "confidence": "medium"
+    },
+    "buildable": {
+      "answer": "Yes, for tagging, rules and credit files. Splitting a blended price into a tariff share is estimation, and should not be sold as fact [s13].",
+      "confidence": "high"
+    },
+    "reach": {
+      "answer": "Possibly, through ERP partners and distributor associations. Companies that itemised surcharges are identifiable from their own notices, but outreach cost is untested.",
+      "confidence": "low"
+    },
+    "size": {
+      "answer": "Unknown. CBP estimated roughly 330,000 importers paid IEEPA duties [s25], but the share that itemised surcharges to business customers was not found, and that share is what matters.",
+      "confidence": "low"
+    },
+    "failure": {
+      "answer": "Section 122 refunds are denied, companies keep refunds without consequence, or ERP vendors add a tariff-authority field.",
+      "confidence": "medium"
+    }
+  },
+  "risks": [
+    {
+      "risk": "The IEEPA window closes before a product is ready; the class phase could open around mid-March 2027 on the court's timetable [s2].",
+      "severity": "high",
+      "mitigation": "Treat IEEPA look-backs as paid discovery only. Build for surcharges being billed now."
+    },
+    {
+      "risk": "Companies have little reason to look. A precise calculation can create evidence of a debt they would rather not document.",
+      "severity": "high",
+      "mitigation": "Sell only to firms that have promised credits or booked a liability, and work under counsel's direction where asked."
+    },
+    {
+      "risk": "The task is too bespoke for software, since pricing and refund treatment differ by company [s10].",
+      "severity": "high",
+      "mitigation": "Limit scope to itemised surcharges and decline blended-price attribution."
+    },
+    {
+      "risk": "An incumbent adds the feature. GingerControl already runs the buyer-side comparison [s14].",
+      "severity": "medium",
+      "mitigation": "Focus on the seller's customer credits and accounting record, which its page does not describe."
+    }
+  ],
+  "killCriteria": [
+    "Fewer than 3 of 15 controllers who billed a tariff surcharge say they could not list affected invoices within a day.",
+    "The Federal Circuit upholds the Section 122 surcharge and no other tariff with itemised surcharges faces a credible refund claim.",
+    "No company will pay at least $5,000 for a look-back after seeing a sample built on its own invoices."
+  ],
+  "nextTests": [
+    "Collect 50 public 2025-26 surcharge notices from distributors and record how many name the tariff authority and state refund terms.",
+    "Interview 15 controllers at firms that still bill a surcharge; ask what they did about IEEPA and what they would do for Section 122.",
+    "Run one paid look-back on a real invoice export and measure hours, unlabelled lines and disputed amounts."
+  ],
+  "purchasingEvidence": [],
+  "openQuestions": [
+    "What share of importers itemised tariffs on business invoices instead of raising prices?",
+    "Has any court ruled on a business customer's contract claim to a refund? None was found.",
+    "Will auditors ask sellers to assess refund obligations for Section 122 surcharges before the appeal ends?",
+    "How did LCI and Keysight calculate customer shares, and did they buy any tool? Their filings do not say."
+  ],
+  "coverage": {
+    "investigated": [
+      "CBP refund page and a sworn CBP declaration",
+      "Court of International Trade opinions",
+      "SEC filings by LCI Industries, Keysight and TransAct",
+      "Federal Reserve Bank of Richmond and Atlanta research",
+      "Law firm and consultancy publications",
+      "Vendor product and pricing pages",
+      "UPS and FedEx refund pages",
+      "Trade and general press",
+      "Hacker News search API (consumer refund stories; nothing useful on business tracing)"
+    ],
+    "unavailable": [
+      "Reddit: not attempted in this pass; known to refuse automated access",
+      "Modern Distribution Management and Faire: blocked automated access",
+      "American Bar Association, Steptoe and C.H. Robinson pages: returned 403",
+      "Microsoft Marketplace listing for the WilloWare surcharge app: returned 403",
+      "JPML order in MDL No. 3202: original not located, so a defence law firm's summary is used",
+      "SEC.gov refused some automated requests for extra TransAct pages, so only its refund detail table was read",
+      "TIGTA audit of business telephone tax refunds: file returned no text",
+      "The lead attributing 8,384 unpaid refunds to a Cato post was not confirmed; CBP's later sworn figure is used instead"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Declaration of Brandon Lord responding to October 29, 2026 court order (Dkt. 69)",
+      "publisher": "U.S. Customs and Border Protection, hosted by class counsel",
+      "url": "https://www.lieffcabraser.com/pdf/tariffs/Dkt-69-Declaration-of-Brandon-Lord-Responding-to-October-%2029-2026-Court-Order.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-11-10",
+      "accessedOn": "2026-12-29",
+      "observation": "A CBP executive swore that by 5 November $128.4 billion in refunds had gone to Treasury and 18,072 refunds were held up by missing bank details.",
+      "establishes": "How far the refund programme had progressed and the size of the bank-details backlog.",
+      "doesNotEstablish": "Anything about what importers did with the money or owed to customers.",
+      "confidence": "high",
+      "anchors": [
+        "18,072",
+        "$737 million",
+        "$128.4 billion",
+        "321,021"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s2",
+      "title": "Freestyle World v. CBP, Slip Op. 26-156",
+      "publisher": "U.S. Court of International Trade",
+      "url": "https://www.cit.uscourts.gov/sites/cit/files/26-156.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-12-18",
+      "accessedOn": "2026-12-29",
+      "observation": "The court entered an agreed order opening refunds on older entries to importers that had not sued, with a 60-day build period for CBP.",
+      "establishes": "That a further refund phase is ordered, its rough potential size and its timetable.",
+      "doesNotEstablish": "That the money will be paid; the government reserved its appeal rights.",
+      "confidence": "high",
+      "anchors": [
+        "26-156",
+        "$30 billion",
+        "60 days"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "Tariff Refunds: Which Firms Got Them, and How Did They Use Them? (Economic Brief 26-42)",
+      "publisher": "Federal Reserve Bank of Richmond",
+      "url": "https://www.richmondfed.org/publications/research/economic_brief/2026/eb_26-42",
+      "kind": "analysis",
+      "publishedOn": "2026-12",
+      "accessedOn": "2026-12-29",
+      "observation": "Survey and CEO calls found few firms sharing refunds, one business rebuilding sales to about 1,500 customers, and one importer that skipped its claim to avoid customer conflict.",
+      "establishes": "That customer allocation is a real burden for some firms and that most respondents planned to keep the money.",
+      "doesNotEstablish": "How common the burden is. The refund-use question had 69 respondents and the CEO accounts are anecdotes.",
+      "confidence": "high",
+      "anchors": [
+        "1,500 customers",
+        "69 respondents",
+        "line by line",
+        "26-42"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s4",
+      "title": "LCI Industries Form 10-Q for the quarter ended 30 September 2026",
+      "publisher": "LCI Industries via SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000763744/000076374426000115/lcii-20260930.htm",
+      "kind": "primary",
+      "publishedOn": "2026-11",
+      "accessedOn": "2026-12-29",
+      "observation": "LCI expected $119.3 million in refunds, had passed $57.6 million to certain customers and still carried a $31.2 million liability to them.",
+      "establishes": "That a component supplier treated most of its refund as owed to business customers.",
+      "doesNotEstablish": "How it calculated each customer's share or whether it used outside tools.",
+      "confidence": "high",
+      "anchors": [
+        "119.3 million",
+        "57.6 million",
+        "31.2 million",
+        "88.8 million"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "Keysight Technologies Form 10-Q for the quarter ended 30 April 2026",
+      "publisher": "Keysight Technologies via SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001601046/000160104626000024/keys-20260430.htm",
+      "kind": "primary",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "Keysight booked a $100 million refund receivable, including interest, and a separate $40 million liability for surcharges it chose to return.",
+      "establishes": "That the customer obligation was set by surcharges collected and differed widely from the refund.",
+      "doesNotEstablish": "That customers had a legal right to it; the filing calls it the company's decision.",
+      "confidence": "high",
+      "anchors": [
+        "40 million liability",
+        "100 million",
+        "IEEPA tariff surcharges"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "TransAct Technologies Form 10-Q, refund detail table (R29)",
+      "publisher": "TransAct Technologies via SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1017303/000114036126044059/R29.htm",
+      "kind": "primary",
+      "publishedOn": "2026-11",
+      "accessedOn": "2026-12-29",
+      "observation": "The table shows $1,070 thousand in customer refunds against $572 thousand of previously paid duties, with $473 thousand reimbursed.",
+      "establishes": "That surcharges to be returned can exceed the duties being reclaimed.",
+      "doesNotEstablish": "Why they differ. The table gives no explanation, and it is one small company.",
+      "confidence": "medium",
+      "anchors": [
+        "1,070",
+        "572",
+        "473"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "Important update related to IEEPA Tariff Refunds",
+      "publisher": "Endress+Hauser USA",
+      "url": "https://www.us.endress.com/en/endress-hauser-group/endresshauser-at-a-glance/Endress-Hauser-USA-instrumentation/IEEPA-Tariff-Refunds",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The instrument maker will credit more than $33.5 million to customers whose orders carried its surcharge, in rounds in January and May 2027, and still charges a surcharge for other tariffs.",
+      "establishes": "That a large business supplier allocates by order date and surcharge line, and that surcharging continues.",
+      "doesNotEstablish": "The internal effort required or any use of software.",
+      "confidence": "high",
+      "anchors": [
+        "$33.5 million",
+        "May 12, 2025",
+        "mid-January 2027",
+        "Section 122"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s8",
+      "title": "Small business owner is already giving her customers a tariff refund",
+      "publisher": "CBS News via Yahoo Finance",
+      "url": "https://finance.yahoo.com/news/small-business-owner-already-giving-212717633.html",
+      "kind": "press",
+      "publishedOn": "2026-02-28",
+      "accessedOn": "2026-12-29",
+      "observation": "Dame Products had added a flat $5 surcharge and said it could see every affected order and refund it with little effort.",
+      "establishes": "That a clear surcharge line removes most of the tracing problem.",
+      "doesNotEstablish": "That this holds for complex business invoicing; Dame is a small consumer brand.",
+      "confidence": "high",
+      "anchors": [
+        "Dame",
+        "$70,000",
+        "$5"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s9",
+      "title": "IEEPA Tariff Refund Lookup Tool and FAQ",
+      "publisher": "UPS",
+      "url": "https://www.ups.com/us/en/fragments/ieepa-faq",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "UPS says it is passing refunds to payers after accounting review, validation and reconciliation across millions of entries, and offers a shipment lookup.",
+      "establishes": "That couriers, which billed duty per shipment, built their own return process.",
+      "doesNotEstablish": "The cost or error rate of that process.",
+      "confidence": "high",
+      "anchors": [
+        "Lookup Tool",
+        "millions of entries",
+        "reconciliation"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s10",
+      "title": "Two Consumer Tariff Refund Class Action Decisions Signal Momentum for Defendants",
+      "publisher": "Crowell & Moring",
+      "url": "https://www.crowell.com/en/insights/client-alerts/two-consumer-tariff-refund-class-action-decisions-signal-momentum-for-defendants",
+      "kind": "practitioner",
+      "publishedOn": "2026-12-15",
+      "accessedOn": "2026-12-29",
+      "observation": "The panel refused to combine 24 actions across 14 defendant groups because pricing and refund handling differ by company; a magistrate judge also recommended dismissing claims against On.",
+      "establishes": "The outcome of MDL No. 3202 and the reason reported for it.",
+      "doesNotEstablish": "How business-to-business contract claims will fare. The author defends companies in these cases.",
+      "confidence": "high",
+      "anchors": [
+        "MDL No. 3202",
+        "24 actions",
+        "14 defendant groups",
+        "Norberg"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s11",
+      "title": "Tariff Recovery Litigation: The Focus Shifts to Downstream Claims and B2B Customers",
+      "publisher": "Carter Ledyard & Milburn",
+      "url": "https://www.clm.com/tariff-recovery-litigation-the-focus-shifts-to-downstream-claims-and-b2b-customers/",
+      "kind": "practitioner",
+      "publishedOn": "2026-08-17",
+      "accessedOn": "2026-12-29",
+      "observation": "The firm argues business buyers have better claims than consumers when contracts or invoices separate the tariff charge.",
+      "establishes": "Which facts lawyers expect to matter: invoice lines, contract terms and past conduct.",
+      "doesNotEstablish": "That any such claim has won. The firm may seek this work.",
+      "confidence": "medium",
+      "anchors": [
+        "Nintendo",
+        "B2B",
+        "19 U.S.C. § 1514"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s12",
+      "title": "Tariff Refunds Spark New Pricing Fight Across Distribution Channels",
+      "publisher": "Distribution Strategy Group",
+      "url": "https://distributionstrategy.com/2026/06/tariff-refunds-spark-new-pricing-fight-across-distribution-channels/",
+      "kind": "press",
+      "publishedOn": "2026-06-01",
+      "accessedOn": "2026-12-29",
+      "observation": "Most distributors are not importers of record, so they must negotiate with suppliers while their own customers ask for money back.",
+      "establishes": "That distributors face the question from both directions.",
+      "doesNotEstablish": "How many distributors are affected or what they did.",
+      "confidence": "medium",
+      "anchors": [
+        "Grainger",
+        "Fastenal",
+        "$20.6 billion"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s13",
+      "title": "The IEEPA Tariff Refunds Series, Part III: forensic accounting",
+      "publisher": "BRG",
+      "url": "https://www.thinkbrg.com/insights/publications/the-ieepa-tariff-refunds-series-part3/",
+      "kind": "vendor",
+      "publishedOn": "2026-11",
+      "accessedOn": "2026-12-29",
+      "observation": "BRG describes tying duties to costs, prices and claims, and shows that costing methods and markups change the answer.",
+      "establishes": "That expert firms already sell this work and treat attribution as a matter of assumptions.",
+      "doesNotEstablish": "Demand, price or client numbers.",
+      "confidence": "medium",
+      "anchors": [
+        "Keysight",
+        "weighted-average",
+        "Duty-to-transaction"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s14",
+      "title": "PO reconciliation service",
+      "publisher": "GingerControl",
+      "url": "https://gingercontrol.com/services/po-reconciliation",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The service compares a supplier's tariff surcharge with duty on the matching customs entry and drafts a credit request for the difference.",
+      "establishes": "That a buyer-side surcharge check is already on sale.",
+      "doesNotEstablish": "Customers, results, or how it works when the buyer is not the importer.",
+      "confidence": "high",
+      "anchors": [
+        "import entry",
+        "Surcharge above duty paid",
+        "HTS code"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s15",
+      "title": "IEEPA Refund Assist",
+      "publisher": "Pax AI",
+      "url": "https://www.paxai.com/product/ieepa-refund-assist",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Pax audits entries, enrols importers for bank payment and files declarations, and says it does not charge contingency fees.",
+      "establishes": "That the filing stage is well served by software backed by a brokerage.",
+      "doesNotEstablish": "Its price, or any customer-side allocation feature.",
+      "confidence": "high",
+      "anchors": [
+        "Not contingency-based",
+        "CAPE",
+        "ACH"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s16",
+      "title": "IEEPA Tariff Refund Process: Reconcile Every Entry Line",
+      "publisher": "AIterated",
+      "url": "https://aiterated.com/chronicles/ieepa-tariff-refund-process-reconcile-every-entry-line",
+      "kind": "vendor",
+      "publishedOn": "2026-10-13",
+      "accessedOn": "2026-12-29",
+      "observation": "The author says ERP landed-cost features merge IEEPA duty with other duty, so the split must be rebuilt from customs records.",
+      "establishes": "A plausible technical reason duty tracing is hard inside an ERP.",
+      "doesNotEstablish": "How often it occurs; the author sells custom modules.",
+      "confidence": "medium",
+      "anchors": [
+        "landed cost",
+        "cost of goods sold",
+        "FIFO"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s17",
+      "title": "Phase One IEEPA Tariff Refunds Are Hitting Bank Accounts",
+      "publisher": "Troutman Pepper Locke",
+      "url": "https://www.troutman.com/insights/phase-one-ieepa-tariff-refunds-are-hitting-bank-accounts-what-importers-should-do-now-and-implications-for-the-secondary-market-in-refund-rights/",
+      "kind": "practitioner",
+      "publishedOn": "2026-05-12",
+      "accessedOn": "2026-12-29",
+      "observation": "The firm relays reports that refund claims rose from about 20 cents on the dollar to between 50 and 90 cents after the ruling.",
+      "establishes": "How quickly the discount in claim trading narrowed, as reported.",
+      "doesNotEstablish": "Actual trade prices or how buyers fared.",
+      "confidence": "medium",
+      "anchors": [
+        "$0.20",
+        "$0.50",
+        "Assignment of Claims Act"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s18",
+      "title": "Managing Import Duties and Landed Cost in Business Central",
+      "publisher": "Withum",
+      "url": "https://www.withum.com/resources/managing-import-duties-and-landed-cost-in-business-central/",
+      "kind": "vendor",
+      "publishedOn": "2026-01-27",
+      "accessedOn": "2026-12-29",
+      "observation": "Withum says Business Central does not calculate tariffs natively and offers an extension that applies rules on purchase documents.",
+      "establishes": "That ERP partners already ship tariff rule tables.",
+      "doesNotEstablish": "Adoption, price or sales-side surcharge handling.",
+      "confidence": "high",
+      "anchors": [
+        "HS code",
+        "AppSource",
+        "Tariff Setup"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s19",
+      "title": "Suit seeks $31B in tariff refunds before entries close",
+      "publisher": "The Center Square via North Penn Now",
+      "url": "https://northpennnow.com/national-news/suit-seeks-31b-in-tariff-refunds-before-entries-close/",
+      "kind": "press",
+      "publishedOn": "2026-12-03",
+      "accessedOn": "2026-12-29",
+      "observation": "Two importers filed a proposed class action over the expired 10% Section 122 surcharge while the earlier ruling remains stayed.",
+      "establishes": "That a second refund dispute is live, with entries starting to close from January 2027.",
+      "doesNotEstablish": "That refunds will happen. The $31 billion figure is the plaintiffs' estimate.",
+      "confidence": "medium",
+      "anchors": [
+        "Section 122",
+        "$31 billion",
+        "Jan. 22, 2027",
+        "June 11"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s20",
+      "title": "IEEPA Duty Refunds",
+      "publisher": "U.S. Customs and Border Protection",
+      "url": "https://www.cbp.gov/trade/programs-administration/trade-remedies/ieepa-duty-refunds",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "CBP says a refund declaration is a list of entry numbers and needs no other information in the file.",
+      "establishes": "That claiming a refund requires no evidence of who bore the duty.",
+      "doesNotEstablish": "Any view on customers' rights.",
+      "confidence": "high",
+      "anchors": [
+        "9,999",
+        "CAPE Declaration",
+        "CBP Form 4811"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s21",
+      "title": "GingerLite and services",
+      "publisher": "GingerControl",
+      "url": "https://gingercontrol.com/pricing",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The self-serve app costs $150 a month for 300 credits; services are quoted by scope.",
+      "establishes": "A public price point for an adjacent trade tool.",
+      "doesNotEstablish": "What customers pay for reconciliation work.",
+      "confidence": "high",
+      "anchors": [
+        "$150 a month",
+        "300 credits"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s22",
+      "title": "Telephone Excise Tax Refund Requests Are Fewer Than Projected (GAO-07-695)",
+      "publisher": "U.S. Government Accountability Office",
+      "url": "https://www.gao.gov/assets/gao-07-695.pdf",
+      "kind": "primary",
+      "publishedOn": "2007-04",
+      "accessedOn": "2026-12-29",
+      "observation": "Midway through the season, refund requests were below IRS projections, sharply so among people who did not normally file.",
+      "establishes": "That a simplified refund for an invalid tax still drew fewer claims than planned.",
+      "doesNotEstablish": "Final totals, or the reasons people did not claim.",
+      "confidence": "high",
+      "anchors": [
+        "GAO-07-695",
+        "2 percent",
+        "TETR"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s23",
+      "title": "26 U.S. Code § 6416",
+      "publisher": "Cornell Legal Information Institute",
+      "url": "https://www.law.cornell.edu/uscode/text/26/6416",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "For certain excise taxes, the payer must show the tax was not passed on or was repaid before a refund is allowed.",
+      "establishes": "That Congress has tied refunds to economic burden in another tax.",
+      "doesNotEstablish": "Any application to customs duties.",
+      "confidence": "high",
+      "anchors": [
+        "6416",
+        "ultimate purchaser",
+        "has repaid"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s24",
+      "title": "The Fed just revealed how many companies are passing their tariff refunds back to you",
+      "publisher": "Fortune",
+      "url": "https://fortune.com/2026/12/27/tariff-refunds-fed-survey-companies-customers-prices-2027/",
+      "kind": "press",
+      "publishedOn": "2026-12-27",
+      "accessedOn": "2026-12-29",
+      "observation": "Fortune reports that a federal judge dismissed a class action seeking part of Sony's refunds in December.",
+      "establishes": "That at least one consumer claim failed in court, as reported.",
+      "doesNotEstablish": "The court's reasoning, or the outcome for business claims.",
+      "confidence": "medium",
+      "anchors": [
+        "Sony",
+        "PlayStation",
+        "69 companies"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s25",
+      "title": "Freestyle World v. CBP, Slip Op. 26-123",
+      "publisher": "U.S. Court of International Trade",
+      "url": "https://www.cit.uscourts.gov/sites/cit/files/26-123.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-10-08",
+      "accessedOn": "2026-12-29",
+      "observation": "The class opinion repeats CBP's estimate of $166 billion in duties across roughly 330,000 importers of record.",
+      "establishes": "The number of importers in the IEEPA population.",
+      "doesNotEstablish": "How many billed customers a surcharge.",
+      "confidence": "high",
+      "anchors": [
+        "330,000",
+        "$166 billion",
+        "53 million"
+      ],
+      "problemEvidence": false
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-12-29",
+      "entry": "First research pass. The starting idea, duty-to-SKU-to-customer tracing, was tested and narrowed to a surcharge register after filings showed customer liabilities follow billing and not duty paid."
+    }
+  ]
+}

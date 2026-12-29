@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The desk</title>
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site/style.css">
+<link rel="stylesheet" href="/desk.css">
+</head>
+<body class="desk">
+<header class="bar">
+  <p class="name" id="name">The desk</p>
+  <label>Edition <select id="pick"></select></label>
+  <label class="new">New for <input type="date" id="date"></label><button id="start" class="quiet">Start</button>
+  <p id="state" role="status"></p>
+  <div class="acts"><button id="copy">Copy email</button><a id="eml" class="btn" download>Download email</a><button id="publish" class="main">Publish</button></div>
+</header>
+<main>
+  <section class="write" aria-label="Write">
+    <div class="tools" role="group" aria-label="Add to the edition">
+      <button data-add="story">Story</button><button data-add="section">Section</button><button data-add="briefs">Briefs</button><button data-add="links">Links</button><button data-add="numbers">Figures</button><button data-add="quote">Quote</button><button id="pic">Picture</button><input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+      <label class="tick"><input type="checkbox" id="dots" checked> Press dots</label>
+    </div>
+    <textarea id="text" aria-label="Edition text" spellcheck="true" autocomplete="off"></textarea>
+    <details class="help"><summary>How to write it</summary>
+      <dl>
+        <div><dt># Headline</dt><dd>Starts a story. The first one is the lead.</dd></div>
+        <div><dt>&gt; Summary</dt><dd>One sentence, right under the headline.</dd></div>
+        <div><dt>== Section</dt><dd>Everything below it goes in that section.</dd></div>
+        <div><dt>- A line</dt><dd>A list of briefs. If each starts with a link, a reading list.</dd></div>
+        <div><dt>42% | what it means</dt><dd>A large figure.</dd></div>
+        <div><dt>Paper: green</dt><dd>At the very top. Also Weather, Note and Subject.</dd></div>
+      </dl>
+      <p>Drop or paste a picture anywhere. Paste a web address on its own line and its title is filled in.</p>
+    </details>
+  </section>
+  <section class="proof" aria-label="Proof">
+    <div class="tools"><div role="group" aria-label="Preview"><button data-view="web" aria-pressed="true">Website</button><button data-view="phone" aria-pressed="false">Phone</button><button data-view="email" aria-pressed="false">Email</button></div><p id="facts"></p></div>
+    <div class="frame" data-view="web"><iframe id="page" title="Preview of the edition" sandbox="allow-same-origin"></iframe></div>
+  </section>
+</main>
+<p id="notice" role="alert" hidden></p>
+<script type="module" src="/desk.js"></script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+{
+  "slug": "rooftop-power-sale-promise",
+  "title": "How much rooftop power should a household promise to sell tomorrow?",
+  "oneLine": "Delhi and western Uttar Pradesh now let homes sell spare solar power to each other. Penalties for failing to deliver are switched off for the trial. Build the tool that shows a small seller what a safe promise is before they come back.",
+  "field": "India's digital rails",
+  "researchedOn": "2026-12-29",
+  "horizon": "later",
+  "horizonReason": "The Delhi trial runs to 31 March 2027, and the regulator has not set permanent rules [s2]. Two Delhi companies had only 98 participants between them in December 2026 [s1]. Wide use needs smart meters, rules in other states and prices worth the trouble.",
+  "kind": "bet",
+  "whatChanged": "In February 2026 the Delhi regulator approved trades between homes, including across the state border with Uttar Pradesh [s3]. The common technical plan is the India Energy Stack, a government effort to do for electricity data what UPI did for payments. Its trading test kit is public and runs on a laptop [s4].",
+  "crowded": "The obvious version is a trading app. The Uttar Pradesh company's page already lists eleven authorised trading providers, several with apps out [s6]. Individuals cannot simply join: a platform must be added to the network's register by its owner [s5], and homes need an approved app, a smart meter and a digital identity from their power company [s6].",
+  "angle": "The missing piece is the promise, not the marketplace. Uttar Pradesh trades are made a day ahead [s6], so a seller must guess tomorrow's sun and tomorrow's own use. The usual guidelines of both states make a seller pay for a shortfall. The trial suspended that, but the Delhi regulator called such a payment essential and wants one afterwards [s3]. The kit already has a penalty setting, currently zero [s7]. A tool that turns a forecast into a cautious number of units protects small sellers from a rule they have not yet felt.",
+  "hardPart": "Forecasting spare power for one home is harder than forecasting sun, because one iron or water pump can use the surplus. We compared day-ahead sunlight forecasts with satellite estimates near Meerut for the year to 30 November 2026, using Open-Meteo's free data [s8]. The day's sunlight came in more than 10% below forecast on 55 of 365 days, and more than 20% below on 26. That is our own rough check of sunlight only, before any household use is counted.",
+  "firstBuild": {
+    "what": "Build a calculator, not a trading platform. Take day-ahead sunlight forecasts and later satellite readings from Open-Meteo, convert them to output for a 2 kW roof with the open library pvlib, and subtract household use. Start with a made-up use pattern, then use Prayas's published meter data from 115 Indian homes [s9]. For each day, test promises from 0 to 100% of the forecast under three rules: no penalty, and the two shortfall rules set out in the Delhi order. Check the sums against the trading kit's own settlement policy.",
+    "effort": "Two to four weeks for one experienced developer (estimate).",
+    "needs": [
+      "Python, pvlib and Open-Meteo's free service, which is for non-commercial use",
+      "The public Digital Energy Grid repository, with Docker if you run the full kit",
+      "Prayas household data on Harvard Dataverse, which was offline on 29 December 2026 and expected back in the week of 4 January 2027",
+      "No meter, licence or live trade"
+    ],
+    "doneWhen": "For 365 days at three locations, the tool reports the promise that gives the best result in the worst tenth of weeks under each rule, and the net rupees compared with never trading. Twenty test trades match the kit's settlement result to the paisa."
+  },
+  "whoCares": "Homes and small farms with a little rooftop solar, and buyers without a roof of their own, such as tenants and small shops. Better-off homes can absorb a bad week; a poorer seller may not. Regulators and consumer groups could use the results before the permanent rules are written.",
+  "whoPays": "Nobody was found paying for this. The amounts are tiny: one Delhi company reported 372 settlements covering 633.8 units, about 1.7 units each [s1]. The fee is Rs 0.42 a unit, split between both sides [s3]. Households should not be charged. A trading provider, regulator or research grant is a more sensible payer, but none was asked.",
+  "alreadyThere": [
+    {
+      "name": "Digital Energy Grid trading kit",
+      "note": "Open specifications, sample messages and a settlement policy, with a place for a penalty rate. It settles trades; its published guide does not advise a seller how much to promise [s4][s7]."
+    },
+    {
+      "name": "Authorised trading apps",
+      "note": "Eleven providers are named by the Uttar Pradesh company. We did not examine whether any of them suggests a quantity [s6]."
+    },
+    {
+      "name": "Research on forecast errors in home-to-home trading",
+      "note": "A 2024 paper found that errors can shift bills significantly, depending on how prices are set. It is not about Indian rules [s10]."
+    }
+  ],
+  "kills": [
+    "The regulator ends the trial or keeps shortfall payments at zero.",
+    "Honest sums show most small homes earn less than they would from the normal credit for exported power.",
+    "The power industry's view wins: two senior figures argue that separate trading platforms mostly relabel what already happens, and that paying sellers a fair time-based price matters more [s11]."
+  ],
+  "watch": [
+    "The Delhi regulator's decision after 31 March 2027",
+    "Any change from zero in the kit's penalty rate",
+    "Units traded, not the number of sign-ups",
+    "New states joining the India Energy Stack trial"
+  ],
+  "skills": [
+    "Python and time-series data",
+    "Basic solar modelling",
+    "Reading regulatory orders",
+    "Explaining risk simply, in Hindi and English"
+  ],
+  "difficulty": "weeks",
+  "confidence": {
+    "level": "medium",
+    "reason": "The rules, trial size and open kit are well documented. Whether home-to-home trading will matter is very uncertain. The skills and the calculator still help with ordinary rooftop solar and battery decisions if it fails."
+  },
+  "notChecked": [
+    "Harvard Dataverse was offline, so we could not confirm the household files, their licence or their exact format. The data is from 2018 to 2020, so it cannot be matched day by day with recent weather forecasts.",
+    "We did not run the trading kit.",
+    "We did not open the Uttar Pradesh regulator's own order, or the October 2026 Delhi extension order; the extension comes from a trade report.",
+    "None of the authorised trading apps was tried.",
+    "The normal credit rate for exported solar power in each area was not collected."
+  ],
+  "reviewBy": "2027-05-31",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Delhi's peer-to-peer rooftop solar trading pilot draws 98 users",
+      "publisher": "Prop News Time, from PTI",
+      "url": "https://propnewstime.com/latestnewsstories/NDMyNTM=/delhi-s-peer-to-peer-rooftop-solar-trading-pilot-draws-98-users-mostly-households-across-brpl-and-tata-power-ddl",
+      "kind": "press",
+      "publishedOn": "2026-12-21",
+      "accessedOn": "2026-12-29",
+      "observation": "98 participants at two Delhi companies. One recorded 372 settlements for 633.8 units; the other counted 698 buyer and seller trades for 420 units.",
+      "establishes": "The trial is real and very small.",
+      "doesNotEstablish": "Whether anyone saved or earned a useful amount. The report itself notes unclear dates.",
+      "confidence": "medium",
+      "anchors": [
+        "98 participants",
+        "633.8 units",
+        "420 units"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "Delhi regulator extends peer-to-peer solar trading pilots",
+      "publisher": "Power Peak Digest",
+      "url": "https://powerpeakdigest.com/derc-delhi-p2p-energy-trading-pilots/",
+      "kind": "press",
+      "publishedOn": "2026-10-12",
+      "accessedOn": "2026-12-29",
+      "observation": "The two Delhi trials were extended from 11 August 2026 to 31 March 2027 on the same terms.",
+      "establishes": "The current end date.",
+      "doesNotEstablish": "What happens afterwards.",
+      "confidence": "medium",
+      "anchors": [
+        "31 March 2027",
+        "Petition No. 35/2026"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "Order in Petition No. 06 of 2026",
+      "publisher": "Delhi Electricity Regulatory Commission",
+      "url": "https://www.derc.gov.in/sites/default/files/Order%20in%20Petition%20No.%2006_2026.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-02-11",
+      "accessedOn": "2026-12-29",
+      "observation": "Approves the trial, sets a shared fee of Rs 0.42 a unit, tabulates each state's shortfall rule and suspends it for the trial. Says a payment by the defaulting side is essential and should be in place afterwards.",
+      "establishes": "The suspended rules and the regulator's stated intention.",
+      "doesNotEstablish": "The size or form of any future penalty.",
+      "confidence": "high",
+      "anchors": [
+        "11.02.2026",
+        "0.42/kWh",
+        "essential component"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s4",
+      "title": "P2P Trading (Wave 2) Devkit",
+      "publisher": "Digital Energy Grid project on GitHub",
+      "url": "https://github.com/beckn/DEG/tree/main/devkits/p2p-trading-ies-wave2",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Open kit that simulates a trade between homes served by two Delhi companies, with a settlement policy. Penalty and wheeling charges are placeholders set to zero.",
+      "establishes": "Anyone can study and simulate the trade flow.",
+      "doesNotEstablish": "That a home-made app may join the live network.",
+      "confidence": "high",
+      "anchors": [
+        "zero placeholders",
+        "revenueFlows"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s5",
+      "title": "DEG Devkits: shared guide",
+      "publisher": "Digital Energy Grid project on GitHub",
+      "url": "https://raw.githubusercontent.com/beckn/DEG/main/devkits/README.md",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Explains running a kit on one computer, and that joining a real network needs a registry record approved by the network's owner.",
+      "establishes": "The line between open local testing and controlled live access.",
+      "doesNotEstablish": "The approval criteria for the live India network.",
+      "confidence": "high",
+      "anchors": [
+        "docker compose up -d",
+        "network namespace owner"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s6",
+      "title": "P2P Energy Trading",
+      "publisher": "Pashchimanchal Vidyut Vitran Nigam Limited",
+      "url": "https://pvvnl.org/P2P-Energy-Trading",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Customer page requiring a smart meter, a digital credential and an approved app. Trades are for the next day only. Names the authorised providers.",
+      "establishes": "Who may take part, and the day-ahead rule in this area.",
+      "doesNotEstablish": "How many people trade, or what they earn.",
+      "confidence": "high",
+      "anchors": [
+        "No same-day trading",
+        "SundayGrids Pvt Ltd",
+        "Verifiable Credential"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s7",
+      "title": "Settlement policy for the Wave 2 trading kit",
+      "publisher": "Digital Energy Grid project on GitHub",
+      "url": "https://raw.githubusercontent.com/beckn/DEG/main/specification/policies/p2p-trading-ies-wave2-contractpolicy.rego",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Code that works out who pays whom. It multiplies any shortfall by a penalty rate, which is currently zero.",
+      "establishes": "The penalty is already built into the open code, waiting for a value.",
+      "doesNotEstablish": "That live power companies will use this exact policy or rate.",
+      "confidence": "high",
+      "anchors": [
+        "penalty_rate_per_kwh := 0.0",
+        "total_shortfall_kwh"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s8",
+      "title": "Previous Runs API",
+      "publisher": "Open-Meteo",
+      "url": "https://open-meteo.com/en/docs/previous-runs-api",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Free archive of what weather models predicted one to seven days earlier, mostly from January 2024.",
+      "establishes": "Past day-ahead forecasts can be tested against what happened.",
+      "doesNotEstablish": "Accuracy for a single roof. Our own comparison used this and the same provider's satellite data.",
+      "confidence": "high",
+      "anchors": [
+        "January 2024",
+        "fixed lead-time offsets"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s9",
+      "title": "eMARC: insights from smart metering data",
+      "publisher": "Prayas (Energy Group)",
+      "url": "https://energy.prayaspune.org/blogs/emarc-insights-from-smart-metering-data.html",
+      "kind": "primary",
+      "publishedOn": "2021-07",
+      "accessedOn": "2026-12-29",
+      "observation": "Minute-level electricity use was collected from 115 city, small-town and village homes in Maharashtra and Uttar Pradesh from January 2018 to June 2020, with data on Harvard Dataverse.",
+      "establishes": "Real Indian household data, beyond rich city homes, has been published.",
+      "doesNotEstablish": "Solar output, or the present file format and licence.",
+      "confidence": "high",
+      "anchors": [
+        "115 households",
+        "Harvard Dataverse",
+        "Kanpur Rural"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s10",
+      "title": "Assessment of the economic impact of forecasting errors in Peer-to-Peer energy trading",
+      "publisher": "Applied Energy, record at James Cook University",
+      "url": "https://researchonline.jcu.edu.au/85384/",
+      "kind": "academic",
+      "publishedOn": "2024",
+      "accessedOn": "2026-12-29",
+      "observation": "The abstract reports that forecast errors can cause significant money differences, depending on the pricing method.",
+      "establishes": "The basic problem is recognised in research.",
+      "doesNotEstablish": "Results for Indian homes. Only the abstract was read.",
+      "confidence": "medium",
+      "anchors": [
+        "bill deviation index",
+        "three different pricing mechanisms"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s11",
+      "title": "Getting the Pricing Right: Need to make P2P electricity trading profitable for discoms",
+      "publisher": "Power Line",
+      "url": "https://powerline.net.in/expert-opinion/getting-the-pricing-right-need-to-make-p2p-electricity-trading-profitable-for-discoms-12825209",
+      "kind": "analysis",
+      "publishedOn": "2026-11-20",
+      "accessedOn": "2026-12-29",
+      "observation": "The head of a power distributors' association and an energy exchange executive argue that a separate platform is mostly accounting, and that the price paid to sellers is what matters.",
+      "establishes": "A serious case against the whole idea, from people with influence.",
+      "doesNotEstablish": "A neutral view. Both authors represent interested organisations.",
+      "confidence": "medium",
+      "anchors": [
+        "Alok Kumar",
+        "Puneet Chitkara",
+        "accounting and labelling"
+      ],
+      "problemEvidence": false
+    }
+  ]
+}

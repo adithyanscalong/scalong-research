@@ -1,0 +1,838 @@
+{
+  "slug": "claim-photo-provenance",
+  "title": "Proving a claim photo at capture, not after upload",
+  "oneLine": "Live-capture checks for damage claims already exist for Shopify stores and have no reviews yet; the narrower opening is small lenders and warranty administrators who release money on photos sent by someone who profits from them.",
+  "sectors": [
+    "E-commerce returns",
+    "Insurance and warranty claims",
+    "Construction lending",
+    "Fraud prevention"
+  ],
+  "regions": [
+    "United States",
+    "United Kingdom",
+    "Australia",
+    "China"
+  ],
+  "status": "corroborated",
+  "statusReason": "Merchants, platform workers and a lender describe the problem independently, and the competing products were read directly. The retail version looks weak. The narrower lender and warranty version rests on one loss case plus vendor material, with no buyer interviews, so it is not called deeply researched.",
+  "confidence": {
+    "level": "low",
+    "reason": "High confidence that photos are losing value as evidence, low confidence that a new small company can earn money from it. Nobody outside the vendors has measured the fraud rate, cheap capture apps already exist at both ends of the market, and willingness to pay in the suggested segment is untested."
+  },
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-04-30",
+  "reviewTrigger": "Any capture-first Shopify app gaining a visible base of reviews, Apple opening reference-image capture to web pages or cheaper iPhones, Truepic dropping its monthly minimum, or a marketplace requiring live capture in its own claim flow.",
+  "problem": {
+    "summary": "Merchants, insurers and lenders pay out on photos they did not take. Image tools now let a claimant add a crack or tear to a real product photo, and merchants in the US, Australia and China describe receiving suspected examples [s2][s4][s1]. How often this happens is unknown: a trade writer who looked found no credible US figure [s3], and a vendor selling the fix says the same [s24].",
+    "visibleSymptom": "A support agent gets a damage photo that looks slightly wrong, asks for another angle or a video call, and the customer goes silent [s2][s4].",
+    "rootCause": "The person who gains from the payout also controls the camera, the file and the story, and the payer skips physical inspection because it costs more than the item. AI lowers the cost of lying, but the same gap also lets through real photos of the wrong object, which is how one lender paid out $122,000 [s22]."
+  },
+  "workflow": {
+    "performs": "A support agent at a store, an adjuster at an insurer or warranty administrator, or a draw administrator at a lender.",
+    "feels": "In a direct sale the merchant carries the cost. On Etsy the platform absorbs up to $250 for the first damaged-item case each year and the seller carries the rest [s7]. An Amazon UK seller reports a refund with no return, no photo and no reimbursement [s5]. Shipping-protection firms take on the risk for the stores they cover [s2].",
+    "buys": "The owner or head of customer experience at a store; the claims or fraud lead at an insurer or warranty administrator; the owner or operations head at a small private lender.",
+    "steps": [
+      {
+        "step": "Record the condition before shipping, or before work starts",
+        "actor": "Merchant or lender",
+        "tool": "Usually nothing; sometimes a packing photo",
+        "breaks": "With no baseline there is nothing to compare the claim with. Interviewed merchants say this is hardest for perishables [s1]."
+      },
+      {
+        "step": "Report the damage, or request the payment",
+        "actor": "Customer, repairer or contractor",
+        "tool": "Email, chat, returns portal or marketplace case",
+        "breaks": "The claimant chooses which image to send and can edit it first."
+      },
+      {
+        "step": "Judge the photo",
+        "actor": "Support agent, adjuster or draw administrator",
+        "tool": "Eyesight, a general AI chatbot or a detector",
+        "breaks": "Detector quality varies widely: in one benchmark the best averaged 75.0% and the worst 37.5% [s13]."
+      },
+      {
+        "step": "Ask for more proof",
+        "actor": "Support agent",
+        "tool": "Extra photos, video or a live call",
+        "breaks": "Fakers often vanish, but honest buyers may refuse too. A merchant in the Chinese study said most customers turned down requests for real-time unboxing video [s1]."
+      },
+      {
+        "step": "Pay, refuse or demand the item back",
+        "actor": "Merchant, marketplace, insurer or lender",
+        "tool": "Refund, return label, inspection visit or draw release",
+        "breaks": "On marketplaces the platform can overrule the seller, so better evidence may not change the result [s1][s5]."
+      }
+    ],
+    "cost": "Unknown as a rate. Known single cases run from low-value retail refunds to a $122,000 rehab budget [s22]. In expenses, one auditing vendor flagged $148,143 of claims tied to AI-made receipts over a year at 174 companies, with a median of $32 [s12].",
+    "failureConsequence": "The payer loses the goods and the money, or responds by making every honest claimant send the item back. Of two US brands interviewed, one now requires suspicious items back before refunding and the other says it may [s2].",
+    "whyAlternativesInadequate": "Detectors judge a file after the claimant has had full control of it. Returns settle the matter but cost too much for bulky, cheap or perishable goods. Truepic, the established capture product, starts at $1,000 a month [s16], and the cheap field-photo app only helps if the other party agrees to use it [s21]."
+  },
+  "inflection": {
+    "changes": [
+      {
+        "when": "2025 to 2026",
+        "change": "Editing a real product photo to show damage became easy enough that merchants report it in several countries [s2][s4][s6]. Forter estimates growth of more than 15 percent during 2025, which is a growth rate from a vendor and says nothing about the share of claims [s6]."
+      },
+      {
+        "when": "September 2025",
+        "change": "Nikon said it would revoke all its camera signing certificates after a Z6 III signed an image it had not taken [s28], and common online checkers did not look for revocation [s14]. A valid signature alone stopped being a safe answer."
+      },
+      {
+        "when": "September 2026",
+        "change": "Apple shipped signed sensor-level reference images, but only on iPhone 18 Pro models, switched off by default and not capturable in the EU [s15]."
+      },
+      {
+        "when": "October 2026",
+        "change": "At least two Shopify apps built around live capture launched within weeks of each other, Verilo and ClaimCam [s17][s18]."
+      }
+    ],
+    "buildableNow": "A browser link that opens the camera, blocks uploads, shows a one-time code and asks for movement around the item is shipping today from small teams [s17][s18]. It raises the effort needed to cheat but is not proof: the Chinese study notes that fraudsters get past live checks with camera hijacking and injected video [s1]. Hardware-backed proof on whatever phone a claimant owns is not available yet [s15]."
+  },
+  "competitors": [
+    {
+      "name": "Truepic Vision",
+      "url": "https://www.truepic.com/pricing",
+      "product": "Capture link or app that authenticates photos when taken, with fraud checks and review tools [s16][s10].",
+      "targetCustomer": "Auto warranty, insurance, equipment finance, construction lending and business credentialing teams [s16].",
+      "pricing": "Flex from $1,000 a month minimum. Standard is shown at $1,450 a month, or $58 per inspection; overage $28 to $65 [s16].",
+      "distribution": "Direct sales, plus placement inside Verisk ClaimSearch for insurers [s10].",
+      "limitations": "The minimum is about $12,000 a year before any volume, and rates depend on the type of inspection [s16].",
+      "gap": "Organisations handling a handful of high-value photo decisions each month."
+    },
+    {
+      "name": "Verilo",
+      "url": "https://apps.shopify.com/verilo",
+      "product": "Guided live check in the phone browser that matches the shipping label and item to the order and looks for screens and replays [s17].",
+      "targetCustomer": "Shopify and WooCommerce stores using a helpdesk [s17][s24].",
+      "pricing": "About $29 a month for 50 checks, converted from the local-currency listing; larger plans for 250 and 1,000 checks [s17].",
+      "distribution": "Shopify App Store and helpdesk integrations [s17].",
+      "limitations": "Launched October 14, 2026 and had no reviews when read, so there is no public sign of demand [s17].",
+      "gap": "Little left in Shopify retail. It already covers most of the original idea."
+    },
+    {
+      "name": "ClaimCam",
+      "url": "https://apps.shopify.com/claimcam",
+      "product": "Live photos of item, damage and packaging with a one-time code in shot; no camera-roll uploads [s18].",
+      "targetCustomer": "Small Shopify stores [s18].",
+      "pricing": "Free for 5 claims a month; about $19 a month for 50 and about $49 for unlimited, converted from the local-currency listing [s18].",
+      "distribution": "Shopify App Store [s18].",
+      "limitations": "Launched October 30, 2026 with no reviews when read; the listing names an individual as developer [s18].",
+      "gap": "No comparison with a pre-shipment photo is described in the listing."
+    },
+    {
+      "name": "Loop Returns",
+      "url": "https://help.loopreturns.com/en/articles/9565825",
+      "product": "Returns platform whose image recognition describes the condition of shopper-uploaded photos [s20].",
+      "targetCustomer": "Shopify brands with meaningful return volume.",
+      "pricing": "Returns plan from $340 a month [s27]. The image feature is documented without a separate price [s20].",
+      "distribution": "Already installed in the returns flow of its customers.",
+      "limitations": "Its own help page advises against relying on image analysis alone to prevent fraud [s20].",
+      "gap": "It reads uploads rather than controlling capture, but it could add a live step to a flow shoppers already use."
+    },
+    {
+      "name": "Timemark",
+      "url": "https://www.timemark.com/solutions/subcontractor-photo-verification",
+      "product": "Field camera app that stamps time and place and lets anyone check a photo against the stored original [s21].",
+      "targetCustomer": "Construction, roofing, telecom and restoration crews, including firms checking subcontractors [s21].",
+      "pricing": "Free app; Plus $5 and Business $7 per user a month [s25].",
+      "distribution": "App stores and self-serve teams.",
+      "limitations": "The photographer must use the app with its code visible, and the company says a check cannot show whether a scene was staged or whether an insurer will accept it [s21].",
+      "gap": "It is run by the crew or its manager. It does not describe a payer-run process that blocks release of funds until capture is complete."
+    }
+  ],
+  "failures": [
+    {
+      "name": "DamageProof",
+      "attempted": "A Shopify app listed under the name Safe returnless reimbursement, apparently, from its name, for refunding damage without a return [s19].",
+      "outcome": "The listing now says the app is not available on the Shopify App Store [s19].",
+      "why": "Unknown. The page gives no reason, and weak demand is only one possibility.",
+      "lesson": "Treat the retail version as unproven. Ask the developer what happened before building a similar app."
+    },
+    {
+      "name": "Truepic, from universal photo trust to inspections",
+      "attempted": "In 2021 it raised $26 million on the argument that detecting fakes would not scale and proof at capture would, naming e-commerce, dating and social media among the uses alongside its existing insurance and finance customers [s26].",
+      "outcome": "It still operates, but its pricing page now offers warranty, insurance, lending, credentialing and recall inspections, with no general retail refund option [s16].",
+      "why": "Our inference from the two pages: buyers were found where a payment waits on an inspection, not where a shopper wants a quick refund. The company does not state this on either page.",
+      "lesson": "Capture-first is an old, funded thesis. The open question is who can make a claimant comply, not whether the idea is clever."
+    },
+    {
+      "name": "Nikon Z6 III content credentials",
+      "attempted": "Signing photos inside the camera so viewers could trust their origin [s14].",
+      "outcome": "The service was suspended and certificates were to be revoked after the camera signed a composite it had not captured [s14][s28].",
+      "why": "A flaw in the multiple-exposure feature, made worse because checking tools did not test for revoked certificates [s14].",
+      "lesson": "Never sell a signature as proof. Check revocation, and combine it with place, order and baseline comparison."
+    }
+  ],
+  "orders": {
+    "first": [
+      "Payers stop accepting uploaded photos for higher-value claims and ask for live capture or the item itself."
+    ],
+    "second": [
+      "Honest claimants who are older, disabled or on poor connections get stuck, so every capture flow needs a human fallback.",
+      "Cheating shifts from edited files to real photos of a different item, staged damage and injected video."
+    ],
+    "third": [
+      "Evidence shifts from the image to the match between two records: the item before it left and the item now.",
+      "Platforms and phone makers may absorb the capture step, leaving independents with the decision workflow."
+    ]
+  },
+  "transfer": {
+    "from": "Auto warranty claims, where Truepic reports that 14.2% of inspection requests are never completed and estimates that 85-90% of those are suspicious [s10].",
+    "insight": "The request itself does much of the work: people with bad claims drop out without anyone judging an image. That carries over only where the payer can hold the money until capture is done, which a contract lender or warranty administrator can do and a marketplace seller often cannot [s1][s5]."
+  },
+  "insight": {
+    "obvious": "AI can fake a damage photo, so merchants need better detection or need to control the camera.",
+    "deeper": "AI is not the main way photos mislead. In a CCC analysis of more than 150,000 auto claims, for each claim flagged for possible AI imagery more than 20 were flagged for possible old, unrepaired damage [s11]. The lender that lost $122,000 was shown real photos of an identical house in the next town [s22]. Both would pass a perfect AI detector.",
+    "overlooked": "What needs proving is which object, where, and compared with what, rather than whether the pixels are real. A baseline photo tied to a serial number, address or order addresses that. Visa already tells merchants to keep pre-shipment condition records, though it treats them as supporting evidence only [s8].",
+    "timing": "The retail window looks nearly shut before demand has been shown: two live-capture apps launched in October 2026 at roughly $19 to $29 a month and neither had a review when read [s17][s18]. By our arithmetic Verilo charges about $0.58 a check against $58 on Truepic's displayed plan, about 100 times less for a broadly similar capture step [s17][s16]. The price follows the value of the decision, not the technology.",
+    "contrarian": "Retailers may not need this at all. Bogg sees suspected fakes only a couple of times a month, and Boll & Branch ended one attempt by asking for a FaceTime call [s2]. An eBay seller who suspected a doctored mug photo reported that the buyer never sent the item back [s4]. Asking for the return or a call is free.",
+    "strategic": "Sell to the party holding the money, where the sender is a repeat commercial counterparty: small rehab lenders and independent warranty administrators. Make capture a condition of the draw or claim, lock it to the address or serial number, and compare each visit with the last. The space between Timemark at $7 a user and Truepic at $1,000 a month is real [s25][s16], but whether anyone in it wants to buy is unproven."
+  },
+  "commercial": {
+    "whoPays": "Small private lenders funding rehab draws and independent warranty administrators. Larger organisations already adopt this category: Aqua Finance, with a network of over 5,000 dealers and contractors, put Truepic into its project-completion checks [s23].",
+    "why": "One bad release can exceed years of fees: the documented loss was $122,000 [s22], against a Truepic minimum of about $12,000 a year [s16].",
+    "how": "Our price hypothesis, untested: $149 to $299 a month including about 20 to 40 captures, then $5 to $10 each. That sits between Timemark and Truepic [s25][s16].",
+    "firstCustomers": "Members of the American Association of Private Lenders, which publishes loss case studies like the one used here [s22]. Start with lenders who have already lost money on a false inspection."
+  },
+  "validation": {
+    "exists": {
+      "answer": "Yes. Merchants, platform workers, brands and a lender describe it independently [s1][s2][s4][s22].",
+      "confidence": "high"
+    },
+    "frequency": {
+      "answer": "Unknown. No independent rate was found [s3]. One brand reports a couple of suspected cases a month [s2], and vendor figures are growth rates or survey opinions [s6][s9].",
+      "confidence": "low"
+    },
+    "pain": {
+      "answer": "Usually small per retail refund, and severe per event in lending [s2][s22].",
+      "confidence": "medium"
+    },
+    "who": {
+      "answer": "Direct merchants, marketplace sellers beyond platform cover, shipping-protection firms, insurers and lenders [s2][s7][s22].",
+      "confidence": "high"
+    },
+    "buyer": {
+      "answer": "Claims, fraud or operations leads in insurance and finance; the owner in a small store or lender. Budget at small lenders was not tested.",
+      "confidence": "medium"
+    },
+    "alternatives": {
+      "answer": "Require the return, ask for a video call, use detectors, install a live-capture app, use Timemark, or buy Truepic [s2][s17][s18][s21][s16].",
+      "confidence": "high"
+    },
+    "insufficiency": {
+      "answer": "In retail the free alternatives may be good enough. In lending, the cheap tool depends on the contractor using it and the full tool has a high minimum [s21][s16].",
+      "confidence": "medium"
+    },
+    "barriers": {
+      "answer": "Low technical barriers in browser capture, as the cluster of new apps shows [s17][s18]. Truepic holds the insurer channel through Verisk [s10].",
+      "confidence": "medium"
+    },
+    "buildable": {
+      "answer": "Yes for guided browser capture with codes, location and baseline comparison. No for strong device proof on every phone [s17][s1][s15].",
+      "confidence": "medium"
+    },
+    "reach": {
+      "answer": "Plausible through a lender association and its events, but the cost of winning a customer is unknown [s22].",
+      "confidence": "low"
+    },
+    "size": {
+      "answer": "Unknown. No count of small rehab lenders or independent warranty administrators was found, and none is estimated here.",
+      "confidence": "low"
+    },
+    "failure": {
+      "answer": "Low fraud rates, claimants refusing the step, platforms adding it for free, or lenders preferring to pay a human inspector.",
+      "confidence": "medium"
+    }
+  },
+  "risks": [
+    {
+      "risk": "Friction costs more than fraud. On Truepic's own numbers, about 1.4 to 2.1 of every 100 requests would be honest people who never finish (our calculation) [s10], and shoppers may drop out more.",
+      "severity": "high",
+      "mitigation": "Ask only above a value threshold, and always offer a human route."
+    },
+    {
+      "risk": "Incumbents move in from both sides: Truepic lowers its minimum or Timemark adds payer controls.",
+      "severity": "high",
+      "mitigation": "Own the draw or claim decision and the visit-to-visit history rather than the camera step."
+    },
+    {
+      "risk": "Injected video and virtual cameras defeat browser capture [s1].",
+      "severity": "medium",
+      "mitigation": "Describe results as risk signals, require an app for the largest payouts, and spot-check in person."
+    },
+    {
+      "risk": "A false accusation against an honest claimant, or location data collected without a clear basis.",
+      "severity": "medium",
+      "mitigation": "Never output a fraud verdict; collect the minimum, set retention limits and take legal advice for each market."
+    },
+    {
+      "risk": "Staged scenes and colluding inspectors survive perfect capture.",
+      "severity": "medium",
+      "mitigation": "Randomise the shots requested and compare them with earlier visits."
+    }
+  ],
+  "killCriteria": [
+    "Fewer than 3 of 15 small lenders or warranty administrators can name a loss from misleading photos in the past two years.",
+    "More than 5% of known-honest claimants fail to finish capture in a pilot.",
+    "Lenders say an in-person inspector is cheap enough, or that their insurer or investor would not accept remote capture.",
+    "Truepic or Timemark offers payer-controlled capture under about $200 a month."
+  ],
+  "nextTests": [
+    "Interview 15 rehab lenders and warranty administrators about their last bad photo, what it cost and what an inspection costs today.",
+    "Run a manual pilot: for 30 real draws, send a capture request with random shots and compare them with the previous visit by hand.",
+    "Ask the developers of Verilo, ClaimCam and DamageProof about installs, completion rates and why DamageProof was withdrawn.",
+    "With one merchant, compare completion and refund outcomes for three requests: return the item, join a call, or use a capture link."
+  ],
+  "purchasingEvidence": [],
+  "openQuestions": [
+    "What share of damage claims at an ordinary store involve edited images? No independent measurement was found.",
+    "How many honest retail customers abandon a live-capture request?",
+    "Would Etsy, Amazon or a card issuer give live capture more weight than an ordinary photo?",
+    "Why was DamageProof withdrawn?"
+  ],
+  "coverage": {
+    "investigated": [
+      "Merchant accounts on eBay Australia and Amazon UK seller forums",
+      "Trade and technology press on refund fraud",
+      "A 2026 interview study of Chinese merchants and platform workers, and a detector benchmark",
+      "Etsy and Visa policy documents",
+      "Insurer survey, webinar and claims data published by Verisk, Truepic and CCC",
+      "Shopify App Store listings and vendor pricing pages",
+      "Apple and Nikon provenance systems",
+      "A private-lending loss case",
+      "Hacker News search, which gave little first-hand evidence on refund photos"
+    ],
+    "unavailable": [
+      "Reddit (known to return 403; not used)",
+      "DoorDash merchant help pages (403), so its evidence policy is not described here",
+      "TikTok Shop seller policy page (404) and any official Taobao policy text; no claims are made about either",
+      "Amazon's official seller refund policy was not found; only a seller account is used",
+      "Truepic's Medium post about its former consumer app (connection reset), so that episode is left out",
+      "PetaPixel (403); heise used instead",
+      "Reality Defender pricing (404)",
+      "Forter, Riskified, Redo, Corso, Refundid and Tractable were not examined closely enough to compare"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Generative AI-Enabled Refund Fraud in Chinese E-Commerce",
+      "publisher": "arXiv (Tsinghua University and others)",
+      "url": "https://arxiv.org/pdf/2606.03215",
+      "kind": "academic",
+      "publishedOn": "2026-06-02",
+      "accessedOn": "2026-12-29",
+      "observation": "Interviews with 17 merchants and 13 platform workers describe fabricated defects, weak tools, customers declining real-time video, and platforms that tend to favour buyers.",
+      "establishes": "How the fraud works in practice and why merchants struggle to demand or use better evidence.",
+      "doesNotEstablish": "How common it is, or whether the same holds outside China. It is a preprint with a small sample.",
+      "confidence": "high",
+      "anchors": [
+        "N=17",
+        "N=13"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "Brands are battling a surge of AI-driven return fraud",
+      "publisher": "Modern Retail",
+      "url": "https://www.modernretail.co/technology/from-boll-branch-to-bogg-brands-are-battling-a-surge-of-ai-driven-return-fraud/",
+      "kind": "press",
+      "publishedOn": "2026-03-02",
+      "accessedOn": "2026-12-29",
+      "observation": "Boll & Branch ended a suspicious claim by asking for a video call. Bogg sees suspected AI images a couple of times a month. A shipping-protection firm describes a similar case.",
+      "establishes": "Named US brands have met the problem, and simple requests sometimes stop it.",
+      "doesNotEstablish": "A rate across retail. Several people quoted sell fraud tools.",
+      "confidence": "high",
+      "anchors": [
+        "FaceTime",
+        "Boll & Branch",
+        "Order Protection"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s3",
+      "title": "AI Makes Refund Evidence Easier to Fake",
+      "publisher": "Practical Ecommerce",
+      "url": "https://www.practicalecommerce.com/ai-makes-refund-evidence-easier-to-fake",
+      "kind": "analysis",
+      "publishedOn": "2026-07-16",
+      "accessedOn": "2026-12-29",
+      "observation": "The author reports finding no credible US data on the extent of AI-assisted refund fraud and warns that controls can cost more than they save.",
+      "establishes": "A trade specialist looked for a US figure and did not find one.",
+      "doesNotEstablish": "That the fraud is rare, or that no private data exists.",
+      "confidence": "medium",
+      "anchors": [
+        "July 16, 2026",
+        "$30,000",
+        "$100,000"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "Suspicious scammer using AI generated or photoshopped photo in a return case",
+      "publisher": "eBay Community Australia",
+      "url": "https://community.ebay.com.au/t5/Selling/Suspicious-scammer-using-AI-generated-or-photoshopped-photo-in-a/m-p/2628171",
+      "kind": "practitioner",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A seller of a high-end mug doubted the single crack photo supplied, asked for more, got no useful reply, and later reported that the buyer never returned the item.",
+      "establishes": "A first-hand case where requiring the return ended the claim.",
+      "doesNotEstablish": "That the photo was really AI-made. The seller only suspected it.",
+      "confidence": "medium",
+      "anchors": [
+        "Hermes porcelain mug",
+        "July 2025"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "Unfair Refund with No Proof",
+      "publisher": "Amazon Seller Forums UK",
+      "url": "https://sellercentral.amazon.co.uk/seller-forums/discussions/t/38282294-fc81-458f-8356-fb524535a88c",
+      "kind": "practitioner",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A small seller says a buyer was refunded for claimed damage without a return or photo, and that Amazon declined to reimburse the seller.",
+      "establishes": "Some marketplace refunds happen with no evidence step at all, at the seller's expense.",
+      "doesNotEstablish": "Amazon's written policy, the full facts, or any use of AI.",
+      "confidence": "medium",
+      "anchors": [
+        "Unfair Refund with No Proof",
+        "padded bubble mailers"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "Scammers in China Are Using AI-Generated Images to Get Refunds",
+      "publisher": "WIRED",
+      "url": "https://www.wired.com/story/scammers-in-china-are-using-ai-generated-images-to-get-refunds/",
+      "kind": "press",
+      "publishedOn": "2025-12-19",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports seller complaints on RedNote, a crab seller whose buyer was detained for eight days, and Forter's estimate of growth above 15 percent.",
+      "establishes": "A police-confirmed case and a pattern in goods refunded without a return.",
+      "doesNotEstablish": "A share of claims. The growth estimate comes from a vendor and its base is not given.",
+      "confidence": "high",
+      "anchors": [
+        "15 percent",
+        "eight days",
+        "RedNote"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "What is Etsy's Purchase Protection for Sellers?",
+      "publisher": "Etsy Help",
+      "url": "https://help.etsy.com/hc/articles/5850122619287",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Etsy covers up to $250 of an eligible refund. Damage is covered only for the first case in a calendar year.",
+      "establishes": "Who bears the cost of damaged-item cases on Etsy.",
+      "doesNotEstablish": "How Etsy judges photos or treats suspected AI images.",
+      "confidence": "high",
+      "anchors": [
+        "$250",
+        "48 hours",
+        "May 7, 2026"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s8",
+      "title": "Visa Dispute Management Guide for Merchants",
+      "publisher": "Visa",
+      "url": "https://bd.visa.com/dam/VCOM/global/support-legal/documents/merchants-dispute-management-guidelines.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-10",
+      "accessedOn": "2026-12-29",
+      "observation": "For defective or not-as-described disputes, Visa suggests pre-shipment inspection records and photos, while calling internal records supporting only.",
+      "establishes": "Pre-shipment records have a recognised but limited role in card disputes.",
+      "doesNotEstablish": "That a live-capture record would win a dispute.",
+      "confidence": "high",
+      "anchors": [
+        "Condition 13.3",
+        "October 2026"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s9",
+      "title": "Verisk State of Insurance Fraud Study",
+      "publisher": "Verisk",
+      "url": "https://www.verisk.com/49411b/siteassets/media/campaigns/gated/claims/verisk-state-of-insurance-fraud-study.pdf",
+      "kind": "vendor",
+      "publishedOn": "2026-03",
+      "accessedOn": "2026-12-29",
+      "observation": "In a survey of 300 US insurance claims professionals, 99% had met manipulated or AI-altered documents and 32% felt very confident about spotting deepfakes.",
+      "establishes": "Insurance staff see the problem and doubt their detection.",
+      "doesNotEstablish": "How many claims are affected. Verisk sells detection tools.",
+      "confidence": "medium",
+      "anchors": [
+        "99%",
+        "32%",
+        "1,000"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s10",
+      "title": "From Signal to Resolution webinar slides",
+      "publisher": "Verisk and Truepic",
+      "url": "https://www.verisk.com/4a93f2/siteassets/monday-web-seminars/2026/pdfs/from-signal-to-resolution-webinar.pdf",
+      "kind": "vendor",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "Truepic reports a median 14.2% of auto warranty inspection requests never completed and estimates that 85-90% of those are suspicious.",
+      "establishes": "The only published figure found for how many people do not finish authenticated capture.",
+      "doesNotEstablish": "That the walkaways were fraudulent, or what shoppers would do. The suspicious share is an internal vendor estimate.",
+      "confidence": "medium",
+      "anchors": [
+        "14.2%",
+        "1 in 7"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s11",
+      "title": "CCC's Fraud Detection Tool Launch Comes With Side of Fraud Data",
+      "publisher": "Claims Journal",
+      "url": "https://www.claimsjournal.com/news/national/2026/12/09/341720.htm",
+      "kind": "vendor",
+      "publishedOn": "2026-12-09",
+      "accessedOn": "2026-12-29",
+      "observation": "CCC analysed photos from more than 150,000 auto claims. Flags for possible earlier unrepaired damage outnumbered flags for possible AI imagery by more than 20 to 1.",
+      "establishes": "In this data, suspected AI images are a small part of suspicious photo claims.",
+      "doesNotEstablish": "Confirmed fraud of either kind. These are flags from a vendor launching a tool, and AI images may be under-detected.",
+      "confidence": "medium",
+      "anchors": [
+        "150,000",
+        "80%",
+        "62%"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s12",
+      "title": "The receipt might be fake, but the business lunch was real",
+      "publisher": "TechTarget",
+      "url": "https://www.techtarget.com/news/the-receipt-might-be-fake-but-the-business-lunch-was-real/886602/",
+      "kind": "vendor",
+      "publishedOn": "2026-12",
+      "accessedOn": "2026-12-29",
+      "observation": "AppZen flagged 1,471 expense lines tied to AI-made receipts over a year, worth $148,143 in total with a median of $32.",
+      "establishes": "The scale of one vendor's flags in expense claims, and that single amounts are small.",
+      "doesNotEstablish": "Fraud, a rate, or losses. AppZen did not say how many receipts it screened or whether claims were paid.",
+      "confidence": "medium",
+      "anchors": [
+        "$148,143",
+        "1,471",
+        "$32"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s13",
+      "title": "How well are open sourced AI-generated image detection models out-of-the-box",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2602.07814",
+      "kind": "academic",
+      "publishedOn": "2026-02",
+      "accessedOn": "2026-12-29",
+      "observation": "Across 12 datasets the best open detector averaged 75.0% accuracy and the worst 37.5%, with much lower results on several modern commercial generators.",
+      "establishes": "Free detectors are unreliable without tuning, and rankings change with the data.",
+      "doesNotEstablish": "How paid detectors perform, or results on damage photos.",
+      "confidence": "high",
+      "anchors": [
+        "75.0%",
+        "37.5%"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s14",
+      "title": "Nikon struggles with security problems in photo authentication",
+      "publisher": "heise online",
+      "url": "https://heise.de/-10667707",
+      "kind": "press",
+      "publishedOn": "2025-09-23",
+      "accessedOn": "2026-12-29",
+      "observation": "A Z6 III could be made to sign an image it had not captured. Online checking tools did not test whether the certificate had been revoked.",
+      "establishes": "A signed photo can be false and still pass common checks.",
+      "doesNotEstablish": "That every signing system has the same flaw, or that checkers have not been fixed since.",
+      "confidence": "high",
+      "anchors": [
+        "Z6-III",
+        "PetaPixel"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s15",
+      "title": "Use Apple Reference Image to capture photos",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/128064",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Reference capture works on iPhone 18 Pro and Pro Max, is off by default, and cannot be used to capture in the EU or mainland China.",
+      "establishes": "Hardware-signed capture exists on phones but reaches few claimants today.",
+      "doesNotEstablish": "Future availability, or whether a claims page could request it.",
+      "confidence": "high",
+      "anchors": [
+        "iPhone 18 Pro Max",
+        "off by default",
+        "In the EU"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s16",
+      "title": "Truepic Vision Pricing",
+      "publisher": "Truepic",
+      "url": "https://www.truepic.com/pricing",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Flex has a $1,000 monthly minimum. Standard is displayed at $1,450 a month or $58 an inspection, with overage from $28 to $65.",
+      "establishes": "Published entry cost and listed uses for the main capture product.",
+      "doesNotEstablish": "Negotiated prices or the exact rate for each use.",
+      "confidence": "high",
+      "anchors": [
+        "$1,000",
+        "$1,450",
+        "$58"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s17",
+      "title": "Verilo: Refund Fraud Checks",
+      "publisher": "Shopify App Store",
+      "url": "https://apps.shopify.com/verilo",
+      "kind": "primary",
+      "publishedOn": "2026-10-14",
+      "accessedOn": "2026-12-29",
+      "observation": "A guided live check matches label and item to the order. The entry plan has 50 checks a month, and the listing had no reviews.",
+      "establishes": "The retail version of this idea is already on sale.",
+      "doesNotEstablish": "Sales or effectiveness. No reviews does not mean no customers.",
+      "confidence": "high",
+      "anchors": [
+        "October 14, 2026",
+        "50 verifications per month"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s18",
+      "title": "ClaimCam",
+      "publisher": "Shopify App Store",
+      "url": "https://apps.shopify.com/claimcam",
+      "kind": "primary",
+      "publishedOn": "2026-10-30",
+      "accessedOn": "2026-12-29",
+      "observation": "Customers take live photos with a one-time code and cannot upload from the camera roll. There is a free tier, and the listing had no reviews.",
+      "establishes": "A second, cheaper live-capture app exists.",
+      "doesNotEstablish": "Usage or effectiveness.",
+      "confidence": "high",
+      "anchors": [
+        "October 30, 2026",
+        "50 claims a month"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s19",
+      "title": "Safe returnless reimbursement (DamageProof)",
+      "publisher": "Shopify App Store",
+      "url": "https://apps.shopify.com/damageproof-io",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The listing says the app is not currently available and directs questions to its developer, EDBOT.",
+      "establishes": "A related app has left the store.",
+      "doesNotEstablish": "Why it left, how it worked in detail, or whether it will return.",
+      "confidence": "medium",
+      "anchors": [
+        "EDBOT",
+        "Safe returnless reimbursement"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s20",
+      "title": "AI Image Recognition",
+      "publisher": "Loop Help Center",
+      "url": "https://help.loopreturns.com/en/articles/9565825",
+      "kind": "primary",
+      "publishedOn": "2026-02-17",
+      "accessedOn": "2026-12-29",
+      "observation": "Loop's feature describes item condition from uploaded photos. The help page says not to depend on it alone for fraud prevention.",
+      "establishes": "A large returns platform analyses uploads but limits what it claims.",
+      "doesNotEstablish": "What Loop's separate fraud tools do.",
+      "confidence": "high",
+      "anchors": [
+        "February 17 2026",
+        "AI Image Recognition"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s21",
+      "title": "Subcontractor Photo Verification",
+      "publisher": "Timemark",
+      "url": "https://www.timemark.com/solutions/subcontractor-photo-verification",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Subcontractors use a free app and the payer checks each photo code. The company says it cannot tell whether a scene was staged.",
+      "establishes": "A cheap product already serves payers who check contractor photos.",
+      "doesNotEstablish": "How well the check resists attack, or whether lenders use it.",
+      "confidence": "high",
+      "anchors": [
+        "Photo Code",
+        "Unable to Verify"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s22",
+      "title": "Fraud Unravels Property Rehab",
+      "publisher": "American Association of Private Lenders",
+      "url": "https://aaplonline.com/articles/case-study/fraud-unravels-property-rehab/",
+      "kind": "practitioner",
+      "publishedOn": "2025-05-28",
+      "accessedOn": "2026-12-29",
+      "observation": "Rehab Financial Group released $122,000 on inspection reports whose pictures showed a different, identical house. The inspector had relied on photos from the contractor.",
+      "establishes": "A first-hand lender loss caused by genuine photos of the wrong property.",
+      "doesNotEstablish": "How often this happens, or that AI was involved. It was not.",
+      "confidence": "high",
+      "anchors": [
+        "$122,000",
+        "Rehab Financial Group"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s23",
+      "title": "Aqua Finance Enhances Project Completion Verification Using Truepic Technology",
+      "publisher": "GlobeNewswire (Truepic release)",
+      "url": "https://www.globenewswire.com/news-release/2026/02/17/3239530/0/en/Aqua-Finance-Enhances-Project-Completion-Verification-Using-Truepic-Technology.html",
+      "kind": "primary",
+      "publishedOn": "2026-02-17",
+      "accessedOn": "2026-12-29",
+      "observation": "Aqua Finance added Truepic to its project-completion checks. It works with over 5,000 dealers, contractors and retailers.",
+      "establishes": "A named lender has adopted authenticated capture before funding.",
+      "doesNotEstablish": "What it paid, the results, or demand from smaller lenders.",
+      "confidence": "medium",
+      "anchors": [
+        "5,000",
+        "Aqua Finance"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s24",
+      "title": "Verilo: Damage Claim Verification",
+      "publisher": "Verilo",
+      "url": "https://verilo.app",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Beside its exposure calculator, the seller says no reliable figure exists for the share of damage claims using manipulated images.",
+      "establishes": "Even a company selling the fix does not claim to know the rate.",
+      "doesNotEstablish": "That the rate is low.",
+      "confidence": "medium",
+      "anchors": [
+        "WooCommerce",
+        "No reliable figure"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s25",
+      "title": "Timemark pricing",
+      "publisher": "Timemark",
+      "url": "https://www.timemark.com/pricing",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Plus is $5 and Business $7 per user a month.",
+      "establishes": "The price floor for time-and-place stamped work photos.",
+      "doesNotEstablish": "That it meets lender or insurer evidence needs.",
+      "confidence": "high",
+      "anchors": [
+        "$7",
+        "300,000"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s26",
+      "title": "Truepic raised $26M in a Microsoft-led round",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/?p=2201939",
+      "kind": "press",
+      "publishedOn": "2021-09-14",
+      "accessedOn": "2026-12-29",
+      "observation": "Truepic argued in 2021 that detecting fakes would not scale, and named e-commerce, dating and social media among possible uses.",
+      "establishes": "The capture-first argument is at least five years old and well funded.",
+      "doesNotEstablish": "Why the company's focus later narrowed.",
+      "confidence": "high",
+      "anchors": [
+        "September 14, 2021",
+        "$26 million"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s27",
+      "title": "Loop pricing",
+      "publisher": "Loop Returns",
+      "url": "https://www.loopreturns.com/pricing/",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The full returns plan starts at $340 a month and covers up to 1,000 returns a year.",
+      "establishes": "The entry price of a mainstream returns platform.",
+      "doesNotEstablish": "A separate price for image recognition.",
+      "confidence": "high",
+      "anchors": [
+        "$340",
+        "1,000 returns"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s28",
+      "title": "Nikon notice that all C2PA certificates issued will be revoked",
+      "publisher": "Nikon Rumors",
+      "url": "https://nikonrumors.com/2025/09/21/nikon-sent-out-a-new-notice-informing-users-that-all-c2pa-certificates-issued-will-be-revoked.aspx/",
+      "kind": "press",
+      "publishedOn": "2025-09-21",
+      "accessedOn": "2026-12-29",
+      "observation": "Relays a Nikon notice to users that every certificate issued so far would be revoked, following a flaw found by a reader.",
+      "establishes": "Nikon withdrew trust in all certificates it had issued.",
+      "doesNotEstablish": "Whether the service later resumed with a fix.",
+      "confidence": "medium",
+      "anchors": [
+        "September 21, 2025",
+        "Horshack"
+      ],
+      "problemEvidence": false
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-12-29",
+      "entry": "First version. The starting idea, live capture for small merchants, was found already on sale, so the entry was narrowed to payers who can require capture before releasing money."
+    }
+  ]
+}

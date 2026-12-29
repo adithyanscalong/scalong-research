@@ -1,0 +1,240 @@
+{
+  "slug": "who-asks-for-your-id-watch",
+  "title": "A public watch on what companies register to ask from your digital ID",
+  "oneLine": "EU law makes every organisation that reads the new identity wallets list, in public, the data it plans to request. Registrars are told not to vet that list. Build the independent reader that compares it, tracks changes and flags the outliers.",
+  "field": "Security and trust",
+  "horizon": "soon",
+  "horizonReason": "The register rules apply from 24 December 2026 [s1], but we found no live national register to read yet. Estonia expected a first version around the turn of the year [s5]. The software can be written now against the published interface; useful results need registers with real entries, probably during 2027 and 2028.",
+  "kind": "project",
+  "whatChanged": "From 24 December 2026, EU countries must publish who is registered to read identity wallets, what data each intends to request and why, through an open interface that needs no login [s1]. In July 2026 the rules were amended. Registrars now collect the data list for transparency only and may not apply prior approval to it, and wallets must warn when a request goes beyond what was registered [s2]. The common interface reached version 1.6.1 in November 2026 and can be searched by the data field requested [s3].",
+  "crowded": "Wallet apps, verifier kits and onboarding services that help companies accept the wallet. Test tools for issuing the certificates exist too [s7]. The wallet's own warning covers the simple case, where a request goes beyond the registration.",
+  "angle": "The gap is the company that registers too much in the first place. Then every request matches and no wallet complains. Germany's design document says so directly: its registrar checks identity and form, not whether the data fits the purpose, and leaves that scrutiny to third parties such as consumer groups [s4]. We found nobody who has built that third party. Peer comparison makes it tractable: if nine shops register only 'over 18' for alcohol and the tenth registers a home address, that is a lead worth a letter.",
+  "hardPart": "Deciding what is excessive without pretending to be a court. Purposes are free text in many languages, and a bank may have a legal duty to ask for what a shop may not. The output must therefore be 'unusual compared with similar services', with the evidence shown and a right of reply. Data quality will also vary by country, and the interface has already changed its data structure several times in 2026 [s3].",
+  "firstBuild": {
+    "what": "A small reader for the registrar interface, built from the OpenAPI file published beside the TS5 specification [s3]. Run a mock register with 40 invented organisations across five purposes: alcohol sale, car hire, hotel check-in, bank account opening and library card. Store each signed answer with its date, group entries by purpose, and show which data fields are unusual for the group and what changed since the last visit. Point it at the first national register that opens.",
+    "effort": "Estimate: two to three weeks for the reader, mock register and comparison page. After that, a few hours for each country added.",
+    "needs": [
+      "TS5 specification and its OpenAPI file (open licence)",
+      "A JSON Web Signature library, to check that the register signed each answer",
+      "Optional: siros-wrpac-tool, to generate realistic test registrations [s7]",
+      "Later, one volunteer lawyer or privacy group to review flags before publication"
+    ],
+    "doneWhen": "On the mock register, the tool finds all five planted over-registrations and one planted silent change, with no more than two false flags among the 40 entries. It rejects an answer with a broken signature. The same code then reads one real national register without manual fixes, or logs precisely where that register departs from the specification."
+  },
+  "whoCares": "Anyone who will be asked for a digital ID to rent a car, open an account or prove their age, and especially people who cannot easily refuse, such as tenants and job seekers. Civil-society groups have fought for years over this exact safeguard [s6]. India has a parallel: 300 organisations had joined Aadhaar offline verification by November 2026 [s8], and the official guidance lets people share credentials in full or in part [s9]. We did not find a public list there of what each organisation asks for.",
+  "whoPays": "Nobody was found paying. The natural funders are digital-rights foundations, consumer associations and data protection authorities. Companies might pay to check their own registration against their peers before filing, but we have no evidence of that. The person being asked for ID should not pay.",
+  "alreadyThere": [
+    {
+      "name": "The wallet's built-in check",
+      "note": "Compares each request with the registration and warns the user [s2][s4]. It cannot tell that the registration itself is excessive."
+    },
+    {
+      "name": "siros-wrpac-tool",
+      "note": "Open-source test registrar and certificate maker, with commits in December 2026 [s7]. It serves the organisations being registered, not the public reading the register. Useful as a test partner."
+    },
+    {
+      "name": "epicenter.works",
+      "note": "An Austrian digital-rights group that follows these rules line by line and campaigns on over-asking [s6]. It is the likeliest user or host. We saw no register-reading tool on the pages we opened."
+    }
+  ],
+  "kills": [
+    "Countries publish late, limit bulk reading, or fill the purpose field with text so vague that comparison is meaningless.",
+    "Few private companies register before the acceptance duty reaches them at the end of 2027.",
+    "Regulators or the Commission publish a good comparison tool themselves.",
+    "Flags are wrong often enough that a company's complaint sinks the project's credibility."
+  ],
+  "watch": [
+    "The opening of the first national register with a working public interface; Estonia is a candidate [s5]",
+    "New versions of TS5 and whether national registers follow them [s3]",
+    "The first complaint or ruling about a registered but excessive data request",
+    "Whether India's Aadhaar authority publishes requested fields next to its list of registered organisations"
+  ],
+  "skills": [
+    "REST interfaces and data pipelines",
+    "Signature checking with a standard library",
+    "Basic text grouping across languages",
+    "Plain writing about privacy law, with expert review"
+  ],
+  "difficulty": "weeks",
+  "confidence": {
+    "level": "medium",
+    "reason": "The legal basis and the gap are clear from the regulation text and the German design [s1][s2][s4]. Whether registers will be complete and usable is unknown, since we could not open one."
+  },
+  "notChecked": [
+    "No live national register was found, so real data quality is unknown. This was a search of a few countries, not all 27.",
+    "EUR-Lex pages returned nothing to our reader; the regulation texts were read from the EU Publications Office copy instead.",
+    "The European Data Protection Supervisor's April 2026 comments timed out.",
+    "A Euronews report that most countries would miss the December deadline could not be opened, so it is not used.",
+    "The contents of India's downloadable list of registered organisations.",
+    "Any legal limits on republishing register data about sole traders."
+  ],
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-06-30",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Commission Implementing Regulation (EU) 2025/848 on the registration of wallet-relying parties",
+      "publisher": "EU Publications Office",
+      "url": "http://publications.europa.eu/resource/cellar/a6ba31dd-2adb-11f0-8a44-01aa75ed71a1.0006.03/DOC_1",
+      "kind": "primary",
+      "publishedOn": "2025-05-07",
+      "accessedOn": "2026-12-29",
+      "observation": "Registered information, including for each intended use the data to be requested, must be public in human and machine-readable form. The interface must answer anyone without prior authentication. The regulation applies from 24 December 2026.",
+      "establishes": "A legal right to read, in bulk and by software, who plans to ask for what.",
+      "doesNotEstablish": "That any country has met the date.",
+      "confidence": "high",
+      "anchors": [
+        "without prior authentication",
+        "24 December 2026",
+        "national register"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s2",
+      "title": "Commission Implementing Regulation (EU) 2026/1730 amending Regulation 2025/848",
+      "publisher": "EU Publications Office",
+      "url": "http://publications.europa.eu/resource/cellar/933ea5f2-856a-11f1-bf5e-01aa75ed71a1.0006.03/DOC_1",
+      "kind": "primary",
+      "publishedOn": "2026-07-22",
+      "accessedOn": "2026-12-29",
+      "observation": "Registrars are to collect Annex I points 7 to 10, which include the list of requested data and its purpose, automatically and only for transparency, with no preauthorisation. Wallet providers must inform users when a request goes beyond the registration certificate.",
+      "establishes": "No one vets the data list before it is published, while requests beyond it are flagged.",
+      "doesNotEstablish": "That excessive registration will happen, or that data protection authorities will not act afterwards.",
+      "confidence": "high",
+      "anchors": [
+        "preauthorisation",
+        "points 7 to 10",
+        "15 July 2026"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s3",
+      "title": "TS5: Specification of common formats and API for Relying Party Registration information",
+      "publisher": "European Commission, EUDI Wallet project",
+      "url": "https://raw.githubusercontent.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/main/docs/technical-specifications/ts5-common-formats-and-api-for-rp-registration-information.md",
+      "kind": "primary",
+      "publishedOn": "2026-11-10",
+      "accessedOn": "2026-12-29",
+      "observation": "Version 1.6.1 defines the data model and a read interface with filters that include the claim path, meaning the data field requested. The history shows several structural changes during 2026.",
+      "establishes": "A client can be written today against a public specification.",
+      "doesNotEstablish": "That national registers implement this version, or any version, correctly.",
+      "confidence": "high",
+      "anchors": [
+        "claimPath",
+        "1.6.1",
+        "10.11.2026"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "Overasking Protection, Blueprint for the EUDI Wallet Ecosystem in Germany",
+      "publisher": "German federal wallet project (OpenCoDE)",
+      "url": "https://bmi.usercontent.opencode.de/eudi-wallet/eidas-2.0-architekturkonzept/content/ecosystem-concepts/trust/overasking-protection/",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The document states that the registrar validates identity and technical correctness but not whether the purpose is legitimate or the data proportionate. It describes the registrar as a transparent publisher that enables checks by regulators, consumer protection bodies and users.",
+      "establishes": "A national design openly depends on outside scrutiny of registrations.",
+      "doesNotEstablish": "How other countries will run their registers.",
+      "confidence": "high",
+      "anchors": [
+        "Proportionality",
+        "transparent publisher"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "Digital wallet, or the European Union Digital Identity application",
+      "publisher": "Estonian Information System Authority (RIA)",
+      "url": "https://www.ria.ee/en/state-information-system/electronic-identity-eid-and-trust-services/eudi-wallet",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Estonia planned a first version of its relying party register by the end of 2026 or the beginning of 2027, with registration starting after that. Acceptance duties widen to some private services from the end of 2027.",
+      "establishes": "Registers are only now arriving, so content will take time.",
+      "doesNotEstablish": "That the Estonian register has opened.",
+      "confidence": "high",
+      "anchors": [
+        "Relying Party Register",
+        "end of 2027"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s6",
+      "title": "Five problems the Commission must fix in the EU Wallet",
+      "publisher": "epicenter.works",
+      "url": "https://epicenter.works/en/content/five-problems-the-commission-must-fix-in-the-eu-wallet",
+      "kind": "analysis",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "The group lists over-asking among five central problems and says a company could register in a country that issues no certificates and then ask users across the EU for data unchecked. This was written about a draft, before the July 2026 amendment.",
+      "establishes": "Organised concern about over-asking, and a likely partner.",
+      "doesNotEstablish": "The present legal position, which changed in July 2026.",
+      "confidence": "medium",
+      "anchors": [
+        "over-asking",
+        "open letter"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "siros-wrpac-tool",
+      "publisher": "GitHub (SIROS Foundation)",
+      "url": "https://github.com/sirosfoundation/siros-wrpac-tool",
+      "kind": "primary",
+      "publishedOn": "2026-12",
+      "accessedOn": "2026-12-29",
+      "observation": "An open-source development tool that acts as a registrar and issues access and registration certificates. It says its certificates have no standing outside a test ecosystem.",
+      "establishes": "Test registrations can be produced without a government sandbox.",
+      "doesNotEstablish": "That its output matches every national profile.",
+      "confidence": "high",
+      "anchors": [
+        "Access CA and Registrar",
+        "TS 119 475"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s8",
+      "title": "UIDAI onboards 300 entities for Aadhaar offline verification",
+      "publisher": "Akashvani News",
+      "url": "https://newsonair.gov.in/uidai-onboards-300-entities-for-aadhaar-offline-verification/",
+      "kind": "press",
+      "publishedOn": "2026-11-05",
+      "accessedOn": "2026-12-29",
+      "observation": "India's identity authority had enrolled 300 organisations since the January 2026 start, in areas such as hotels, healthcare, education and events.",
+      "establishes": "A comparable scheme is growing in India.",
+      "doesNotEstablish": "What data those organisations request.",
+      "confidence": "medium",
+      "anchors": [
+        "300 entities",
+        "November 5, 2026"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s9",
+      "title": "OVSE frequently asked questions",
+      "publisher": "Unique Identification Authority of India",
+      "url": "https://uidai.gov.in/en/ovse-faq",
+      "kind": "primary",
+      "publishedOn": "2026-09-16",
+      "accessedOn": "2026-12-29",
+      "observation": "Credentials can be shared in full or in part with a registered organisation, which must tell the person what information is shared, how it will be used and what alternatives exist.",
+      "establishes": "Selective sharing and a duty to explain exist in the Indian scheme.",
+      "doesNotEstablish": "That organisations ask for the minimum, or that their requests are published.",
+      "confidence": "high",
+      "anchors": [
+        "in full or in part",
+        "alternatives to submission"
+      ],
+      "problemEvidence": false
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "slug": "low-channel-semg-input",
+  "title": "How few muscle-signal electrodes do you actually need to control a computer?",
+  "oneLine": "The wristbands that read forearm muscle signals well use sixteen channels and cost $799 in one country. The big open recordings are sixteen-channel too, so anyone can subsample them and measure, in software alone, what two or four cheap electrodes would still get right.",
+  "field": "Health and biology",
+  "horizon": "soon",
+  "horizonReason": "The datasets and the open hardware exist today, so the measurement can start tomorrow, but turning an answer into something a person actually uses needs a band, firmware and real users, which is a year or two of work. The research question is also only now answerable: the large cross-user recordings were released in late 2024 and the cross-user result published in 2025 [s1][s5].",
+  "kind": "project",
+  "whatChanged": "In 2024 Meta released two large surface-electromyography datasets, together 301 consenting individuals and 716 hours, described as ten times the next largest single-task, single-device set [s5]. In September 2025 a peer-reviewed paper showed generic decoding models that work on people whose data was never used for training, reaching 0.88 gesture detections per second and handwriting at 20.9 words per minute [s1]. In September 2025 the same technology shipped as a consumer product, bundled with glasses at $799 and sold only at US retailers [s7]. So the science went open and the product went closed and expensive at almost the same moment.",
+  "crowded": "Gesture wristbands are a crowded hobby category, and the serious version has a platform owner: Meta sells the Neural Band with Meta Ray-Ban Display and does the hard model training itself [s7]. Reimplementing an sEMG gesture classifier on an Arduino is a well-trodden weekend project. Anyone racing Meta on decoding accuracy with sixteen channels will lose.",
+  "angle": "Nobody has published the curve that matters to everyone outside Meta: how decoding accuracy falls as you take channels away. emg2pose is 16 channels at 2 kHz [s3] and emg2qwerty is dual-wrist high-resolution [s2], and both are downloadable, so channel-count and sample-rate ablations are pure software on existing recordings. Open hardware at the other end of the price range exists and is properly licensed, under CERN-OHL-S-2.0 with MIT firmware [s6]. If four channels at a lower sample rate still supports a small, reliable discrete-gesture vocabulary, a cheap self-built band becomes a plausible input route for people who cannot use a touchscreen, in places where a $799 US-only bundle is not an option [s7].",
+  "hardPart": "Channel subsampling is not the same as a cheap band: the open recordings come from a research device with its own electrode geometry, skin contact and amplifier noise floor, so a two-channel subset of a good sixteen-channel recording flatters a real two-electrode board. The honest study therefore has to report its gap as an upper bound and say so loudly. Generalising across people is also the whole difficulty: the emg2pose authors note that existing sEMG models have required hundreds of users and device placements to generalise [s3], and personalisation still bought Meta another 16% on handwriting [s1].",
+  "firstBuild": {
+    "what": "A reproducible channel and sample-rate ablation on emg2pose and emg2qwerty. Train the published baselines on the full 16 channels, then on fitted subsets of 8, 4 and 2 channels, and at reduced sample rates, always evaluating on held-out users. Publish the curves, the subset-selection method and the code.",
+    "effort": "Two to three months for one experienced developer, estimate, assuming access to a single rented GPU for training runs.",
+    "needs": [
+      "The emg2qwerty dataset and baseline code from github.com/facebookresearch/emg2qwerty, CC-BY-NC-4.0 [s4]",
+      "The emg2pose benchmark, 193 users and 370 hours at 2 kHz over 16 channels [s3]",
+      "PyTorch and one GPU; the baselines are speech-recognition-style sequence models [s2]",
+      "Disk space for hundreds of hours of raw signal",
+      "Optionally, a BioAmp EXG Pill or Muscle BioAmp board for a later sanity check on real electrodes [s6]"
+    ],
+    "doneWhen": "A published table and plot giving held-out-user task accuracy at 16, 8, 4 and 2 channels and at two or more sample rates, with the full-channel number reproducing the dataset's own published baseline within a stated tolerance [s2][s3], and a script that regenerates every figure from scratch."
+  },
+  "whoCares": "People who cannot use a touchscreen or keyboard reliably and are looking for any cheap switch or gesture input. Researchers and students in places where a $799 US-only product is not purchasable [s7]. Makers and small hardware teams who want to know whether a two-electrode board is a dead end before they design one. Teachers and disability services who need an input method that can be rebuilt locally from parts rather than imported.",
+  "whoPays": "Nobody was found paying for this. The emg2qwerty licence is CC-BY-NC-4.0 [s4], which forbids commercial use of anything derived from it, so the study itself cannot be sold. A later low-cost band could be sold as hardware, but that is a separate project with separate data. Anyone whose hand function is limited and poor should not be charged for input software; disability and education funders are the plausible payers, and none was found.",
+  "alreadyThere": [
+    {
+      "name": "Meta Neural Band",
+      "note": "The shipped product: an EMG wristband bundled with Meta Ray-Ban Display from $799, sold from September 30 at selected US retailers, with expansion to Canada, France, Italy and the UK planned for early 2026 [s7]. It is not sold separately, and no public developer access to its raw signal was found."
+    },
+    {
+      "name": "emg2qwerty and emg2pose (Meta Reality Labs)",
+      "note": "The two open datasets, 301 consenting individuals and 716 hours together [s5]. They are the raw material for this study, but the emg2qwerty repository is CC-BY-NC-4.0 and was archived by its owner on 1 August 2026, so it is read-only and unmaintained [s4]."
+    },
+    {
+      "name": "Upside Down Labs BioAmp EXG Pill",
+      "note": "An open analogue front end for ECG, EMG, EOG and EEG from a small Indian team, hardware under CERN-OHL-S-2.0, firmware MIT, documentation CC BY 4.0, with 469 stars on GitHub [s6]. It is a single analogue front end, not a multi-channel wristband, which is exactly why the channel-count question matters."
+    },
+    {
+      "name": "The published generic decoder (CTRL-labs at Reality Labs)",
+      "note": "The Nature paper sets the ceiling to measure against: 0.66 target acquisitions per second, 0.88 gesture detections per second and 20.9 words per minute handwriting on users not in training, improved a further 16% by personalisation [s1]. The model itself is not the open part; the accompanying public dataset is."
+    }
+  ],
+  "kills": [
+    "The curve falls off a cliff: if two or four channels lose most of the accuracy even under the generous subsampling assumption, cheap bands are settled as a dead end and the project ends with a useful negative result.",
+    "Licence trouble: CC-BY-NC-4.0 on emg2qwerty [s4] blocks any commercial path, and the archived repository [s4] means no help if the data link rots.",
+    "Meta or another platform releases its own channel-count ablation, or opens raw access to the Neural Band, making the measurement redundant [s7].",
+    "Subsampling turns out to be a bad proxy because real cheap electrodes are dominated by motion and contact noise that the research recordings never contained, so the published curve misleads people who then build the wrong hardware."
+  ],
+  "watch": [
+    "Whether any open re-release or mirror of emg2qwerty appears now that the repository is archived [s4].",
+    "Whether Meta opens a developer interface to the Neural Band's signals, or widens sales beyond the US [s7].",
+    "New open sEMG datasets recorded on low-channel or consumer-grade hardware, which would remove the subsampling caveat.",
+    "Whether Upside Down Labs or a similar open-hardware team ships a multi-channel wrist form factor [s6]."
+  ],
+  "skills": [
+    "PyTorch and sequence modelling, roughly the toolkit of speech recognition [s2]",
+    "Signal processing: filtering, resampling, electrode channel selection",
+    "Careful experiment design with held-out-subject splits",
+    "Enough electronics to read a schematic, if the optional hardware check is attempted"
+  ],
+  "difficulty": "months",
+  "confidence": {
+    "level": "medium",
+    "reason": "High confidence that the datasets, licences and prices are as described, and that the ablation is straightforward to run. Low confidence about the result: no published evidence was found either way on how accuracy degrades with fewer channels, which is precisely why it is worth measuring."
+  },
+  "notChecked": [
+    "The full text of the Nature paper could not be opened; nature.com returned 503 and PMC showed a browser check, so figures come from the repository record of the same article [s1].",
+    "Whether the emg2qwerty S3 download link still works after the repository was archived.",
+    "The exact electrode geometry and amplifier specification of the research wristband, which decides how fair the subsampling proxy is.",
+    "Prices and availability of Upside Down Labs boards in India; only the licensing and repository page were read.",
+    "Other open sEMG projects such as OpenBCI and PsyLink were not examined."
+  ],
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-09-30",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "A generic non-invasive neuromotor interface for human-computer interaction",
+      "publisher": "Nature (record at Cold Spring Harbor Laboratory repository)",
+      "url": "https://repository.cshl.edu/id/eprint/42049/",
+      "kind": "academic",
+      "publishedOn": "2025-09",
+      "accessedOn": "2026-12-29",
+      "observation": "The abstract reports generic sEMG decoding models trained on data from thousands of consenting participants, reaching a median 0.66 target acquisitions per second in continuous navigation, 0.88 gesture detections per second in a discrete-gesture task, and handwriting at 20.9 words per minute for users whose data was not in training. Personalising the handwriting model added a further 16%. The record is tagged as having an accompanying public dataset.",
+      "establishes": "Cross-user sEMG decoding without per-person calibration works well enough to be a real input method, and a quantified performance ceiling now exists to measure cheaper setups against.",
+      "doesNotEstablish": "It says nothing about how performance depends on the number of electrodes or the sample rate, and nothing about low-cost hardware. Only the abstract was read, not the methods.",
+      "confidence": "medium",
+      "anchors": ["0.66 target acquisitions per second", "20.9 words per minute", "0.88 gesture detections per second"],
+      "problemEvidence": false
+    },
+    {
+      "id": "s2",
+      "title": "emg2qwerty: A Large Dataset with Baselines for Touch Typing using Surface Electromyography",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2410.20081",
+      "kind": "academic",
+      "publishedOn": "2024-10",
+      "accessedOn": "2026-12-29",
+      "observation": "The abstract describes 1,135 sessions spanning 108 users and 346 hours of recording, with sEMG from both wrists synchronised to ground-truth keystrokes, and baselines built with standard automatic speech recognition techniques. No error-rate figures appear in the abstract itself.",
+      "establishes": "A large, labelled, downloadable sEMG typing corpus with published baselines exists, so an ablation has both data and a reference implementation to start from.",
+      "doesNotEstablish": "The abstract gives no channel count, no sample rate and no baseline error rates, so those must be read from the full paper or the code.",
+      "confidence": "high",
+      "anchors": ["1,135 sessions", "108 users", "346 hours"],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "emg2pose: A Large and Diverse Benchmark for Surface Electromyographic Hand Pose Estimation",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2412.02725",
+      "kind": "academic",
+      "publishedOn": "2024-12",
+      "accessedOn": "2026-12-29",
+      "observation": "The benchmark pairs 2kHz, 16 channel wrist sEMG with hand pose labels from a 26-camera motion capture rig, covering 193 users, 370 hours and 29 stages, with tasks that test generalisation to unseen users, sensor placements and stages. The authors state that existing sEMG models have required hundreds of users and device placements to generalise effectively.",
+      "establishes": "A 16-channel, 2 kHz public corpus with held-out-user splits exists, which is exactly the shape needed to subsample channels and measure the cost.",
+      "doesNotEstablish": "It does not report any result for fewer channels, and the abstract gives no numeric baseline scores.",
+      "confidence": "high",
+      "anchors": ["193 users", "370 hours", "26-camera", "2kHz, 16 channel"],
+      "problemEvidence": true
+    },
+    {
+      "id": "s4",
+      "title": "facebookresearch/emg2qwerty",
+      "publisher": "GitHub",
+      "url": "https://github.com/facebookresearch/emg2qwerty",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The repository holds 1,135 session files plus a metadata file covering 108 users and 346 hours, with download and setup instructions. It states that emg2qwerty is CC-BY-NC-4.0 licensed, and the page shows the repository was archived by the owner on Aug 1, 2026 and is now read-only.",
+      "establishes": "The data and baseline code are genuinely obtainable, but on a non-commercial licence and from a project its owner has stopped maintaining.",
+      "doesNotEstablish": "It does not state a separate licence for the dataset as distinct from the code, nor whether the hosted download will be kept alive.",
+      "confidence": "high",
+      "anchors": ["CC-BY-NC-4.0", "108 users and 346 hours", "archived by the owner"],
+      "problemEvidence": false
+    },
+    {
+      "id": "s5",
+      "title": "Open sourcing surface electromyography datasets",
+      "publisher": "Meta AI",
+      "url": "https://ai.meta.com/blog/open-sourcing-surface-electromyography-datasets-neurips-2024/",
+      "kind": "primary",
+      "publishedOn": "2024",
+      "accessedOn": "2026-12-29",
+      "observation": "Meta's own announcement gives emg2qwerty as 346 hours from 108 participants with over 5.2 million keystrokes, and emg2pose as 370 hours from 193 participants across 29 behavioural groups with over 80 million pose labels, 301 consenting individuals and 716 hours combined. It calls each dataset 10x as much data as the next largest single-task, single-device dataset.",
+      "establishes": "The scale advantage of these two releases over anything else public, which is why an ablation has to be run on them rather than on older corpora.",
+      "doesNotEstablish": "The post does not state licence terms, and it is the releasing company describing its own work, so the 10x claim is not independently checked.",
+      "confidence": "medium",
+      "anchors": ["301 consenting individuals and 716 hours", "5.2 million keystrokes", "80 million pose labels"],
+      "problemEvidence": false
+    },
+    {
+      "id": "s6",
+      "title": "upsidedownlabs/BioAmp-EXG-Pill",
+      "publisher": "GitHub",
+      "url": "https://github.com/upsidedownlabs/BioAmp-EXG-Pill",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "An open analogue front end that works with any 5V microcontroller with an ADC and records ECG, EMG, EOG and EEG. The hardware is under CERN Open Hardware License Version 2 - Strongly Reciprocal, the firmware MIT and the documentation CC BY 4.0, with 469 stars and 199 commits shown.",
+      "establishes": "Fully open, reusable biosignal acquisition hardware exists at the cheap end and is actively used, so the low-cost side of the comparison is real rather than hypothetical.",
+      "doesNotEstablish": "The page gives no channel count, no price, no noise specification and no date of last commit, so how close it comes to a research-grade wristband is unknown.",
+      "confidence": "medium",
+      "anchors": ["CERN Open Hardware License Version 2", "469", "ECG, EMG, EOG, and EEG"],
+      "problemEvidence": false
+    },
+    {
+      "id": "s7",
+      "title": "Meta Ray-Ban Display: AI Glasses With an EMG Wristband",
+      "publisher": "Meta (about.fb.com)",
+      "url": "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/",
+      "kind": "primary",
+      "publishedOn": "2025-09",
+      "accessedOn": "2026-12-29",
+      "observation": "Meta describes the Neural Band as an EMG wristband that translates the signals created by your muscles, sold only together with the glasses starting at $799 USD, on sale from September 30 at a short list of US retailers, with up to 18 hours of battery and an IPX7 water rating. Expansion to Canada, France, Italy and the UK was planned for early 2026.",
+      "establishes": "The commercial version is bundled, expensive and geographically narrow, which is the gap a cheap open band would fill and the reason the channel-count question is worth money to nobody but everyone outside the US.",
+      "doesNotEstablish": "It does not say whether the band's raw signal is accessible to developers, and it does not confirm whether the 2026 international expansion happened.",
+      "confidence": "high",
+      "anchors": ["$799 USD", "Meta Neural Band", "IPX7"],
+      "problemEvidence": true
+    }
+  ]
+}

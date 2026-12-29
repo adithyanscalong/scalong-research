@@ -1,0 +1,905 @@
+{
+  "slug": "stranded-solar-handover",
+  "title": "Handing over home solar contracts when the installer has gone bust",
+  "oneLine": "Repairing orphaned solar systems is already a crowded trade. The unsolved part is legal: a dead company often has to sign its customers over. Illinois pays firms to adopt them, but the prize looks small.",
+  "sectors": [
+    "Residential solar",
+    "Renewable energy credit administration",
+    "Consumer and asset-backed lending"
+  ],
+  "regions": [
+    "United States (Illinois first)"
+  ],
+  "status": "corroborated",
+  "statusReason": "The handover block is documented in the Illinois agency's own filings, guidebook and program counts, and echoed in a German insolvency and US servicing transfers. The product drawn from it has not been tested with any buyer, one state supplies most of the evidence, and the bankruptcy dockets themselves were not read.",
+  "confidence": {
+    "level": "low",
+    "reason": "High confidence that the block exists and that repair is already well served. Low confidence that anyone will pay to prevent the block: the Illinois money is small by our arithmetic, and the agency itself doubts that part of the legal fix would hold [s1]."
+  },
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-06-30",
+  "reviewTrigger": "The Illinois program's next year-end count, any new Illinois proposal on assigning contracts without the old vendor's signature, a change to the adder values, or the outcome of the EKD service-contract sale in Germany.",
+  "problem": {
+    "summary": "When a solar installer closes, two things are orphaned: the hardware and the contracts around it. The hardware now has several paid rescuers. The contracts often do not, because moving them can need the consent of a company with nobody left to give it. In Illinois, where each home system can carry a renewable energy credit (REC) contract with a utility, the state agency describes such projects as stuck [s1].",
+    "visibleSymptom": "Customers cannot find anyone to take them on. The Illinois administrator worked with 546 stranded projects in 2024, and 62% of that year's complaints were against firms that had limited or ceased operations [s9]. In Texas, a homeowner with eleven dead panels was quoted $700 for a first look, with no promise of a repair [s22].",
+    "rootCause": "Nobody names a successor while the installer is alive. Illinois transfers need the original vendor's agreement, and without it the administrator may be unable to help [s6]. A new vendor may also inherit a duty to deliver credits that were already paid for, with no customer contract that lets it collect them [s8]."
+  },
+  "workflow": {
+    "performs": "A replacement vendor or installer, the program administrator, and the utility that buys the credits. Elsewhere it is a bankruptcy trustee, a successor servicer or a lender's own team [s22][s23].",
+    "feels": "The homeowner, who keeps paying for a system no one answers for [s21][s22].",
+    "buys": "In Illinois the utility's renewable fund pays a higher credit price to the vendor that adopts the customer [s2][s9]. For financed systems the lender has a reason to act. For a system owned outright and already finished, usually only the homeowner pays.",
+    "steps": [
+      {
+        "step": "Find out what was orphaned: hardware, credit contract, loan, lease or all of them",
+        "actor": "Homeowner, then the new firm",
+        "tool": "Old paperwork, program database, phone calls",
+        "breaks": "The new vendor may have to get application papers from an installer that has dissolved or that it has never dealt with [s9]."
+      },
+      {
+        "step": "Get the outgoing company to agree to the transfer",
+        "actor": "New vendor and whoever still speaks for the old one",
+        "tool": "Acknowledgement form signed by both sides [s7]",
+        "breaks": "There may be no employee left to sign. Illinois considered letting the utility reassign without that signature, then removed the idea over contract-law doubts [s1]."
+      },
+      {
+        "step": "Move the contract",
+        "actor": "New vendor, utility and administrator",
+        "tool": "Assignment process",
+        "breaks": "Whole batches move, not single homes, unless a special unbatching is agreed by both vendors and the utility [s6]. The first assignment costs $1,500, and later ones $5,000 [s7]."
+      },
+      {
+        "step": "Sign up each customer again and obtain monitoring access",
+        "actor": "New vendor",
+        "tool": "New agreements, disclosure forms, inverter maker's portal",
+        "breaks": "Customer contracts may be lost, held by a trustee or barred from transfer, so the new vendor cannot know how many homes it will win back [s8]."
+      },
+      {
+        "step": "Inspect the earlier work and repair it",
+        "actor": "New installer",
+        "tool": "Site visit, maker's return process",
+        "breaks": "The new firm can be treated as responsible for earlier faults once it touches the system [s26]. The Illinois adder is not meant to cover repairs [s10]. Installers also got conflicting warranty answers from Enphase after SunPower failed [s28]."
+      },
+      {
+        "step": "Claim labour back from the maker",
+        "actor": "New installer",
+        "tool": "Enphase installer portal",
+        "breaks": "Under the October 2024 terms, $200 a visit plus $25 a microinverter, and only for swaps within two years of activation [s12]."
+      }
+    ],
+    "cost": "Our arithmetic: 1,206 projects in 44 requests is about 27 per request [s5]. Spread over 27 homes, a $1,500 assignment fee is about $55 each. For one home it could consume the whole low-tier adder, which we estimate at about $600 over 15 years for a 10 kW system.",
+    "failureConsequence": "The credit contract can stay stuck or be terminated [s1], the utility stops receiving credits it has paid for [s8], and the home stays without a responsible company. A completed transfer is no cure by itself: Connecticut logged about 65 complaints after SunStrong took over Sunnova and SunPower contracts [s21].",
+    "whyAlternativesInadequate": "For broken hardware the alternatives are better than the usual story: Otovo, Enphase and SolarEdge all sell service direct to owners [s13][s15][s17]. None of the products read solves who may legally take over a dead installer's contracts."
+  },
+  "inflection": {
+    "changes": [
+      {
+        "when": "October 2025",
+        "change": "Illinois launched the adder, a higher credit price for vendors that adopt stranded customers [s9]. It set values at $3 to $12 per credit for systems under 100 kW, 50% above its first proposal, after commenters called that too low [s2]."
+      },
+      {
+        "when": "October 2025",
+        "change": "The same agency dropped its plan for reassignment without the old vendor's agreement [s1]."
+      },
+      {
+        "when": "By 31 July 2026",
+        "change": "Vendors had submitted 2,837 projects for the adder and 1,459 had been approved [s4]. In March it was 1,206 projects from six vendors [s5]."
+      },
+      {
+        "when": "August 2026",
+        "change": "Freedom Forever moved to Chapter 7. The court let named finance partners step in to finish stranded installations [s23]."
+      },
+      {
+        "when": "November to December 2026",
+        "change": "Otovo reported 4,049 service work orders in October at a 52% estimated gross margin [s16]. Enphase reported more than 11,500 US enrolments in its own service plan [s14]. Repair stopped being an empty field."
+      }
+    ],
+    "buildableNow": "The software is ordinary: a contract register, a document store, signatures and monitoring permissions. The hard part is legal drafting. The agency's main objection was that the future assignee would be unknown [s1]; naming a willing successor in advance answers that point on its face, but a lawyer must test it, and bankruptcy law may still override it."
+  },
+  "competitors": [
+    {
+      "name": "Otovo Care",
+      "url": "https://www.otovo.com/otovo-care",
+      "product": "Monitoring membership plus separately billed repairs, whoever installed the system [s17]",
+      "targetCustomer": "Homeowners with solar, batteries or generators",
+      "pricing": "$9, $29 or $49 a month; repairs billed separately with 10% off [s17]",
+      "distribution": "Direct online, and by buying local service firms",
+      "limitations": "The membership does not include repair costs [s17]. October work orders averaged $760 [s16].",
+      "gap": "The pages read do not mention credit contracts or legal transfers."
+    },
+    {
+      "name": "Enphase Care",
+      "url": "https://enphase.com/store/services/enphase-care",
+      "product": "Maker-run monitoring with no on-site labour charge for covered repairs [s13]",
+      "targetCustomer": "Owners of Enphase systems",
+      "pricing": "Page text says from $499 a year (its title says $399); $399 truck-roll fee if a visit is needed for a fault that predates enrolment [s13]",
+      "distribution": "Enphase store and app",
+      "limitations": "Excludes roof, racking and third-party wiring [s13].",
+      "gap": "Everything the installer promised that is not Enphase equipment."
+    },
+    {
+      "name": "SolarEdge Power Care",
+      "url": "https://homeowners.solaredge.com/plans-and-services/",
+      "product": "Monitoring and, in the top plan, on-site replacement without labour charge under warranty [s15]",
+      "targetCustomer": "Owners of SolarEdge systems",
+      "pricing": "$129 a year Lite, $229 a year Premium [s15]",
+      "distribution": "SolarEdge's homeowner site",
+      "limitations": "Covers SolarEdge equipment only [s15].",
+      "gap": "Workmanship, roof leaks and contracts."
+    },
+    {
+      "name": "Illinois adopting vendors, such as Sangamon Solar",
+      "url": "https://illinoisshines.com/stranded-customer-resources/",
+      "product": "Takes over stranded projects as the new Approved Vendor [s11]",
+      "targetCustomer": "Illinois Shines customers of closed vendors",
+      "pricing": "Not published on the page read; the state adder is $3 to $12 per credit [s2]",
+      "distribution": "State shortlist and direct deals with outgoing vendors [s11]",
+      "limitations": "Its deal covers SunSpot customers and only some SunPower ones; leases managed by SunStrong are excluded [s11].",
+      "gap": "Sangamon got its deal by agreement with the outgoing vendor. Where nobody can agree, there is no route."
+    },
+    {
+      "name": "SunStrong Management",
+      "url": "https://portal.ct.gov/ag/press-releases/2026-press-releases/attorney-general-tong-announces-new-developments-to-hold-solar-industry-accountable",
+      "product": "Successor manager of loans, leases and power contracts from Sunnova and SunPower [s21]",
+      "targetCustomer": "Owners of solar loan and lease portfolios",
+      "pricing": "Portfolio fees not published; complaints cite a $10 monthly charge to homeowners for production data [s21]",
+      "distribution": "Appointed through bankruptcy sales",
+      "limitations": "Under Connecticut investigation since early 2026 [s21].",
+      "gap": "Homes outside those portfolios."
+    },
+    {
+      "name": "Local installer paid by the visit",
+      "url": "https://form.jotform.com/260827089685169",
+      "product": "Diagnosis first, repair quoted separately [s27]",
+      "targetCustomer": "Any nearby owner",
+      "pricing": "One installer's form: $300 including two hours, then $150 an hour [s27]",
+      "distribution": "Word of mouth and search",
+      "limitations": "The form warns that the first visit will probably not fix the fault [s27].",
+      "gap": "No continuing responsibility."
+    }
+  ],
+  "failures": [
+    {
+      "name": "Sunnova Repair Services",
+      "attempted": "In February 2022 Sunnova offered repairs on systems it had not installed and that had no service warranty [s19].",
+      "outcome": "Sunnova filed for bankruptcy in June 2025 and its own customers were left looking for support [s18].",
+      "why": "No source isolates the repair unit's result. Sunnova's founder later said the company had more than 500 trucks but never priced service to match its value [s20]. The bankruptcy had wider causes.",
+      "lesson": "A rescuer can become the next orphan. Buyers need a successor named for the rescuer too, and service must be priced to stand alone."
+    },
+    {
+      "name": "The Illinois unilateral-assignment proposal",
+      "attempted": "A 2025 draft plan would have let a utility move a defaulted vendor's contract to a new vendor without the old one's approval [s1].",
+      "outcome": "Removed before the plan was filed in October 2025 [s1].",
+      "why": "The agency doubted that rights and duties can be assigned to a party not yet identified, and a stakeholder objected [s1].",
+      "lesson": "A general clause may not be enough. If there is a fix, it starts with a named successor that has agreed in advance."
+    },
+    {
+      "name": "The Sunnova to SunStrong servicing transfer",
+      "attempted": "Moved a large loan and lease portfolio to a new manager in November 2025 [s24].",
+      "outcome": "Annualised losses on the loan pool rose from 4.6% to 11.7% in one month, and ratings on 28 note classes were put on watch [s24].",
+      "why": "SunStrong attributed about 60% of the rise to a one-off change in how late accounts are counted [s24]. The rest should not be read as the cost of poor repair.",
+      "lesson": "Even a funded handover with a willing successor is disruptive. Paper moves faster than service."
+    }
+  ],
+  "orders": {
+    "first": [
+      "Vendors that can adopt in batches collect the Illinois adder; single stranded homes stay hard to place [s4][s5]."
+    ],
+    "second": [
+      "Trustees and buyers may value contract sets that are complete and transferable above those that are not (inference).",
+      "Utilities could ask for a named successor before a contract starts, as they already ask for collateral (inference)."
+    ],
+    "third": [
+      "A named backup could become a normal term in any trade that sells 20-year promises through young companies, such as heat pumps or batteries (speculative)."
+    ]
+  },
+  "transfer": {
+    "from": "Asset-backed lending. Sunnova's loan transactions moved to a successor servicer after its bankruptcy [s24], while an ordinary installer's customers usually have no named successor.",
+    "insight": "Appoint the backup when the contract is signed, not when the company fails. For installers that means a named adopting firm, a customer consent and a small document set held outside the installer."
+  },
+  "insight": {
+    "obvious": "Many installers have failed, systems break, and installers avoid other firms' work, so build a national repair service for orphans.",
+    "deeper": "That service exists and is growing fast. Otovo went from 2,766 work orders in August 2026 to 4,049 in October, partly through acquisitions, at about $760 each [s16][s30]. Two inverter makers now sell cover direct to owners [s13][s15]. The scarce thing is authority to take over, not a technician. Smaller contractors take orphans too, as a side line [s29].",
+    "overlooked": "The adder grows as the old contract is used up: it is highest when more than 75% of the credit payment is already gone [s3]. Yet an adopting vendor told the agency that no adder solves this case, because it would take on a delivery duty without contracts to fulfil it [s8]. The state is pricing a problem that is partly not about price.",
+    "timing": "The Illinois adder has only run since October 2025, and submissions rose from 1,206 to 2,837 between the March and July 2026 reports [s4][s5]. The existing pile will be worked through first by vendors already in the program. New value lies in contracts signed from now on.",
+    "contrarian": "Illinois registered only 95 newly stranded customers in 2025-26 and placed 43, while the adder drew 2,837 projects [s4]. We infer that adoption happens mostly as portfolio deals between companies, not home by home. A consumer rescue app would sit on the wrong side of that trade.",
+    "strategic": "Do not enter repair. Test a standby-successor agreement in Illinois: a named adopting vendor, customer consent to transfer and to monitoring access, and copies of the installation papers, all put in place while the installer is solvent. If aggregators, utilities or lenders will not pay for that, there is no separate business here."
+  },
+  "commercial": {
+    "whoPays": "First guess: Illinois aggregators, meaning vendors that hold credit contracts for many small installers. They already face the case where an installer disappears [s3]. Second: solar lenders. GoodLeap told CBS it now has a team for customers whose contractor is gone [s22], and a court let several finance partners hire new contractors [s23].",
+    "why": "An aggregator could keep or absorb portfolios that would otherwise be stuck. A lender protects repayment, although no source read measures how much non-payment comes from an absent installer.",
+    "how": "Untested price: $25 to $50 per system at signing, or a share of the adder on adoption. The ceiling is low. Assuming 10 kW, a 16% capacity factor and 15 years, one home yields about 200 credits, or roughly $600 to $2,400 at $3 to $12 each [s2]. On the 1,459 approved projects that is about $0.9 to $3.6 million in total, before anyone's costs.",
+    "firstCustomers": "The six vendors that had filed adder requests by March 2026 [s5], and the 27 firms registered to help stranded customers [s4]."
+  },
+  "validation": {
+    "exists": {
+      "answer": "Yes. The agency states it in a formal filing [s1], the guidebook sets the consent rule [s6], and an adopting vendor describes the same gap [s8].",
+      "confidence": "high"
+    },
+    "frequency": {
+      "answer": "Illinois: 546 stranded projects handled in 2024 [s9] and 2,837 submitted for the adder by July 2026 [s4]. The share blocked by a missing signature is not published.",
+      "confidence": "medium"
+    },
+    "pain": {
+      "answer": "High for the household. For companies it is uneven: the agency said few contracts had yet been terminated after payment, though it expects more [s9].",
+      "confidence": "medium"
+    },
+    "who": {
+      "answer": "Homeowners first, then adopting vendors, utilities that have prepaid for credits, and lenders.",
+      "confidence": "high"
+    },
+    "buyer": {
+      "answer": "Unproven. Aggregators and lenders have motive and budget, but no purchase of a standby arrangement was found.",
+      "confidence": "low"
+    },
+    "alternatives": {
+      "answer": "For repair, several priced services [s13][s15][s17]. For contracts: negotiated transfer, unbatching, a court order or termination [s6][s23].",
+      "confidence": "high"
+    },
+    "insufficiency": {
+      "answer": "Every contract route except a court order or termination needs someone at the old company to cooperate [s6].",
+      "confidence": "medium"
+    },
+    "barriers": {
+      "answer": "Low for software. A tested legal form and a panel of willing adopters would be the defence, and an incumbent aggregator could build both.",
+      "confidence": "low"
+    },
+    "buildable": {
+      "answer": "The register and records are easy with current tools. Whether the agreement survives default and bankruptcy is a legal question, not a technical one.",
+      "confidence": "medium"
+    },
+    "reach": {
+      "answer": "Good inside Illinois: the shortlist of vendors is public [s11]. Lenders would be slow enterprise sales.",
+      "confidence": "medium"
+    },
+    "size": {
+      "answer": "Small in Illinois alone, by our arithmetic. Other states' credit programs were not checked for the same consent rule.",
+      "confidence": "low"
+    },
+    "failure": {
+      "answer": "The state fixes the clause itself, the legal form fails, or aggregators decide their own template is enough.",
+      "confidence": "medium"
+    }
+  },
+  "risks": [
+    {
+      "risk": "A named-successor clause does not hold once the installer defaults or files for bankruptcy. The agency raised contract-law doubts about its own version [s1].",
+      "severity": "high",
+      "mitigation": "Get a written opinion from Illinois contract and bankruptcy counsel before building anything."
+    },
+    {
+      "risk": "The state solves it for free by adding a successor form to its standard contract.",
+      "severity": "high",
+      "mitigation": "Offer the wording to the agency early and earn from holding records and running adoptions, not from the form."
+    },
+    {
+      "risk": "Installers will not pay to plan for their own failure.",
+      "severity": "high",
+      "mitigation": "Sell to the party left holding the risk: the aggregator, utility or lender, who can require it."
+    },
+    {
+      "risk": "The named successor fails too, as Sunnova did after offering to rescue others [s18][s19].",
+      "severity": "medium",
+      "mitigation": "Name two successors, review them yearly and hold the records with a neutral party."
+    },
+    {
+      "risk": "Adoption passes on liability for poor workmanship [s26].",
+      "severity": "medium",
+      "mitigation": "Separate credit administration from repair in the agreement, and photograph the system before accepting it."
+    }
+  ],
+  "killCriteria": [
+    "Counsel advises that a pre-named successor clause would probably fail after default or in bankruptcy.",
+    "Illinois adds a named successor or an equivalent mechanism to its standard contract.",
+    "Fewer than 2 of the 6 vendors that filed adder requests say a missing signature or missing customer contract cost them projects in the past year.",
+    "No aggregator will pay $25 per new system to have a successor and records in place."
+  ],
+  "nextTests": [
+    "Interview the vendors that filed adder requests: how many projects did they decline, and was the reason consent, records, liability or price?",
+    "Request from the program administrator a count of stranded projects blocked for lack of the original vendor's agreement.",
+    "Pay for a short legal opinion on a three-party agreement that names the successor at signing.",
+    "Ask two solar lenders what they spent per system to finish or repair Freedom Forever jobs.",
+    "Check whether three other state credit programs also need the outgoing vendor's consent."
+  ],
+  "purchasingEvidence": [],
+  "openQuestions": [
+    "How much of the approved adder has actually been paid? The reports count approvals, not cash.",
+    "What share of the 2,837 submitted projects are SunPower or Sunnova portfolio moves?",
+    "Has any Illinois transfer been completed with a bankruptcy trustee signing for the old vendor, and what did it cost?",
+    "What are Enphase's US labour rates since 1 February 2026? The superseded version was read; the new file was not found in a readable form.",
+    "How was the widely repeated figure of 820,000 orphaned Californian systems produced? We found no published method and do not rely on it.",
+    "Do other states or countries block the handover in the same way? In Germany, EKD's administrator named data protection as an obstacle for unfinished projects [s25]."
+  ],
+  "coverage": {
+    "investigated": [
+      "Illinois Power Agency petition, 2026 long-term plan, rationale document, adder categories, guidebook, assignment steps and program reports",
+      "A comment letter from an adopting vendor",
+      "Connecticut Attorney General release and CBS Texas reporting",
+      "Trade press on the Freedom Forever, Sunnova and EKD insolvencies, and a KBRA rating notice",
+      "Otovo investor releases; Otovo, Enphase and SolarEdge plan pages; one installer's price form",
+      "Enphase labour reimbursement terms (October 2024 version)",
+      "One installers' mailing-list thread and trade interviews with service contractors"
+    ],
+    "unavailable": [
+      "Freedom Forever's docket: PacerMonitor showed only the first entries and Inforuptcy returned 403, so the court orders are cited through pv magazine",
+      "SolarEdge's January 2026 US warranty reimbursement PDF and its Power Care page on the main site (403)",
+      "NYSERDA's 2025 solar persistence study (403)",
+      "KBRA's full solar loan and lease comparison (subscription only)",
+      "Bloomberg's February 2025 article carrying the 820,000 figure (paywalled after the opening)",
+      "pv magazine's July 2026 article on Europe's orphans (only the opening was readable)",
+      "Business Wire's Sunnova release (403); Solar Builder's report was used instead",
+      "California's solar restitution fund: payments and balance were not established",
+      "Reddit (not attempted)",
+      "Not profiled: Omnidian, Palmetto Protect, GreenLancer, Solar Insure, SunSystem Technology, Carbon Solutions Group's fees and local rescue firms"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Verified Petition for Approval of the 2026 Long-Term Plan",
+      "publisher": "Illinois Power Agency",
+      "url": "https://ipa.illinois.gov/content/dam/soi/en/web/ipa/documents/20251020-ipa-verified-petition-for-2026-ltrrpp-approval.pdf",
+      "kind": "primary",
+      "publishedOn": "2025-10-20",
+      "accessedOn": "2026-12-29",
+      "observation": "The agency explains that transfers need the old vendor's approval, that a closed firm may have nobody to sign, and why it withdrew a proposal to reassign without that approval.",
+      "establishes": "The consent block, the failed policy fix and the agency's legal reasoning.",
+      "doesNotEstablish": "How many projects are blocked, or whether a pre-named successor would be valid.",
+      "confidence": "high",
+      "anchors": [
+        "Unilateral Assignment",
+        "Rest. 2d of Contracts",
+        "unidentified third party"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "Rationale Document: REC Price Adder for Stranded Customer Solar Projects",
+      "publisher": "Illinois Shines",
+      "url": "https://illinoisshines.com/wp-content/uploads/2025/09/REC-ADDER-Rationale-Doc-8.29.25.pdf",
+      "kind": "primary",
+      "publishedOn": "2025-08-29",
+      "accessedOn": "2026-12-29",
+      "observation": "Sets four adder levels for small systems and raises the first proposal by half after commenters said it was too low.",
+      "establishes": "The per-credit values, caps for large projects, and that the adder ignores system performance and repair cost.",
+      "doesNotEstablish": "That the amounts are enough to attract vendors.",
+      "confidence": "high",
+      "anchors": [
+        "$12.00",
+        "$3.00",
+        "by 50%",
+        "$40,000"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s3",
+      "title": "2026 Stranded Customer REC Adder Categories",
+      "publisher": "Illinois Shines",
+      "url": "https://illinoisshines.com/wp-content/uploads/2026/04/2026-Stranded-Customer-REC-Adder-Categories-Clean-Final-April-17-2026.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-04-17",
+      "accessedOn": "2026-12-29",
+      "observation": "Matches each way of being stranded to an adder level, rising as more of the credit payment has already gone to the old vendor.",
+      "establishes": "Which situations earn the low to very high levels, including installers vanishing under an aggregator.",
+      "doesNotEstablish": "How many projects fall in each category.",
+      "confidence": "high",
+      "anchors": [
+        "VERY HIGH",
+        "More than 75%",
+        "AV Assignment"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s4",
+      "title": "Illinois Shines 2025-26 End of Year Report",
+      "publisher": "Illinois Shines",
+      "url": "https://illinoisshines.com/wp-content/uploads/2026/07/Illinois-Shines-2025-2026-End-of-Year-Report-v260731.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-07-31",
+      "accessedOn": "2026-12-29",
+      "observation": "Counts newly registered stranded customers, those placed, helper firms, and adder projects submitted and approved.",
+      "establishes": "The gap between individual registrations and adder volume.",
+      "doesNotEstablish": "Money paid out, or who the adopted projects belonged to.",
+      "confidence": "high",
+      "anchors": [
+        "2,837",
+        "1,459",
+        "Newly registered stranded customers"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "2026 Q1 State of the Program Report",
+      "publisher": "Illinois Shines",
+      "url": "https://illinoisshines.com/wp-content/uploads/2026/03/2026-Q1-State-of-the-Program-Report-v260326.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-03-26",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports the number of adder requests, vendors and projects since launch.",
+      "establishes": "That adoption requests came from few vendors and in groups.",
+      "doesNotEstablish": "The size of each group.",
+      "confidence": "high",
+      "anchors": [
+        "1,206 projects",
+        "six different AVs"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s6",
+      "title": "Illinois Shines 2026-27 Program Guidebook",
+      "publisher": "Illinois Shines",
+      "url": "https://illinoisshines.com/wp-content/uploads/2026/04/Illinois-Shines-2026-27-Program-Guidebook.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-04",
+      "accessedOn": "2026-12-29",
+      "observation": "States that switches and assignments need the original vendor's cooperation, and sets narrow conditions for splitting a batch.",
+      "establishes": "The current consent rule and the unbatching exception.",
+      "doesNotEstablish": "How often cooperation is refused or impossible.",
+      "confidence": "high",
+      "anchors": [
+        "require the agreement and cooperation",
+        "unbatching",
+        "Relief for Abandoned Contracts"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "Assignment of Product Orders or Entire REC Contracts",
+      "publisher": "Illinois Shines",
+      "url": "https://illinoisshines.com/wp-content/uploads/2026/01/Assignment-of-Product-Order-or-Entire-REC-Contracts-v260127.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-01-27",
+      "accessedOn": "2026-12-29",
+      "observation": "Lists the assignment steps, the forms both vendors complete and the fees owed to the utility.",
+      "establishes": "That whole batches move, and what a first and a later assignment cost.",
+      "doesNotEstablish": "The legal cost of preparing one.",
+      "confidence": "high",
+      "anchors": [
+        "$1,500",
+        "$5,000",
+        "Acknowledgement"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s8",
+      "title": "Comments on the 2026 Draft Consumer Protection Documents",
+      "publisher": "Carbon Solutions Group",
+      "url": "https://illinoisshines.com/wp-content/uploads/2026/03/CSG-Stakeholder-Feedback-on-CP-Documents.pdf",
+      "kind": "practitioner",
+      "publishedOn": "2026-03-20",
+      "accessedOn": "2026-12-29",
+      "observation": "An adopting vendor says customer contracts may not follow the master contract, and proposes a new last-resort category with no delivery duty.",
+      "establishes": "First-hand description of the contract gap by a firm that does this work.",
+      "doesNotEstablish": "How often it happens. The firm would benefit from its own proposal, and the April 2026 final categories do not include it.",
+      "confidence": "medium",
+      "anchors": [
+        "Customer Contract Gap",
+        "Administrative Stewardship",
+        "anti-assignment"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s9",
+      "title": "2026 Long-Term Renewable Resources Procurement Plan (June 2026)",
+      "publisher": "Illinois Power Agency",
+      "url": "https://ipa.illinois.gov/content/dam/soi/en/web/ipa/documents/20260602-2026-modified-ipa-long-term-plan.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-06-01",
+      "accessedOn": "2026-12-29",
+      "observation": "Gives stranded project and complaint counts, launch date and funding of the adder, and says vendors often find this work unattractive.",
+      "establishes": "Scale in 2024, the fall in complaint share in 2025, and who funds the adder.",
+      "doesNotEstablish": "Counts outside the Illinois programs.",
+      "confidence": "high",
+      "anchors": [
+        "546 stranded customer projects",
+        "October 23, 2025",
+        "62%"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s10",
+      "title": "Approved Vendors and Designees Assisting Stranded Customers",
+      "publisher": "Illinois Shines",
+      "url": "https://illinoisshines.com/stranded-customer-resources-for-avs-designees/",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Answers vendor questions about the shortlist and the adder, including that repairs are not covered.",
+      "establishes": "That the program pays for taking a customer on, not for fixing the system.",
+      "doesNotEstablish": "Who pays for repairs in practice.",
+      "confidence": "high",
+      "anchors": [
+        "Stranded Customer REC Adder",
+        "required repairs"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s11",
+      "title": "Help for Stranded Customers",
+      "publisher": "Illinois Shines",
+      "url": "https://illinoisshines.com/stranded-customer-resources/",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Lists closed vendors and announces that Sangamon Solar agreed with outgoing vendors to take over certain projects.",
+      "establishes": "That adoptions happen by agreement between companies, and that a public shortlist exists.",
+      "doesNotEstablish": "The terms or price of that agreement.",
+      "confidence": "high",
+      "anchors": [
+        "Sangamon Solar",
+        "SunSpot Solar LLC",
+        "Freedom Forever Illinois"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s12",
+      "title": "Labor Reimbursement for Warranty Service, effective 1 October 2024",
+      "publisher": "Enphase Energy",
+      "url": "https://www.enphase.com/download/labor-reimbursement-warranty-service-usa-2024-10-01",
+      "kind": "primary",
+      "publishedOn": "2024-10-01",
+      "accessedOn": "2026-12-29",
+      "observation": "Sets the amounts an installer can claim for replacing failed Enphase parts under warranty and the time limit.",
+      "establishes": "A maker's published labour contribution up to January 2026.",
+      "doesNotEstablish": "The rates in force since February 2026, or whether they cover an installer's cost.",
+      "confidence": "high",
+      "anchors": [
+        "$200 for each truck roll",
+        "first two (2) years"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s13",
+      "title": "Enphase Care service plan",
+      "publisher": "Enphase Energy",
+      "url": "https://enphase.com/store/services/enphase-care",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Plan page with annual price, a fee for faults that predate enrolment, and exclusions.",
+      "establishes": "A maker sells service direct to owners, at what price, and what it leaves out.",
+      "doesNotEstablish": "Claim refusals or quality of service.",
+      "confidence": "high",
+      "anchors": [
+        "$499/year",
+        "$399 truck-roll fee",
+        "racking, roof"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s14",
+      "title": "Enphase Energy Advances AI-Powered Customer Support and Expands Enphase Care",
+      "publisher": "Enphase Energy via Finviz",
+      "url": "https://finviz.com/news/434146/enphase-energy-advances-ai-powered-customer-support-and-expands-enphase-care",
+      "kind": "primary",
+      "publishedOn": "2026-12-16",
+      "accessedOn": "2026-12-29",
+      "observation": "Company release giving US enrolments in its homeowner service plan.",
+      "establishes": "Homeowners are paying for maker-run service.",
+      "doesNotEstablish": "How many enrolled because their installer closed.",
+      "confidence": "medium",
+      "anchors": [
+        "11,500 enrollments",
+        "all 50 U.S. states"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s15",
+      "title": "SolarEdge Plans and Services",
+      "publisher": "SolarEdge",
+      "url": "https://homeowners.solaredge.com/plans-and-services/",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Compares three homeowner plans with yearly prices.",
+      "establishes": "Published prices for maker-run monitoring and labour cover.",
+      "doesNotEstablish": "Uptake or response times.",
+      "confidence": "high",
+      "anchors": [
+        "$229",
+        "$129",
+        "Power Care Premium"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s16",
+      "title": "Otovo Q3 2026 results",
+      "publisher": "Otovo ASA via Inderes",
+      "url": "https://www.inderes.dk/en/releases/otovo-q3-2026-results-field-services-revenue-up-70percent-and-adjusted-ebitda-positive-from-september",
+      "kind": "primary",
+      "publishedOn": "2026-11-12",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports field-service revenue, October work orders, average ticket and estimated margin, with a large 2027 target.",
+      "establishes": "That service at scale is reported to carry a positive gross margin.",
+      "doesNotEstablish": "Profit on orphaned solar homes alone; figures include other work, and the quarter still showed an adjusted loss.",
+      "confidence": "medium",
+      "anchors": [
+        "4,049 service work orders",
+        "USD 760",
+        "52%",
+        "USD -3.2 million"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s17",
+      "title": "Otovo Care membership plans",
+      "publisher": "Otovo",
+      "url": "https://www.otovo.com/otovo-care",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Lists three monthly tiers for supported systems regardless of who installed them.",
+      "establishes": "Prices and that repairs are billed on top.",
+      "doesNotEstablish": "Coverage by area.",
+      "confidence": "high",
+      "anchors": [
+        "$9",
+        "$29",
+        "$49",
+        "whoever originally installed"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s18",
+      "title": "Ex-Sunnova CEO leads new solar service and maintenance brand Otovo",
+      "publisher": "Solar Power World",
+      "url": "https://www.solarpowerworldonline.com/2025/12/ex-sunnova-ceo-leads-new-solar-service-and-maintenance-brand-otovo/",
+      "kind": "press",
+      "publishedOn": "2025-12-05",
+      "accessedOn": "2026-12-29",
+      "observation": "Links Sunnova's June 2025 bankruptcy, customer trouble finding support and the founder's new service company.",
+      "establishes": "The bankruptcy date and that former customers struggled for support.",
+      "doesNotEstablish": "Why Sunnova's own repair service did not prevent this.",
+      "confidence": "medium",
+      "anchors": [
+        "John Berger",
+        "45,000 homeowners",
+        "SunStrong acquired"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s19",
+      "title": "Sunnova Repair Services launches for any out-of-warranty system",
+      "publisher": "Solar Builder",
+      "url": "https://solarbuildermag.com/news/sunnova-repair-services-launches-to-service-any-out-of-warranty-home-solar-and-storage-system/",
+      "kind": "press",
+      "publishedOn": "2022-02-23",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports the launch of repairs for systems Sunnova had not installed.",
+      "establishes": "An earlier large attempt at orphan repair.",
+      "doesNotEstablish": "Its price, volume or results.",
+      "confidence": "high",
+      "anchors": [
+        "February 23, 2022",
+        "not the original installer"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s20",
+      "title": "Can AI fix solar's service problem? John Berger is betting on it",
+      "publisher": "Solar Builder",
+      "url": "https://solarbuildermag.com/?p=56568",
+      "kind": "press",
+      "publishedOn": "2025-10-09",
+      "accessedOn": "2026-12-29",
+      "observation": "Sunnova's founder discusses how service was run and priced there, and his new model.",
+      "establishes": "A first-hand admission that service was underpriced.",
+      "doesNotEstablish": "Audited service costs; the speaker is promoting a new company.",
+      "confidence": "medium",
+      "anchors": [
+        "500 trucks",
+        "$4 million in seed"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s21",
+      "title": "Attorney General Tong Announces New Developments to Hold Solar Industry Accountable",
+      "publisher": "Connecticut Attorney General",
+      "url": "https://portal.ct.gov/ag/press-releases/2026-press-releases/attorney-general-tong-announces-new-developments-to-hold-solar-industry-accountable",
+      "kind": "primary",
+      "publishedOn": "2026-03-17",
+      "accessedOn": "2026-12-29",
+      "observation": "Opens an investigation into SunStrong and settles with another servicer that struggled after buying a portfolio.",
+      "establishes": "Complaint numbers and subjects after two contract takeovers.",
+      "doesNotEstablish": "That the allegations against SunStrong are proven.",
+      "confidence": "high",
+      "anchors": [
+        "65 consumer complaints",
+        "$100,000",
+        "$10 monthly fee"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s22",
+      "title": "Solar bust: Bankruptcies leave some solar customers with broken panels",
+      "publisher": "CBS News Texas",
+      "url": "https://www.cbsnews.com/texas/news/bankruptcies-leave-some-solar-customers-with-broken-panels/",
+      "kind": "press",
+      "publishedOn": "2026-07-07",
+      "accessedOn": "2026-12-29",
+      "observation": "Follows Texas owners with failed panels, their loans and quotes, and includes a lender's response.",
+      "establishes": "First-hand cases, one repair quote, one paid service plan and GoodLeap's team.",
+      "doesNotEstablish": "How common the cases are.",
+      "confidence": "medium",
+      "anchors": [
+        "$700",
+        "$300 a year",
+        "TriSmart"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s23",
+      "title": "Freedom Forever bankruptcy converted to Chapter 7 liquidation",
+      "publisher": "pv magazine USA",
+      "url": "https://pv-magazine-usa.com/2026/09/09/freedom-forever-bankruptcy-converted-to-chapter-7-liquidation-key-dates-set/",
+      "kind": "press",
+      "publishedOn": "2026-09-09",
+      "accessedOn": "2026-12-29",
+      "observation": "Describes the conversion, the trustee and court permission for finance partners to complete unfinished systems.",
+      "establishes": "That financed, unfinished jobs got a court-approved route.",
+      "doesNotEstablish": "Any route for finished systems with warranty claims beyond filing a claim. The order itself was not read.",
+      "confidence": "medium",
+      "anchors": [
+        "Aug. 7, 2026",
+        "Alfred T. Giuliano",
+        "EverBright"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s24",
+      "title": "KBRA Places 28 Sunnova Solar Loan ABS Ratings on Watch Developing",
+      "publisher": "KBRA",
+      "url": "https://www.kbra.com/publications/btTsVVrG",
+      "kind": "analysis",
+      "publishedOn": "2026-01-15",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports loss rates before and after servicing moved to SunStrong and how much came from an accounting change.",
+      "establishes": "Measured disruption around a servicing transfer.",
+      "doesNotEstablish": "That missing repairs caused borrowers to stop paying.",
+      "confidence": "high",
+      "anchors": [
+        "11.7%",
+        "4.6%",
+        "710 bps"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s25",
+      "title": "German solar installer EKD to cease operations after insolvency",
+      "publisher": "pv magazine",
+      "url": "https://pv-magazine.com/2026/12/02/german-solar-installer-ekd-to-cease-operations-after-insolvency",
+      "kind": "press",
+      "publishedOn": "2026-12-02",
+      "accessedOn": "2026-12-29",
+      "observation": "The administrator is negotiating a sale of service contracts and cites data protection as an obstacle for unfinished projects.",
+      "establishes": "That handover problems, and buyers for contract sets, also exist in Germany.",
+      "doesNotEstablish": "That the sale closed, or its price.",
+      "confidence": "medium",
+      "anchors": [
+        "45,000",
+        "Data protection"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s26",
+      "title": "An overview of solar O&M plans and providers",
+      "publisher": "EnergySage",
+      "url": "https://www.energysage.com/solar/solar-om-plans-and-providers/",
+      "kind": "practitioner",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A marketplace manager says many installers refuse other firms' systems because responsibility passes to them; one installer says orphan customers are billed.",
+      "establishes": "The liability reason for refusal, from people in the trade.",
+      "doesNotEstablish": "A legal rule that liability passes, or a refusal rate.",
+      "confidence": "medium",
+      "anchors": [
+        "Erik Holvik",
+        "too big a liability"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s27",
+      "title": "SVE Diagnostic Request Form",
+      "publisher": "SVE",
+      "url": "https://form.jotform.com/260827089685169",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "An installer's public form with visit fee, hourly rates and a warning about first visits.",
+      "establishes": "One real price for a diagnostic visit.",
+      "doesNotEstablish": "Typical prices elsewhere.",
+      "confidence": "medium",
+      "anchors": [
+        "$300 Mobilization Fee",
+        "$150/hr"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s28",
+      "title": "SunPower Warranty and Monitoring thread",
+      "publisher": "RE-wrenches mailing list",
+      "url": "https://www.mail-archive.com/re-wrenches@lists.re-wrenches.org/msg33839.html",
+      "kind": "practitioner",
+      "publishedOn": "2024-11-14",
+      "accessedOn": "2026-12-29",
+      "observation": "Installers compare conflicting answers from Enphase about which SunPower equipment it would support after the bankruptcy.",
+      "establishes": "That service firms could not get a stable answer on warranty support.",
+      "doesNotEstablish": "Current policy; the thread is two years old.",
+      "confidence": "medium",
+      "anchors": [
+        "Dave Tedeyan",
+        "arc fault"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s29",
+      "title": "Solar contractors service arrays after original installers shutter",
+      "publisher": "Solar Power World",
+      "url": "https://www.solarpowerworldonline.com/2026/07/solar-contractors-service-arrays-after-original-installers-shutter/",
+      "kind": "press",
+      "publishedOn": "2026-07-21",
+      "accessedOn": "2026-12-29",
+      "observation": "Two contractors describe taking on orphaned systems and what it is worth to them.",
+      "establishes": "That some installers do this work and treat it as a small side line.",
+      "doesNotEstablish": "Margins or volumes.",
+      "confidence": "medium",
+      "anchors": [
+        "Atma Energy",
+        "Green Power Energy"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s30",
+      "title": "October 2026 Operational Update",
+      "publisher": "Otovo ASA via Inderes",
+      "url": "https://www.inderes.dk/en/releases/otovo-october-2026-operational-update",
+      "kind": "primary",
+      "publishedOn": "2026-11-02",
+      "accessedOn": "2026-12-29",
+      "observation": "Monthly work orders, average revenue and margin for August to October, with notes on acquisitions.",
+      "establishes": "The growth path and that part of it was bought.",
+      "doesNotEstablish": "Audited results; the figures are preliminary.",
+      "confidence": "medium",
+      "anchors": [
+        "2,766",
+        "3,137",
+        "PV Hawaii"
+      ],
+      "problemEvidence": false
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-12-29",
+      "entry": "First published. Began as orphaned-system repair; narrowed to contract handover after finding that repair is already sold at published prices and that Illinois had tried and dropped a legal fix."
+    }
+  ]
+}

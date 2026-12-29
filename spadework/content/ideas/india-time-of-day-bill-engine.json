@@ -1,0 +1,247 @@
+{
+  "slug": "india-time-of-day-bill-engine",
+  "title": "An open rulebook that works out an Indian home's time-of-day electricity bill, and shows where the rules do not say how",
+  "oneLine": "India plans to charge homes different prices at different hours. Homes are already billed in rising price steps, and the two systems do not combine in one obvious way. Write each state's rules as tested code, run every reasonable reading, and show the gap in rupees.",
+  "field": "Energy and climate",
+  "horizon": "now",
+  "horizonReason": "Kerala and Maharashtra already apply time-of-day prices to some homes [s3][s4]. The revised national draft gives other states until 1 April 2029 for homes and 1 April 2028 for users above 10 kW [s1]. The tariff papers and a public set of 15-minute home readings exist today [s3][s6].",
+  "kind": "project",
+  "whatChanged": "In November 2026 the power ministry published a revised draft of its consumer rules. It would extend time-of-day prices to all consumers except farms by 1 April 2029, applied to the energy charge of the normal tariff [s1]. In December 2026 the think tank CSEP tested such tariffs on real meter data from one Rajasthan utility and found that homes would on average pay more unless base prices are reset, because homes use little power in the solar hours [s2]. Maharashtra's main utility says smart-meter users can already see their use every 15 minutes [s4].",
+  "crowded": "The crowded version is a phone app that photographs a bill and gives saving tips, or a calculator for one utility. At least one careful open calculator exists for Kerala [s9]. Another common version, moving appliances to cheap hours, depends on getting the price right first.",
+  "angle": "Treat the unclear rule as the product. After Maharashtra's March 2026 order, an industry energy expert complained that the regulator had not said how hourly pricing fits with price steps based on monthly use [s5]. The utility quotes a flat discount of up to 85 paise a unit [s4], while Kerala uses percentages and only above 250 units a month, where one rate covers all units [s3]. The national draft says only that the time-of-day price applies to the energy charge [s1]. An engine that computes each defensible reading side by side would give regulators, consumer groups and households a number to argue about.",
+  "hardPart": "The rules, not the arithmetic. Kerala's own table shows why: up to 250 units each step has its own price, but above 250 one price applies to everything [s3]. By our arithmetic from that table, the energy charge jumps from about Rs 1,433 at 250 units to about Rs 1,694 at 251, before any hourly adjustment. Orders also change mid-year, get reviewed and get replaced, so every rule needs a start date, an end date and a link to its page. Getting hourly readings out of utility apps is a second obstacle; we did not find a documented export.",
+  "firstBuild": {
+    "what": "Build a small Python library with three rule files: Kerala homes from the 2025-27 circular [s3], a flat-rebate version based on Maharashtra's published discount [s4], and the national draft applied as a percentage to a stepped tariff in at least two different ways [s1]. Start from the open tariff-core library, which already handles stepped prices, time-of-use prices and interval readings, and add what India needs [s8]. Run all of them over Prayas's 15-minute readings from 115 homes [s6]. Publish one table: for each home, the bill under each reading and the largest gap.",
+    "effort": "Estimate: three to four weeks for one experienced developer, about half of it reading tariff orders.",
+    "needs": [
+      "Python and the MIT-licensed tariff-core library [s8]",
+      "The Kerala tariff circular as a PDF [s3]",
+      "The Prayas eMARC 15-minute dataset, linked from its project page [s6]",
+      "Ten real bills, shared with consent and with names removed",
+      "No special hardware"
+    ],
+    "doneWhen": "The Kerala module matches the energy charge on ten real bills to within one rupee, including at least two above 250 units, and the table shows the smallest, middle and largest rupee gap between readings of the draft rule across the 115 homes."
+  },
+  "whoCares": "Homes near a price step, tenants and families who are out all day and use power in the evening. CSEP notes that poorer homes have few of the evening loads that push bills up, so far, so the harm may land more on the middle [s2]. Consumer groups that speak at tariff hearings, state regulators, rooftop-solar installers and home-battery sellers would all use the same engine.",
+  "whoPays": "We found nobody paying for this. Households should not have to pay to learn whether a bill is right. Possible payers are solar and battery sellers who need honest savings figures, companies with many small meters, and foundations that fund consumer groups; each is a guess to test. Treat it as a public project first.",
+  "alreadyThere": [
+    {
+      "name": "OpenEI Utility Rate Database",
+      "note": "The large open tariff database, with bulk download. It describes itself as covering US utilities plus Belize and Mexico [s7]. We downloaded its international file on 29 December 2026 and found no record marked as India."
+    },
+    {
+      "name": "tariff-core (cabberley)",
+      "note": "An MIT-licensed Python library for tariff plans and bills from interval data [s8]. Its plan format names Australian, US and UK sources, not India. It had no stars when we looked, so treat it as young code. Best starting point we found."
+    },
+    {
+      "name": "kseb-bill-calculator",
+      "note": "An open calculator for Kerala with separate tables for stepped, single-rate and time-of-day prices [s9]. Useful to check answers against. It covers one utility."
+    },
+    {
+      "name": "CSEP time-of-day study",
+      "note": "Covers one utility from the regulator's side, using real meter data [s2]. It asks whether the utility breaks even, not whether one family's bill is right. We did not find its code or data published."
+    }
+  ],
+  "kills": [
+    "The final national rule, or each state, sets one clear calculation method with worked examples. The bill checker would still have a use, but the unusual part would be gone.",
+    "Utilities publish tariffs in a machine-readable form themselves.",
+    "The gap between readings turns out to be a few rupees a month for nearly every home. The first build tests this directly.",
+    "States drop or keep postponing hourly prices for homes. The revised draft gives time until 2029 [s1]."
+  ],
+  "watch": [
+    "The final text of the 2026 consumer rights amendment: the version we read is an undated draft notification [s1].",
+    "Any clarification from Maharashtra's regulator on price steps and hourly discounts [s5].",
+    "Whether Kerala lowers the 250-unit limit [s3].",
+    "Whether utilities add a download button to their smart-meter apps."
+  ],
+  "skills": [
+    "Reading regulations closely",
+    "Python and testing",
+    "Time-series data",
+    "Clear explanation for non-experts"
+  ],
+  "difficulty": "weeks",
+  "confidence": {
+    "level": "medium",
+    "reason": "The rules and dates come from official papers [s1][s3]. The claim that the method is unclear in Maharashtra rests on one expert quoted in a newspaper [s5], and we could not open the March 2026 order to test it."
+  },
+  "notChecked": [
+    "The Maharashtra regulator's order of March 2026. We found only the June 2025 version, which a court later set aside, so we took no rates from it.",
+    "Whether the draft national rules have since been notified. We found no sign of it.",
+    "The National Electricity Data Sharing Framework of October 2026: we saw a press report only and did not read the framework.",
+    "The Prayas dataset file itself; its host refused our automated request. We read the project page that describes it.",
+    "Commercial bill-checking services for Indian companies.",
+    "Time-of-day rules for homes in states other than Kerala and Maharashtra."
+  ],
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-05-31",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Electricity (Rights of Consumers) Amendment Rules, 2026: revised draft notification and explanatory note",
+      "publisher": "Ministry of Power, Government of India",
+      "url": "https://www.powermin.gov.in/static/uploads/2026/11/91cbea9d2d77a3f233f8cfce17c3329a.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-11",
+      "accessedOn": "2026-12-29",
+      "observation": "The draft would require time-of-day tariffs by 1 April 2028 above ten kilowatts and by 1 April 2029 for all others except farm users. It says the tariff applies to the energy charge. It also asks states for a demand-response framework.",
+      "establishes": "The planned dates and the exact words that leave the calculation open.",
+      "doesNotEstablish": "That the rules are in force; the notification number and day are blank.",
+      "confidence": "high",
+      "anchors": [
+        "1st April, 2029",
+        "1st April, 2028",
+        "energy charge component"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "Changing Today's (Average) Electricity Prices to More Dynamic Time-of-Day Tariffs",
+      "publisher": "Centre for Social and Economic Progress (CSEP)",
+      "url": "https://csep.org/wp-content/uploads/2026/12/Key-Insights-ToD-Tariff-Framework.pdf",
+      "kind": "analysis",
+      "publishedOn": "2026-12",
+      "accessedOn": "2026-12-29",
+      "observation": "Slides based on meter data from the Jaipur utility, including half-hourly readings from 65,067 homes. Households on average would pay more under time-of-day prices because their use does not match solar hours. The authors propose resetting base tariffs.",
+      "establishes": "That hourly pricing shifts bills between groups, using real Indian meter data.",
+      "doesNotEstablish": "The effect in other states or on any single home.",
+      "confidence": "high",
+      "anchors": [
+        "65,067",
+        "Households would pay more",
+        "JVVNL"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s3",
+      "title": "Tariff Revision Circular 2025-2027",
+      "publisher": "Kerala State Electricity Board",
+      "url": "https://kseb.in/uploads/Downloadtemsuppy/Tariff%20Revision%20Circular%202025-2027-17429697391004759589.pdf",
+      "kind": "primary",
+      "publishedOn": "2025-03",
+      "accessedOn": "2026-12-29",
+      "observation": "Homes above 250 units a month get 10% off the energy charge from 6 am to 6 pm and pay 25% more at peak. Up to 250 units the tariff is stepped; above that one rate applies to all units.",
+      "establishes": "A live Indian example of hourly prices for homes and the rate table needed to code it.",
+      "doesNotEstablish": "How often bills are wrong, or whether later orders changed these rates.",
+      "confidence": "high",
+      "anchors": [
+        "above 250 units",
+        "10% reduction",
+        "Non-telescopic"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s4",
+      "title": "MSEDCL clarifies smart meter fears: no prepaid system, transparent billing and 15-minute usage tracking",
+      "publisher": "The Free Press Journal",
+      "url": "https://www.freepressjournal.in/amp/mumbai/msedcl-clarifies-smart-meter-fears-no-prepaid-system-transparent-billing-and-15-minute-usage-tracking",
+      "kind": "press",
+      "publishedOn": "2026-06-17",
+      "accessedOn": "2026-12-29",
+      "observation": "The Maharashtra utility says users can view consumption every 15 minutes and that homes get up to 85 paise a unit off between 9 am and 5 pm. It was answering public worry about higher bills.",
+      "establishes": "That hourly discounts for homes are live in Maharashtra and that people distrust the new bills.",
+      "doesNotEstablish": "That readings can be downloaded, or that any bill was wrong.",
+      "confidence": "medium",
+      "anchors": [
+        "85 paise per unit",
+        "every 15 minutes",
+        "350,000"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "MERC's final review order gives relief to household consumers, farmers",
+      "publisher": "The Hitavada",
+      "url": "https://www.thehitavada.com/Encyc/2026/3/28/mercs-final-review-order-gives-relief-to-household-consumers-farmers-power-experts-call-it-old-wine-in-a-new-b.html",
+      "kind": "press",
+      "publishedOn": "2026-03-28",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports the March 2026 tariff order. A critic quoted in it says the regulator made hourly prices apply to homes without giving a method for combining them with stepped rates.",
+      "establishes": "That a practitioner sees the calculation as undefined.",
+      "doesNotEstablish": "That the order is in fact silent; we could not open it.",
+      "confidence": "medium",
+      "anchors": [
+        "slab rates",
+        "MERC has not spelled out"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "About eMARC",
+      "publisher": "Prayas (Energy Group)",
+      "url": "https://prayaspune.org/peg/about-emarc",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Describes minute-wise monitoring of 115 homes in Maharashtra and Uttar Pradesh from January 2018 to June 2020. Load averaged over 15 minutes has been published for all of them.",
+      "establishes": "A public Indian home dataset at the time step the build needs.",
+      "doesNotEstablish": "That these homes represent India today; the data is over six years old.",
+      "confidence": "high",
+      "anchors": [
+        "115",
+        "15 minutes",
+        "Harvard Dataverse"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s7",
+      "title": "Utility Rate Database",
+      "publisher": "OpenEI, National Laboratory of the Rockies",
+      "url": "https://openei.org/wiki/Utility_Rate_Database",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The database covers over 3,700 US utilities and says rates for Belize and Mexico were added. Files can be downloaded in bulk.",
+      "establishes": "That the main open tariff database does not claim Indian coverage.",
+      "doesNotEstablish": "That no other Indian tariff database exists.",
+      "confidence": "high",
+      "anchors": [
+        "Belize and Mexico",
+        "3,700"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s8",
+      "title": "tariff-core repository",
+      "publisher": "cabberley on GitHub",
+      "url": "https://github.com/cabberley/tariff-core",
+      "kind": "practitioner",
+      "publishedOn": "2026-10",
+      "accessedOn": "2026-12-29",
+      "observation": "A pure Python library, MIT licensed, that checks tariff plans and calculates bills from interval readings. It showed 47 commits and no stars.",
+      "establishes": "That a reusable engine exists and need not be written from scratch.",
+      "doesNotEstablish": "Its correctness, or that it can express Indian rules without changes.",
+      "confidence": "medium",
+      "anchors": [
+        "interval usage data",
+        "MIT license"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s9",
+      "title": "kseb-bill-calculator repository",
+      "publisher": "anwarbio on GitHub",
+      "url": "https://github.com/anwarbio/kseb-bill-calculator",
+      "kind": "practitioner",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A web calculator for Kerala bills with rate files for stepped, single-rate and time-of-day home tariffs. It showed 167 commits.",
+      "establishes": "That one-utility calculators already exist.",
+      "doesNotEstablish": "Its accuracy; we did not test it.",
+      "confidence": "medium",
+      "anchors": [
+        "tariff_tod.csv",
+        "tariff_domestic_telescopic.csv"
+      ],
+      "problemEvidence": false
+    }
+  ]
+}

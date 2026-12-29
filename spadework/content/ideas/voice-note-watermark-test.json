@@ -1,0 +1,199 @@
+{
+  "slug": "voice-note-watermark-test",
+  "title": "Does the hidden mark in an AI voice survive a WhatsApp voice note?",
+  "oneLine": "Hidden marks are meant to show that a voice was made by AI. In India a fake voice can arrive as a forwarded voice note, squeezed and re-squeezed on the way. Send marked clips through real apps and publish what is still readable at the other end.",
+  "field": "Real or fake media",
+  "horizon": "now",
+  "horizonReason": "The marking software is free, the rules already apply, and the test needs only phones and a laptop.",
+  "kind": "project",
+  "whatChanged": "Since February 2026 India's IT rules ask services that make synthetic media to embed permanent metadata or other technical markers where feasible, and bar platforms from allowing those marks to be removed [s1]. Free tools can now hide such a mark in speech: Meta's AudioSeal has an MIT licence and gained streaming support in December 2025 [s2]. Meanwhile I4C, India's cybercrime centre, has named AI voice cloning as a major fraud method [s3].",
+  "crowded": "The crowded version is a deepfake detector that gives a verdict on any clip. Testing pictures is filling up too: two small published tests already found that WhatsApp removes signed provenance data from an image sent as a photo, while the same file sent as a document arrived untouched [s4][s5].",
+  "angle": "Test sound, and test the real journey. Laboratory benchmarks already show the risk: AudioMarkBench found that the Opus codec could remove marks while keeping good audio quality [s6]. But such benchmarks run a codec on a computer [s6][s7]. We found nobody sending marked speech through the apps themselves: recorded as a voice note, forwarded twice, shared to a group, played aloud and recorded again. The result is a small public table, per app and per route, that says what a family member's phone could still have checked.",
+  "hardPart": "Apps change without notice, so each result needs an app version, phone and date, and has to be easy to repeat. An app may not let you send a file as a true voice note, so a second phone may have to play the clip aloud, which adds room noise. The claim must also stay narrow: a missing mark never proves a voice is real, because a scammer can use a tool that adds none. Published results should not turn into a guide to removing marks.",
+  "firstBuild": {
+    "what": "Make 60 short clips with consenting speakers' voices or an openly licensed synthetic voice, half in Hindi and half in English, half men and half women. Mark them with AudioSeal [s2] and one other open tool, and keep an unmarked copy of each. Send them between two phones by three routes: as a file, as a forwarded file, and played into a voice note. Run the detector on what arrives and report marks found, marks lost and false alarms.",
+    "effort": "Estimate: two weekends for WhatsApp; two to three weeks to add other apps and write it up.",
+    "needs": [
+      "Two phones with separate WhatsApp accounts",
+      "A laptop with Python; AudioSeal is free under an MIT licence [s2]",
+      "Speakers who agree in writing, or an openly licensed synthetic voice",
+      "A quiet room for the played-aloud route"
+    ],
+    "doneWhen": "A public table gives marks found, marks lost and false alarms for 60 clips on each of three routes, with app version and date, and a second person repeats one route and gets a similar result."
+  },
+  "whoCares": "Families who get urgent voice messages, banks and police units that receive clips as evidence, and rule-makers who need to know whether a required mark can do its job. In November 2026 a Kolkata florist reportedly lost Rs 1.2 lakh after hearing the cloned voice of someone they knew [s3].",
+  "whoPays": "We found nobody paying for this. Possible funders are digital-rights groups, fact-checkers or voice-AI companies that must show their marks work, but that is a guess. Treat it as public research first.",
+  "alreadyThere": [
+    {
+      "name": "AudioMarkBench",
+      "note": "An academic benchmark of audio marks under twelve common edits, including MP3 and Opus [s6]. It runs the edits in software, not through apps."
+    },
+    {
+      "name": "VoxWatermark",
+      "note": "A larger 2026 benchmark that also includes Opus and EnCodec to imitate transmission [s7]."
+    },
+    {
+      "name": "WhatsApp image tests",
+      "note": "Small company tests of pictures, not sound [s4][s5]. Both companies sell related tools."
+    }
+  ],
+  "kills": [
+    "Marks survive every route, or none, so one short post settles it.",
+    "WhatsApp or a university publishes the same test for voice notes first.",
+    "Common scam tools add no mark at all, so survival makes no practical difference.",
+    "App rules or changes make repeatable sending impractical."
+  ],
+  "watch": [
+    "Whether India finalises further labelling rules drafted in 2026",
+    "New AudioSeal releases or marks built to survive voice codecs",
+    "WhatsApp showing an AI label on voice messages"
+  ],
+  "skills": [
+    "Audio processing in Python",
+    "Careful experiment design",
+    "Basic statistics",
+    "Consent and privacy practice"
+  ],
+  "difficulty": "weekend",
+  "confidence": {
+    "level": "medium",
+    "reason": "The rule, the software and the laboratory weakness are well sourced. That nobody has run the real-app voice test rests on a few searches, and we have not run it ourselves."
+  },
+  "notChecked": [
+    "We did not run any clip through any app.",
+    "The official Gazette text of the rules was not opened; we relied on a law firm's summary.",
+    "No official count of voice-cloning fraud was found.",
+    "We did not check whether WhatsApp's terms limit this kind of testing.",
+    "We did not confirm which codec settings WhatsApp uses today."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Deepfakes, disclosure and due diligence: unpacking India's SGI amendments",
+      "publisher": "Nishith Desai Associates",
+      "url": "https://www.nishithdesai.com/research-and-articles/hotline/technology-law-analysis/deepfakes-disclosure-and-due-diligence-unpacking-indias-sgi-amendments-15532",
+      "kind": "analysis",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-30",
+      "observation": "A law firm explains that intermediaries must embed permanent metadata or other markers where technically feasible and may not enable their removal.",
+      "establishes": "What the 2026 rules ask for, as read by a law firm.",
+      "doesNotEstablish": "How regulators will enforce it, or whether anyone complies.",
+      "confidence": "high",
+      "anchors": [
+        "permanent metadata",
+        "technically feasible"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "AudioSeal: Efficient Localized Audio Watermarking",
+      "publisher": "Meta (facebookresearch)",
+      "url": "https://github.com/facebookresearch/audioseal",
+      "kind": "primary",
+      "publishedOn": "2025-12-12",
+      "accessedOn": "2026-12-30",
+      "observation": "The repository offers a generator that hides a mark in speech and a detector that finds it, with version 0.2 adding streaming.",
+      "establishes": "A free, usable marking tool exists.",
+      "doesNotEstablish": "How well it survives messaging apps.",
+      "confidence": "high",
+      "anchors": [
+        "AudioSeal 0.2 is out",
+        "full MIT license"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "How AI-cloned voices, fake police calls are fueling online fraud",
+      "publisher": "NewsBytes",
+      "url": "https://www.newsbytesapp.com/news/science/cloned-voices-fake-cops-how-scammers-used-ai-to-target-indians/story",
+      "kind": "press",
+      "publishedOn": "2026-12-24",
+      "accessedOn": "2026-12-30",
+      "observation": "A news report describes a cloned-voice loss in Kolkata and says I4C has flagged voice cloning as a major method.",
+      "establishes": "Voice cloning is a recognised fraud method in India.",
+      "doesNotEstablish": "How common it is; no count for voice cloning is given.",
+      "confidence": "medium",
+      "anchors": [
+        "florist from Kolkata",
+        "AI voice cloning"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s4",
+      "title": "We sent an AI image via WhatsApp",
+      "publisher": "MarkMyAI",
+      "url": "https://www.markmyai.com/blog/we-sent-an-ai-image-via-whatsapp",
+      "kind": "vendor",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-30",
+      "observation": "A company sent one signed AI image through WhatsApp and found the signature, EXIF and XMP data gone.",
+      "establishes": "One example of image provenance being lost.",
+      "doesNotEstablish": "Anything about sound, or how often it happens.",
+      "confidence": "low",
+      "anchors": [
+        "C2PA manifest: stripped",
+        "iPhone 15"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "Does WhatsApp remove EXIF data?",
+      "publisher": "Watermark Audit",
+      "url": "https://watermarkaudit.com/blog/does-whatsapp-remove-exif-data",
+      "kind": "vendor",
+      "publishedOn": "2026-10-27",
+      "accessedOn": "2026-12-30",
+      "observation": "A company's August 2026 test found that an image lost its credential as a photo and kept it as a document.",
+      "establishes": "The route chosen when sending can decide what survives.",
+      "doesNotEstablish": "Behaviour for voice notes or other app versions.",
+      "confidence": "low",
+      "anchors": [
+        "13 August 2026",
+        "byte-for-byte identical"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "AudioMarkBench: Benchmarking Robustness of Audio Watermarking",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2406.06979",
+      "kind": "academic",
+      "publishedOn": "2024-06-11",
+      "accessedOn": "2026-12-30",
+      "observation": "The benchmark applies twelve common edits, including Opus, and finds some, Opus among them, can remove marks while keeping quality.",
+      "establishes": "Laboratory compression can defeat audio marks.",
+      "doesNotEstablish": "What happens inside a real messaging app.",
+      "confidence": "high",
+      "anchors": [
+        "Opus achieve very high FNRs",
+        "twelve common audio editing operations"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "VoxWatermark: A Large-Scale Benchmark for Audio Watermark Detection under Perturbations",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2606.15187",
+      "kind": "academic",
+      "publishedOn": "2026-06",
+      "accessedOn": "2026-12-30",
+      "observation": "A larger benchmark adds noise, echo and codecs such as Opus and EnCodec to marked speech.",
+      "establishes": "Researchers now simulate transmission when testing marks.",
+      "doesNotEstablish": "Results from real apps.",
+      "confidence": "high",
+      "anchors": [
+        "EnCodec",
+        "Opus"
+      ],
+      "problemEvidence": false
+    }
+  ],
+  "researchedOn": "2026-12-30",
+  "reviewBy": "2027-06-30"
+}

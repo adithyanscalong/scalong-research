@@ -1,0 +1,169 @@
+{
+  "slug": "perturbation-model-baseline-audit",
+  "title": "A scoreboard for virtual-cell models that always shows the dumb baseline next to it",
+  "oneLine": "Models that predict what a cell does when you switch a gene off keep losing to trivial baselines, and the field is now arguing about whether that is the models' fault or the metrics'. The useful thing to build is not another model but the audit layer: every score reported against both the trivial floor and the achievable ceiling.",
+  "field": "Health and biology",
+  "horizon": "later",
+  "horizonReason": "The bet is that models predicting cellular responses eventually replace some experiments, and that is several years away at best: the organisers of the 2025 challenge state plainly that pure end-to-end learning is yet to solve this problem [s3]. The audit harness, though, can be built now from public data and keeps its value if the bet fails, because an honest benchmark is useful to whoever is right.",
+  "kind": "bet",
+  "whatChanged": "In August 2025 Nature Methods published a benchmark finding that five foundation models and two other deep learning models failed to beat deliberately simple baselines at predicting transcriptome changes after gene perturbation [s1]. In the same year Arc Institute ran a public competition on about 300,000 single-cell profiles with 300 CRISPRi perturbations and reported that almost all models performed worse than baseline on mean absolute error [s3]. A counter-argument then appeared: that control-referenced deltas and unweighted error metrics reward mode collapse whenever the control is biased, so the baseline wins for a measurement reason, not a biological one [s6]. The open scoring tool for this task now exists and is MIT-licensed [s5].",
+  "crowded": "Training another perturbation model is extremely crowded: the 2025 challenge drew over 5,000 registrants from 114 countries and more than 1,200 teams submitting results [s3]. Leaderboards are crowded too, and Arc already runs the canonical one with a 2026 edition whose final submissions closed on Thursday, November 5 [s4]. A lone developer should not enter that race.",
+  "angle": "Treat the metric dispute as the product. The 2025 wrap-up says no single metric captures model quality and that optimising one costs another [s3]; one side says deep models lose to the mean baseline [s1], the other says that is an artefact of how error is weighted [s6]. The scoring tool already supports a ceiling estimate of the maximum achievable score on each metric and normalises your results against a baseline you supply, but it does not ship the baselines [s5]. So build and publish the missing half: a package of trivial baselines (no change, mean, additive, linear) plus negative controls such as shuffled perturbation labels, scored on public data, so that any claimed result can be read as a fraction of the floor-to-ceiling gap rather than as a bare number.",
+  "hardPart": "Choosing the baselines is itself a scientific argument, not a coding task: a baseline that is too weak makes everyone look good, and the two camps disagree about which metrics deserve a baseline at all [s1][s6]. Reproducing published numbers is also hard in practice; the Nature Methods code is public but its benchmark runs through the authors' own workflow manager with no step-by-step instructions [s2]. And the ceiling itself is noisy, because it is estimated from replicate variation in the real data [s5].",
+  "firstBuild": {
+    "what": "A small Python package and a public results table. Implement the no-change, mean, additive and linear baselines from the Nature Methods paper [s1] plus a shuffled-label negative control, run them through cell-eval with the --ceiling option on the public Replogle and Norman datasets linked from that paper [s1], and publish, per metric, the floor, the ceiling and where two or three openly available published predictions sit between them.",
+    "effort": "Two to four months for one experienced developer, estimate, including the time lost to reproducing other people's numbers.",
+    "needs": [
+      "cell-eval from github.com/ArcInstitute/cell-eval, MIT-licensed Python [s5]",
+      "The Norman, Adamson and Replogle perturbation datasets, downloadable from figshare and Harvard Dataverse as listed in the Nature Methods paper [s1]",
+      "The reference implementation of the linear baselines at github.com/const-ae/linear_perturbation_prediction-Paper [s2]",
+      "A machine with enough memory for AnnData objects of hundreds of thousands of cells; a GPU only if deep models are re-run",
+      "Patience with R and Python environment reconstruction [s2]"
+    ],
+    "doneWhen": "The harness reproduces at least one published baseline comparison from the Nature Methods paper within a stated tolerance [s1], and emits, for every metric in the chosen cell-eval profile, a floor value, a ceiling value and a normalised score, from a single command on a fresh machine."
+  },
+  "whoCares": "Anyone deciding whether to spend money on a virtual-cell model instead of an experiment. Reviewers and challenge organisers, who have said themselves that no single metric captures model quality [s3]. Students entering the field who currently cannot tell a real improvement from a metric artefact. Smaller labs, including those without the budget to run their own Perturb-seq, for whom a trustworthy public benchmark is the only way to judge claims.",
+  "whoPays": "Nobody was found paying for benchmark infrastructure here. Arc pays prize money for model performance, $100,000 for first place [s4], not for evaluation work. The honest expectation is that this earns citations and credibility rather than revenue, and that any money would come later from a foundation or an institute that already funds the challenge, not from users.",
+  "alreadyThere": [
+    {
+      "name": "cell-eval (Arc Institute)",
+      "note": "MIT-licensed Python suite that compares predicted against real AnnData, runs differential expression and computes metrics per perturbation, with a --ceiling option estimating the maximum achievable score on each metric [s5]. It deliberately leaves the baseline to the user: cell-eval score normalises against a baseline results file you supply, so the baselines themselves are the missing piece."
+    },
+    {
+      "name": "Ahlmann-Eltze, Huber and Anders benchmark",
+      "note": "The published negative result and its code: scGPT, scFoundation, GEARS, CPA and others against no-change, mean, additive and linear baselines on Norman, Adamson and Replogle data [s1], with an MIT-licensed repository [s2]. It is a one-off paper analysis launched through the authors' own workflow manager, not a reusable harness anyone else can point at a new model."
+    },
+    {
+      "name": "Virtual Cell Challenge (Arc Institute)",
+      "note": "The field's canonical leaderboard, 2025 on 300 CRISPRi perturbations in H1 cells [s3] and 2026 as a zero-shot task across six unseen cell lines with a new cell-eval scoring version [s4]. It ranks entrants against each other on an aggregate of metrics; it does not publish a standing floor-and-ceiling view that outsiders can reuse between competitions."
+    },
+    {
+      "name": "Diversity by Design (mode-collapse critique)",
+      "note": "Proposes weighted mean-squared error and a DEG-aware weighted delta R-squared, together with negative and positive performance baselines, so that the mean baseline sinks to null performance [s6]. It argues for calibrated metrics but is a paper with its own metrics, not a neutral harness that reports every camp's metric side by side."
+    }
+  ],
+  "kills": [
+    "The dispute resolves without you: if the field converges on one calibrated metric suite and the challenge organisers ship baselines inside cell-eval [s5], the gap closes and the package is redundant.",
+    "Published numbers turn out not to be reproducible at all, so the normalised table has nothing credible to place between floor and ceiling [s2].",
+    "The ceiling estimate proves too noisy to be meaningful, which would make a normalised score less honest than a raw one [s5].",
+    "Nobody adopts it. Benchmarks only matter when people cite them, and no payer or institutional sponsor was found."
+  ],
+  "watch": [
+    "The 2026 Virtual Cell Challenge results and whether, on the zero-shot task across unseen cell lines, models finally clear the baselines [s4].",
+    "Whether cell-eval adds built-in baselines or a standard negative control [s5].",
+    "Whether the weighted-metric proposals are adopted by the challenge scoring, which would change what a baseline even means [s6].",
+    "Any published reply to the Nature Methods benchmark from the authors of the models it tested [s1]."
+  ],
+  "skills": [
+    "Python with AnnData, scanpy and single-cell data handling",
+    "Enough statistics to reason about baselines, negative controls and metric calibration",
+    "Reading R code well enough to port the reference baselines [s2]",
+    "Reproducible packaging: a harness nobody can install is not a harness"
+  ],
+  "difficulty": "months",
+  "confidence": {
+    "level": "medium",
+    "reason": "High confidence that the baseline problem is real and current, because the published benchmark [s1] and the challenge organisers' own wrap-up [s3] agree on it from opposite directions. Lower confidence that an independent audit layer gets adopted rather than absorbed into cell-eval, and the metric dispute [s6] may be settled by others before this lands."
+  },
+  "notChecked": [
+    "The Miller et al. preprint arguing that deep models do beat uninformative baselines on well-calibrated metrics was not opened; it is known only from a conference talk reference.",
+    "The 2026 Virtual Cell Challenge results page, if one has been published since the November 2026 deadline [s4].",
+    "Arc's own STATE model and its standing against baselines.",
+    "Whether the Harvard Dataverse and figshare download links in the Nature Methods paper still resolve [s1].",
+    "Tahoe-100M, scPerturb and other large public perturbation datasets were not examined as alternative test beds."
+  ],
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-07-31",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines",
+      "publisher": "Nature Methods",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12328236/",
+      "kind": "academic",
+      "publishedOn": "2025-08",
+      "accessedOn": "2026-12-29",
+      "observation": "The authors compared scGPT, scFoundation, GEARS, CPA and foundation models fitted with a linear decoder against no-change, mean, additive and linear baselines, on the Norman, Adamson and Replogle datasets, using L2 distance on the 1,000 most highly expressed genes and Pearson delta correlation. None outperformed the baselines; for double perturbations all models had error substantially higher than a simple additive baseline, and no model beat the no-change baseline at calling genetic interactions. Download links for all four datasets are listed on the page.",
+      "establishes": "A peer-reviewed, dataset-by-dataset demonstration that current deep perturbation models do not beat trivial baselines on the metrics tested, with the data and code to repeat it.",
+      "doesNotEstablish": "It does not establish that the metrics used are the right ones, which is the live dispute, and it does not cover the newer challenge datasets or models released after submission.",
+      "confidence": "high",
+      "anchors": ["does not yet outperform simple linear baselines", "GEARS", "Pearson delta"],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "const-ae/linear_perturbation_prediction-Paper",
+      "publisher": "GitHub",
+      "url": "https://github.com/const-ae/linear_perturbation_prediction-Paper",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The MIT-licensed repository holds the analysis notebooks in R and the scripts that rerun the benchmark methods, with environments pinned via renv and conda, and a Zenodo archive. The README says it contains the code to reproduce our analysis, but gives no step-by-step setup; the benchmark is launched through the authors' own workflow manager.",
+      "establishes": "The reference baselines are genuinely available to port, and the work is openly licensed.",
+      "doesNotEstablish": "It does not show the repository is easy to run on another machine, and no date of last activity is visible on the page.",
+      "confidence": "medium",
+      "anchors": ["reproduce our analysis", "MIT", "benchmark"],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "Virtual Cell Challenge 2025 Wrap-Up: Winners and Reflections",
+      "publisher": "Arc Institute",
+      "url": "https://arcinstitute.org/news/virtual-cell-challenge-2025-wrap-up",
+      "kind": "primary",
+      "publishedOn": "2025",
+      "accessedOn": "2026-12-29",
+      "observation": "Over 5,000 people registered from 114 countries and over 1,200 teams submitted, on about 300,000 single-cell profiles from H1 human embryonic stem cells covering 300 CRISPRi perturbations. The organisers report that perturbation prediction models are not yet consistently outperforming naive baselines across all metrics, that almost all models performed worse than baseline on MAE, and that pure end-to-end learning is yet to solve this problem. They also note that no single metric captures model quality and that hybrid models beat pure neural networks.",
+      "establishes": "The organisers of the field's largest open competition independently reach the same baseline conclusion as the published benchmark, and say explicitly that metric choice is unsettled.",
+      "doesNotEstablish": "It does not give the numeric scores or the baseline definitions used, so the size of the gap cannot be read off this page.",
+      "confidence": "high",
+      "anchors": ["114 countries", "worse than baseline on MAE", "Perturbation Discrimination Score"],
+      "problemEvidence": true
+    },
+    {
+      "id": "s4",
+      "title": "The 2026 Virtual Cell Challenge: predicting perturbation responses in cell contexts a model has never seen",
+      "publisher": "Arc Institute",
+      "url": "https://arcinstitute.org/news/virtual-cell-challenge-2026",
+      "kind": "primary",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "The 2026 edition is zero-shot: models predict CRISPRi knockdown responses in six cell lines they have never seen perturbed, with no challenge-specific training set, scored by a new version of cell-eval built with NVIDIA and ranked on an aggregate of six metrics. Final submissions were due Thursday, November 5, 2026, with prizes of $100,000, $50,000 and $25,000.",
+      "establishes": "The benchmark task is getting harder and the evaluation tooling is being actively rewritten, so an independent floor-and-ceiling view has a moving target to track.",
+      "doesNotEstablish": "It does not name the six cell lines and, being written before the deadline, does not report results.",
+      "confidence": "high",
+      "anchors": ["zero-shot", "Thursday, November 5", "$100,000"],
+      "problemEvidence": false
+    },
+    {
+      "id": "s5",
+      "title": "ArcInstitute/cell-eval",
+      "publisher": "GitHub",
+      "url": "https://github.com/ArcInstitute/cell-eval",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "An MIT-licensed Python suite for evaluating models that predict cellular responses to perturbations, comparing predicted against real AnnData, running differential expression via pdex, and computing metrics per perturbation and in aggregate. A --ceiling option estimates the maximum achievable score on each metric from the real data alone, and cell-eval score normalises results against a baseline results file the user supplies. The page shows 173 stars and 621 commits.",
+      "establishes": "Open, maintained scoring infrastructure exists and already supports normalisation and ceilings, so the work needed is baselines and a published table, not a new evaluator.",
+      "doesNotEstablish": "It does not ship reference baselines or published floor-and-ceiling values, and the page shows no release versions or commit dates.",
+      "confidence": "high",
+      "anchors": ["cell-eval", "MIT", "pdex"],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "Diversity by Design: Addressing Mode Collapse Improves scRNA-seq Perturbation Modeling on Well-Calibrated Metrics",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2506.22641",
+      "kind": "academic",
+      "publishedOn": "2025-06",
+      "accessedOn": "2026-12-29",
+      "observation": "The authors argue that models losing to the trivial baseline of predicting the dataset mean is a metric artefact: control-referenced deltas and unweighted error metrics reward mode collapse whenever the control is biased. They propose a weighted mean-squared error focused on differentially expressed genes and a DEG-aware weighted delta R-squared, calibrated with negative and positive performance baselines so that the mean baseline sinks to null performance.",
+      "establishes": "A credible published counter-argument that the baseline result depends on the metric, which is why a scoreboard must show several metrics with their own floors rather than pick a winner.",
+      "doesNotEstablish": "The abstract names no datasets and gives no quantitative results, and the paper was not read in full.",
+      "confidence": "medium",
+      "anchors": ["mode collapse", "predicting the dataset mean", "null performance"],
+      "problemEvidence": true
+    }
+  ]
+}

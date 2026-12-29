@@ -1,0 +1,139 @@
+{
+  "claim-photo-provenance": {
+    "people": [
+      "Small businesses",
+      "Large organisations"
+    ],
+    "markets": [
+      "United States",
+      "United Kingdom"
+    ]
+  },
+  "refrigerant-leak-records": {
+    "people": [
+      "Small businesses"
+    ],
+    "markets": [
+      "United States"
+    ]
+  },
+  "silent-downcoding-recovery": {
+    "people": [
+      "Small businesses"
+    ],
+    "markets": [
+      "United States"
+    ]
+  },
+  "small-water-service-lines": {
+    "people": [
+      "Public bodies"
+    ],
+    "markets": [
+      "United States"
+    ]
+  },
+  "tariff-refund-tracing": {
+    "people": [
+      "Mid-sized companies"
+    ],
+    "markets": [
+      "United States"
+    ]
+  },
+  "upstream-fix-capacity": {
+    "people": [
+      "Small businesses",
+      "Mid-sized companies"
+    ],
+    "markets": [
+      "European Union"
+    ]
+  },
+  "carrier-identity-recovery": {
+    "people": [
+      "Small businesses"
+    ],
+    "markets": [
+      "United States"
+    ]
+  },
+  "mtd-income-source-mismatch": {
+    "people": [
+      "Middle-income households",
+      "Small businesses"
+    ],
+    "markets": [
+      "United Kingdom"
+    ]
+  },
+  "stranded-solar-handover": {
+    "people": [
+      "Middle-income households"
+    ],
+    "markets": [
+      "United States"
+    ]
+  },
+  "elevator-outage-parts": {
+    "people": [
+      "Low-income households",
+      "Public bodies"
+    ],
+    "markets": [
+      "United States",
+      "Canada"
+    ]
+  },
+  "child-care-subsidy-underpayment": {
+    "people": [
+      "Small businesses",
+      "Low-income households"
+    ],
+    "markets": [
+      "United States"
+    ]
+  },
+  "deforestation-flag-clearance": {
+    "people": [
+      "Small farmers"
+    ],
+    "markets": [
+      "European Union",
+      "Latin America",
+      "West Africa"
+    ]
+  },
+  "india-frozen-merchant-accounts": {
+    "people": [
+      "Small businesses"
+    ],
+    "markets": [
+      "India"
+    ]
+  },
+  "india-provident-fund-records": {
+    "people": [
+      "Low-income workers"
+    ],
+    "markets": [
+      "India"
+    ]
+  },
+  "india-construction-worker-benefits": {
+    "people": [
+      "Low-income workers"
+    ],
+    "markets": [
+      "India"
+    ]
+  },
+  "india-health-claim-deductions": {
+    "people": [
+      "Middle-income households"
+    ],
+    "markets": [
+      "India"
+    ]
+  }
+}

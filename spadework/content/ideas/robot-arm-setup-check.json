@@ -1,0 +1,224 @@
+{
+  "slug": "robot-arm-setup-check",
+  "title": "A setup check that tells a cheap robot arm its camera has moved before it fails",
+  "oneLine": "Hobby and school robot arms learn from recorded examples, then fail when a camera shifts by two centimetres. Build a check that compares the live setup with the training recordings and names what changed.",
+  "field": "Robots and sensing",
+  "researchedOn": "2026-12-29",
+  "horizon": "now",
+  "horizonReason": "The arm, the software and public example recordings all exist, and two papers from 2026 measured the problem on the same low-cost arm [s1][s2]. The first version needs only a webcam and a public dataset.",
+  "kind": "project",
+  "whatChanged": "An open benchmark now runs on a robot arm costing about $200, with a full kit of about $1,050 [s1]. Its authors moved the wrist camera 2 cm to the left. One leading robot model fell from 100% to 40% at folding a towel, and from 47% to 0% at putting blocks in a box [s1]. In November 2026 a separate test on the same type of arm cut room light 11.5 times and saw no clear change in success, because the cameras corrected the picture automatically [s2].",
+  "crowded": "Checking recorded datasets before training is getting busy. RoboAudit, for example, scores a dataset and lists which recordings to keep, review or drop [s3]. Training new robot models and collecting more demonstrations are more crowded still, and favour teams with many robots.",
+  "angle": "Check the setup on the day, not only the dataset. The two light tests seem to disagree: switching off the light box hurt results in one [s1], while darkening the room did not in the other [s2]. The second paper suggests why a light meter misleads: what counts is the picture the camera delivers, compared with the training pictures [s2]. So the tool should compare images, camera position, camera settings and arm calibration with the training recordings, then say 'the wrist camera has moved left' and not just 'success is low'.",
+  "hardPart": "A changed picture is not always a harmful one, so the tool must learn which changes matter without crying wolf. Proving that takes many runs: with ten runs per case, the light study had only about a 12% chance of detecting a fall from 70% to 40% [s2]. The wrist camera also moves with the arm, so the arm must return to a known pose before pictures can be compared.",
+  "firstBuild": {
+    "what": "Start without a robot. Take a public recording set in the LeRobot format, such as the 50 demonstrations per task published with VLA-REPLICA [s4], and build a reference from the opening frames of each recording. Then point a webcam at a fixed table scene, record a reference, and move the camera, change exposure and swap the camera order on purpose. Report the type and rough size of each change with OpenCV image matching. Add a real SO-101 arm only after this works.",
+    "effort": "Estimate: 2 to 3 weeks part-time for the webcam version, and another 3 to 4 weeks with an arm.",
+    "needs": [
+      "A computer with Python and OpenCV; no graphics card is needed for the webcam version",
+      "One USB webcam whose exposure can be locked, and a printed marker for measuring true camera movement",
+      "A public LeRobot-format dataset",
+      "Later: an SO-101 arm at about $200 [s1], plus cameras, a leader arm for recording, and a machine that can run the trained model; the benchmark asks for at least 24 GB of graphics memory for its heavier models [s6]"
+    ],
+    "doneWhen": "In 100 blind trials, half unchanged and half with one deliberate change, it catches at least 45 of the 50 changes, including 2 cm camera moves, names the right cause in at least 40, and raises no more than 3 false alarms. These targets are ours, not a published standard."
+  },
+  "whoCares": "Students, makers, teachers and small labs using low-cost arms, in India and elsewhere, who cannot tell a bad model from a nudged camera. A beginner asking for help in August 2026 described an arm that kept missing to the same side; the reply said to rule out calibration, camera position and timing before recording more examples [s5]. Small workshops trying a first arm would meet the same problem.",
+  "whoPays": "We found nobody paying for this. Treat it as an open-source project. Schools, kit sellers or firms that maintain many small arms are possible later payers, but that is a guess.",
+  "alreadyThere": [
+    {
+      "name": "VLA-REPLICA",
+      "note": "Has an image overlay and a printed marker to line up cameras with its own reference setup [s1][s4]. It is a benchmark kit, so it helps you copy its table, not diagnose yours. The code is MIT-licensed, with 23 stars and 33 commits when opened [s6]."
+    },
+    {
+      "name": "RoboAudit",
+      "note": "An MIT-licensed checker for recorded LeRobot datasets, new and small, with 1 star and 8 commits when opened [s3]. Its page describes checks before training; we did not run it."
+    },
+    {
+      "name": "NVIDIA's SO-101 course",
+      "note": "Its troubleshooting page tells people to check that cameras have not shifted and to redo calibration when a grasp is always off by the same amount [s7]. Those are manual steps."
+    }
+  ],
+  "kills": [
+    "LeRobot adds the same check to its own run command. That is likely if the idea proves useful, so aim to contribute it there.",
+    "New models stop caring about camera position. Research already shows that telling a model where its camera is makes it more robust [s8].",
+    "Picture differences turn out to predict failure poorly, so users learn to ignore the warnings."
+  ],
+  "watch": [
+    "LeRobot release notes, for any check that compares a live setup with training data",
+    "Whether larger repeat studies confirm the 2 cm camera result, which rests on 15 trials per task and condition",
+    "Models that take camera position as an input"
+  ],
+  "skills": [
+    "Python",
+    "Basic computer vision",
+    "Camera calibration",
+    "Simple statistics for small trials"
+  ],
+  "difficulty": "weeks",
+  "confidence": {
+    "level": "medium",
+    "reason": "Two independent papers measured the parts of this on the same type of arm [s1][s2], and a beginner's post shows the confusion [s5]. The studies are small, and nobody has shown that a warning would improve results."
+  },
+  "notChecked": [
+    "Whether every other dataset checker lacks a live check. The robovet package page would not load, and Calibra and lecop were not opened.",
+    "LeRobot's source code was not searched for an existing live comparison.",
+    "Current price and delivery of an SO-101 kit in India.",
+    "How often cameras move by accident in real use; no count was found."
+  ],
+  "reviewBy": "2027-05-31",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "VLA-REPLICA: A Low-Cost, Reproducible Benchmark for Real-World Evaluation of Vision-Language-Action Models",
+      "publisher": "University of Texas at Dallas, arXiv",
+      "url": "https://arxiv.org/pdf/2605.20774",
+      "kind": "academic",
+      "publishedOn": "2026-12-03",
+      "accessedOn": "2026-12-29",
+      "observation": "Lists an arm at about $200 and a kit at about $1,050. In an ablation, moving the wrist camera 2 cm left cut one model's towel folding from 1.00 to 0.40 and block sorting from 0.47 to 0.00. Turning off the box light also cut success on most tasks that worked at all.",
+      "establishes": "Small camera moves can sharply reduce success on a low-cost arm.",
+      "doesNotEstablish": "It covers two models and three tasks with 15 trials each, and does not test any warning tool.",
+      "confidence": "high",
+      "anchors": [
+        "2605.20774",
+        "Wrist camera left 2 cm",
+        "$1050",
+        "0.47 ± 0.12"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "Camera equalisation of an 11.5x drop in environmental illuminance: four imitation-learning policies on an SO-101 arm",
+      "publisher": "Simon Cowling, fysical.ai, arXiv",
+      "url": "https://arxiv.org/pdf/2611.13810",
+      "kind": "academic",
+      "publishedOn": "2026-11-10",
+      "accessedOn": "2026-12-29",
+      "observation": "Across 80 runs, success was 20 of 40 in normal light and 19 of 40 in low light. Automatic exposure most likely hid the change: the front camera image was only 3% darker. The author advises comparing image statistics with the training recordings.",
+      "establishes": "Room light alone does not describe what the robot model sees, and small tests miss large effects.",
+      "doesNotEstablish": "It does not show the models cope with truly dark images. One person ran and scored it, and it was not pre-registered.",
+      "confidence": "high",
+      "anchors": [
+        "20/40",
+        "19/40",
+        "SO-101",
+        "0.12"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s3",
+      "title": "parkjb0826/roboaudit",
+      "publisher": "GitHub",
+      "url": "https://github.com/parkjb0826/roboaudit",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A command-line checker that scores LeRobot datasets and sorts recordings into keep, review and exclude before training. MIT licence, 1 star and 8 commits when opened.",
+      "establishes": "Dataset checking already exists as open source.",
+      "doesNotEstablish": "It does not show how well the tool predicts robot success, and we did not run it.",
+      "confidence": "medium",
+      "anchors": [
+        "RoboAudit",
+        "100-point score",
+        "before you train"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "VLA-Replica project page",
+      "publisher": "University of Texas at Dallas",
+      "url": "https://irvlutd.github.io/VLAReplica/",
+      "kind": "primary",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "Offers setup instructions, 90 reference scene images and 50 demonstrations per task for download. It says someone new to the benchmark built the setup within an hour.",
+      "establishes": "Public recordings and reference images exist to build against.",
+      "doesNotEstablish": "It does not state how the recordings suit camera-shift detection.",
+      "confidence": "high",
+      "anchors": [
+        "50 demonstrations",
+        "90 test scene",
+        "SO-101"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s5",
+      "title": "What is the expected success rate for a ACT trained model using 50 episodes",
+      "publisher": "Hugging Face Forums",
+      "url": "https://discuss.huggingface.co/t/what-is-the-expected-success-rate-for-a-act-trained-model-using-50-episodes/178517",
+      "kind": "practitioner",
+      "publishedOn": "2026-08-09",
+      "accessedOn": "2026-12-29",
+      "observation": "A beginner reports an arm that keeps missing the object to one side, plus a slow-loop warning. A reply separates too few examples from calibration, camera and timing causes, and says there is no useful universal success figure.",
+      "establishes": "At least one user could not tell a setup fault from a training fault.",
+      "doesNotEstablish": "It is one thread, and the cause was not confirmed in what we read.",
+      "confidence": "medium",
+      "anchors": [
+        "InukaSilva",
+        "5.6 Hz",
+        "178517"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "irvlutd/VLAReplica",
+      "publisher": "GitHub",
+      "url": "https://github.com/irvlutd/VLAReplica",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The benchmark code. It places a printed AprilTag marker for rough camera placement, then uses an image overlay to match the original camera view. MIT licence, 23 stars and 33 commits when opened.",
+      "establishes": "Overlay alignment for this arm already exists in open code.",
+      "doesNotEstablish": "It does not diagnose a different table or report which change caused a failure.",
+      "confidence": "high",
+      "anchors": [
+        "AprilTag",
+        "MIT license",
+        "33 Commits"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s7",
+      "title": "Troubleshooting Guide, Sim-to-Real SO-101",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/troubleshooting.html",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "For runs that work once but not consistently, it points to shifted conditions and cameras. For a grasp that is always off by the same amount, it points to calibration or camera position.",
+      "establishes": "A major course treats camera and calibration drift as routine causes of failure.",
+      "doesNotEstablish": "It gives no figures on how often this happens.",
+      "confidence": "medium",
+      "anchors": [
+        "Distribution shift",
+        "Camera Index Changed"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s8",
+      "title": "Do You Know Where Your Camera Is? View-Invariant Policy Learning with Camera Conditioning",
+      "publisher": "Toyota Technological Institute at Chicago and others, arXiv",
+      "url": "https://arxiv.org/pdf/2510.02268",
+      "kind": "academic",
+      "publishedOn": "2025-10-02",
+      "accessedOn": "2026-12-29",
+      "observation": "Models that are not told the camera position can lean on the background to guess it, and that shortcut breaks when the view changes. Supplying the position improved results in simulation and on a real UR5 arm.",
+      "establishes": "Camera position is a known weakness, and a model-side fix is being researched.",
+      "doesNotEstablish": "It used a different, costlier arm for the real tests and does not cover accidental small moves in daily use.",
+      "confidence": "high",
+      "anchors": [
+        "2510.02268",
+        "SmolVLA",
+        "UR5"
+      ],
+      "problemEvidence": true
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "slug": "recompute-quantum-claims",
+  "title": "A public notebook that recomputes quantum computing claims",
+  "oneLine": "Error correction in quantum computers now works in small experiments. Learn the field by rebuilding headline results from raw data and adding the facts that headlines omit: failures seen, runs discarded and seconds per round.",
+  "field": "Space and new computing",
+  "horizon": "later",
+  "horizonReason": "The checking can start this week, but the thing it watches for, a quantum computer that does paid work better than an ordinary one, is not here. The best memory experiments protect one stored logical qubit for short runs [s1][s2]. A logical qubit is one reliable unit built from many unreliable ones. A leading published estimate for breaking a common encryption key still assumes nearly a million physical qubits [s3].",
+  "kind": "bet",
+  "whatChanged": "Google showed in 2024 that adding qubits can make errors fall: by 2.14 times per step in code size [s1]. In October 2026 Quantinuum reported a 12-fold fall per step on a 98-qubit trapped-ion machine, in a preprint written by its own staff [s2][s4]. Its best figure rests on three failures in 29,000 runs [s2]. These are real results at small scale. They are not a useful computer.",
+  "crowded": "Many people build quantum tutorials, circuit simulators and trackers of qubit counts. Better error decoders are also a busy research area: a benchmark shown at NeurIPS in December 2026 already compares models on nine real experimental datasets [s5]. A new decoder leaderboard would be late.",
+  "angle": "Results are quoted per round of error correction, which hides time. Google's round takes 1.1 microseconds [s1]. An independent reading of Quantinuum's own chart puts its round at about 200 milliseconds [s4]. By that analyst's arithmetic the slower machine still wins on storing a qubit, about 11 hours against under a millisecond, but it would compute far more slowly [s4]. An open database lists 95 error-correction experiments [s6], and its authors name round time and discarded runs among the measures they still want to add [s7]. Add those fields, and recompute the result wherever raw data is public.",
+  "hardPart": "Raw data is often missing, and comparing unlike experiments fairly takes care. Three failures leave a wide range of possible true rates. Some teams discard runs where an error was spotted, which improves the score but cannot scale, so that share must sit beside the result [s8]. Recomputing also needs the right circuit and noise description for each experiment, and a mismatch can look like a false claim. Every disagreement should go to the authors before it is published.",
+  "firstBuild": {
+    "what": "Download the 5.7 GB archive for Google's 105-qubit chip from Zenodo, which has an open CC BY licence [s9]. Read its README, then decode the distance 3, 5 and 7 runs with the open-source PyMatching library. Compute error per round and the improvement per step, with error bars. Then fill one table row for each of 10 published experiments: runs, failures, share discarded, seconds per round, live or after-the-fact decoding, and a link to raw data or the words not published.",
+    "effort": "Estimate: 2 to 4 weeks for one experienced developer who is new to the field. No quantum computer is needed.",
+    "needs": [
+      "Python and an ordinary laptop, with about 20 GB of free disk (estimate)",
+      "PyMatching and Stim, both open source",
+      "The Zenodo dataset [s9]",
+      "Patience with the paper's methods section"
+    ],
+    "doneWhen": "One command turns the raw Google files into error rates for distances 3, 5 and 7 with 95% intervals, and the write-up explains any gap from the published 2.14 and from the 2.04 that the paper got with a matching-based decoder [s1]. Ten experiment rows are public, each with a page reference and no guessed values."
+  },
+  "whoCares": "Developers and security teams deciding when to act, students outside rich laboratories, and public funders, including those in India. It is a cheap way in: the data and tools are free and no machine time is bought.",
+  "whoPays": "We found nobody paying for this. Treat it as learning and a public good. Funders or investors might pay for independent checks, but that is a guess.",
+  "alreadyThere": [
+    {
+      "name": "Awesome Quantum Computing Experiments",
+      "note": "Open database with 95 error-correction entries; the repository page shows 660 commits [s6]. Contribute to it rather than start a rival list. It records what papers report and does not rerun their data."
+    },
+    {
+      "name": "QEC Model Zoo",
+      "note": "Compares decoders on nine real datasets [s5]. Useful for reuse, but its question is which decoder is best, not whether a headline is complete."
+    },
+    {
+      "name": "PostQuantum.com analysis",
+      "note": "One analyst's detailed reading of announcements, including round time [s4]. Valuable prose, not a rerunnable calculation."
+    },
+    {
+      "name": "Three-lens readiness paper",
+      "note": "A 2026 preprint that grades companies and argues that discarded runs must be reported [s8]. It works from published claims."
+    }
+  ],
+  "kills": [
+    "Laboratories stop releasing raw data, leaving only copied numbers.",
+    "The existing database adds the same fields and automatic recalculation first.",
+    "The field agrees a reporting standard and journals enforce it, which would be a good ending.",
+    "Progress stalls and nobody needs the comparison."
+  ],
+  "watch": [
+    "Longer runs with many logical qubits doing operations, not only storage",
+    "Live decoding inside the control system, not afterwards",
+    "Seconds per logical operation, reported beside error rate",
+    "New public datasets from trapped-ion and neutral-atom teams",
+    "Updates to machine-size estimates for breaking encryption"
+  ],
+  "skills": [
+    "Python and data analysis",
+    "Statistics of rare events",
+    "Error-correcting codes",
+    "Careful technical writing"
+  ],
+  "difficulty": "weeks",
+  "confidence": {
+    "level": "medium",
+    "reason": "High confidence in the published figures, the open data and the missing-field gap. Low confidence about when quantum computers become useful. The statistics, decoding and reproducible research skills keep their value either way."
+  },
+  "notChecked": [
+    "We did not download the Google archive, so its file layout and whether PyMatching reads it directly are unconfirmed.",
+    "The 200 millisecond round time comes from an analyst reading a chart; the paper's text did not give us a number to confirm it.",
+    "We searched the Quantinuum paper's text for a data link and found none; the data may be offered elsewhere.",
+    "Newer and lower machine-size estimates from 2026 were seen in search results but not opened.",
+    "Photonic, neutral-atom and Indian laboratory results were not reviewed."
+  ],
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-09-30",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Quantum error correction below the surface code threshold",
+      "publisher": "Google Quantum AI, arXiv",
+      "url": "https://arxiv.org/html/2408.13687v1",
+      "kind": "academic",
+      "publishedOn": "2024-08",
+      "accessedOn": "2026-12-29",
+      "observation": "A 101-qubit memory lost its stored state at 0.143% per cycle. Errors fell 2.14 times per step in size. A smaller code was decoded live with 63 microseconds average delay.",
+      "establishes": "Error correction improved with scale on real hardware, with cycle time stated.",
+      "doesNotEstablish": "Useful computation; this is storage of one logical qubit.",
+      "confidence": "high",
+      "anchors": [
+        "2.14",
+        "63 µs",
+        "1.1 µs",
+        "0.143%"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s2",
+      "title": "Quantum error correction well below the color code threshold",
+      "publisher": "Quantinuum, arXiv preprint",
+      "url": "https://arxiv.org/pdf/2610.24077",
+      "kind": "academic",
+      "publishedOn": "2026-10-16",
+      "accessedOn": "2026-12-29",
+      "observation": "Company researchers tested three code sizes over 20 rounds each, with 15,840, 21,600 and 29,000 runs, and report about twelve-fold suppression per step.",
+      "establishes": "The claimed result, sample sizes and decoders.",
+      "doesNotEstablish": "Independent confirmation, long runs or a full algorithm.",
+      "confidence": "medium",
+      "anchors": [
+        "29,000",
+        "21,600",
+        "Helios"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "How to factor 2048 bit RSA integers with less than a million noisy qubits",
+      "publisher": "Craig Gidney, arXiv",
+      "url": "https://arxiv.org/abs/2505.15917",
+      "kind": "academic",
+      "publishedOn": "2025-05-21",
+      "accessedOn": "2026-12-29",
+      "observation": "Estimates under a week of running time with under a million physical qubits, assuming a one-microsecond cycle and a uniform 0.1% gate error.",
+      "establishes": "The scale and speed assumptions of a major published estimate.",
+      "doesNotEstablish": "That such a machine exists or is scheduled.",
+      "confidence": "high",
+      "anchors": [
+        "less than a million noisy qubits",
+        "1 microsecond",
+        "21 May 2025"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "Quantinuum Reports Record Error Suppression on Helios, at About a Fifth of a Second per Correction Round",
+      "publisher": "PostQuantum.com, Marin Ivezic",
+      "url": "https://postquantum.com/industry-news/quantinuum-color-code-helios/",
+      "kind": "analysis",
+      "publishedOn": "2026-10-20",
+      "accessedOn": "2026-12-29",
+      "observation": "Notes that the largest code had three failures, that decoding was done afterwards, and that round time appears only as a line on a chart. Converts the rates into time.",
+      "establishes": "Important context was absent from the headline figure.",
+      "doesNotEstablish": "An exact round time; it is read from a figure.",
+      "confidence": "medium",
+      "anchors": [
+        "200 milliseconds",
+        "three logical failures",
+        "11 hours"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "QEC Model Zoo: Democratizing AI-enhanced Quantum Error Correction",
+      "publisher": "NeurIPS 2026",
+      "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/139803",
+      "kind": "academic",
+      "publishedOn": "2026-12-09",
+      "accessedOn": "2026-12-29",
+      "observation": "Authors say decoder gains are hard to compare because data and methods differ, and offer shared tests across real and simulated data.",
+      "establishes": "Decoder benchmarking on real data is already occupied.",
+      "doesNotEstablish": "That it checks headline claims, round time or discarded runs.",
+      "confidence": "high",
+      "anchors": [
+        "nine real quantum experimental datasets",
+        "TabM"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "Awesome Quantum Computing Experiments",
+      "publisher": "GitHub, francois-marie",
+      "url": "https://github.com/francois-marie/awesome-quantum-computing-experiments",
+      "kind": "practitioner",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "An MIT-licensed set of CSV files on experiments, with rules for contributions. Many entries say which facts the paper did not report, such as share discarded and run time.",
+      "establishes": "A maintained base exists and missing fields are common in it.",
+      "doesNotEstablish": "That the underlying results were rerun.",
+      "confidence": "high",
+      "anchors": [
+        "qec_exp.csv",
+        "660 Commits",
+        "postselection rate"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "Paper describing the experiment database",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2507.03678",
+      "kind": "academic",
+      "publishedOn": "2025-07",
+      "accessedOn": "2026-12-29",
+      "observation": "The review behind the database says later versions should add finer measures, among them error-correction cycle time, discarded-run rates and suppression factors.",
+      "establishes": "The database's authors see the same gap.",
+      "doesNotEstablish": "That the work is finished or unfinished today.",
+      "confidence": "medium",
+      "anchors": [
+        "post-selection rates",
+        "QEC cycle time"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s8",
+      "title": "Real Revenue, Not Yet Advantage: A Three-Lens Assessment of Quantum Computing's Commercial Readiness",
+      "publisher": "arXiv preprint",
+      "url": "https://arxiv.org/pdf/2612.16533",
+      "kind": "academic",
+      "publishedOn": "2026-12",
+      "accessedOn": "2026-12-29",
+      "observation": "Argues that the biggest logical-qubit demonstrations depend on error detection or on throwing runs away, and that these facts must be reported together.",
+      "establishes": "Discarded runs make headline counts hard to compare.",
+      "doesNotEstablish": "That every company omits them.",
+      "confidence": "medium",
+      "anchors": [
+        "postselection",
+        "US$7.8 billion"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s9",
+      "title": "Data for Quantum error correction below the surface code threshold",
+      "publisher": "Google Quantum AI, Zenodo",
+      "url": "https://zenodo.org/records/13273331",
+      "kind": "primary",
+      "publishedOn": "2024-08-26",
+      "accessedOn": "2026-12-29",
+      "observation": "Four archives of experiment data, 112.5 GB in total, with the 105-qubit surface-code set at 5.7 GB. Free reuse with credit.",
+      "establishes": "Raw data for a landmark result is open.",
+      "doesNotEstablish": "The internal file format, which we did not inspect.",
+      "confidence": "high",
+      "anchors": [
+        "112.5 GB",
+        "5.7 GB",
+        "Creative Commons Attribution 4.0"
+      ],
+      "problemEvidence": false
+    }
+  ]
+}

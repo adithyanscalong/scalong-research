@@ -1,0 +1,25 @@
+{
+  "name": "paper-round",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A newspaper you write in one text file. It prints itself as a website and an email.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "desk": "node --env-file-if-exists=.env desk/server.js",
+    "build": "node src/build.js",
+    "new": "node src/new.js",
+    "send": "node --env-file-if-exists=.env src/send.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource/grenze-gotisch": "^6.0.1",
+    "@fontsource/libre-caslon-condensed": "^6.0.1",
+    "@fontsource/libre-franklin": "^6.0.1",
+    "@fontsource/source-serif-4": "^6.0.2",
+    "@resvg/resvg-js": "^2.6.2",
+    "wawoff2": "^2.0.1"
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "slug": "spoken-rupee-amounts",
+  "title": "A safety check for rupee amounts spoken aloud",
+  "oneLine": "Open speech models now cover 65 Indian languages and dialects, but they are scored on words, not on whether the money came out right. Build a test for spoken amounts, plus a small layer that asks again when it is unsure.",
+  "field": "India's digital rails",
+  "researchedOn": "2026-12-29",
+  "horizon": "now",
+  "horizonReason": "The models, the recordings and the number tools are all published. The reader needs a free Hugging Face account and must accept the terms on two of the downloads [s1][s4]. No payment licence is needed, because the first build never moves money.",
+  "kind": "project",
+  "whatChanged": "In August 2026 a group at the Indian Institute of Science released SraVaani 1.0, an open speech-to-text model for 65 Indian languages and dialects, many of which had no public model before [s2]. It is about 900 MB, with an ONNX version for running outside the training tools [s1]. Separately, a volunteer has cut an older open Indian model into single-language packs of 131 MB each and fixed them to run on a phone's processor [s3]. In October 2026 an even smaller Hindi, English and Hinglish model appeared: a 29.5 MB file that works offline on a 2021 phone [s11].",
+  "crowded": "The obvious version is a Hindi voice assistant or another word-error leaderboard. Speech companies already publish scoring methods that count names, numbers and dates [s8]. A 2026 paper also splits number mistakes from other mistakes, but it is aimed at dictation and covers Hindi, Kannada and Malayalam [s5].",
+  "angle": "Test one thing only: did the rupee value survive. People do not always say 'one thousand five hundred'. They use words for one and a half, two and a half, or a quarter more. Two well-known open tools do not agree on these. The AI4Bharat number library lists such forms only for three-digit numbers, and writes the 'quarter more' word as सावा [s6]. NVIDIA's Hindi rules expect सवा, and do cover thousands and lakhs [s7]. A shared set of recordings with the correct value attached would show where the whole chain breaks. This comes from reading the two code bases; we did not run them.",
+  "hardPart": "A wrong amount can look perfectly fluent, so the system must know when it might be wrong. In the 2026 paper, ordinary word error had almost no link with expert scores for numbers in Malayalam [s5]. The other hard part is voices: SraVaani's Hindi error is 12.4% on average but 20.93% on the GramVaani set, and Bhojpuri averages 27.8% [s1]. Clean city recordings will therefore flatter any result. Results also swing by model. On one multi-accent Hindi test a cloud model got 40.8% of words wrong on payment requests, against 18.6% on read sentences, while an open research model managed 12.7% on payments [s10].",
+  "firstBuild": {
+    "what": "Write 300 Hindi amounts from Rs 10 to Rs 5 lakh, each with its plain form and any everyday form, checked by a native speaker. Record consenting speakers on ordinary phones, and add payment-style clips from IndicVoices, which was collected partly with made-up payment requests containing amounts [s4]. Run SraVaani and one 131 MB pack, turn the words into digits with NVIDIA's open rules, and compare values. Then add a read-back step that repeats the amount, or asks for the keypad, whenever the two models or two readings disagree.",
+    "effort": "Three to four weeks for one experienced developer (estimate), including finding speakers. A first run on your own voice takes a weekend (estimate).",
+    "needs": [
+      "A laptop; a graphics card helps but the ONNX versions are meant for ordinary processors",
+      "A Hugging Face account, and agreement to the access terms for SraVaani and IndicVoices",
+      "At least 10 consenting speakers from more than one district, and a native speaker to check the labels",
+      "NVIDIA NeMo-text-processing for Hindi words to digits"
+    ],
+    "doneWhen": "A public table shows, for each model, how many of 300 amounts were wrong and accepted, wrong but caught, and right but questioned. The target is no wrong amount accepted in 300 held-out recordings, which would still only show a true rate below about 1%, and no more than one in five questioned."
+  },
+  "whoCares": "People who would rather speak than type: older users, people who read little, field workers logging cash, and small shopkeepers keeping a credit book. India's UPI 123PAY service already offers feature-phone users an automated call or a missed call [s9]. Developers of voice forms for loans, farm sales and wages have the same problem.",
+  "whoPays": "Nobody was found paying for this. Treat it as a public test set that builds a reputation. Possible later payers are banks, lenders and voice-form companies that must show their number handling is safe, but that is a guess. The speakers and end users should never pay.",
+  "alreadyThere": [
+    {
+      "name": "SCRIBE",
+      "note": "The closest work. It reports number errors separately and released benchmarks, but for professional dictation in three languages, not everyday spoken amounts [s5]."
+    },
+    {
+      "name": "NVIDIA NeMo-text-processing",
+      "note": "Open rules for turning Hindi number words into digits. Its Hindi tests include quarter and half forms, but they start from perfect text, not from speech [s7]."
+    },
+    {
+      "name": "AI4Bharat indic-numtowords",
+      "note": "Open library that turns digits into words for Indian languages. Useful for making prompts; its Hindi everyday forms stop at three-digit numbers [s6]."
+    },
+    {
+      "name": "Sarvam evaluation method",
+      "note": "A speech company's guide with a score for names, numbers and dates. It is a seller's own method [s8]."
+    }
+  ],
+  "kills": [
+    "Testing shows current models already get everyday amounts right for rural speakers, so the check adds only delay.",
+    "AI4Bharat, Sarvam or NPCI publishes a spoken-amount test with real phone recordings.",
+    "Asking again so often that people give up and hand the phone to someone else."
+  ],
+  "watch": [
+    "New SraVaani and AI4Bharat releases, and whether they report number accuracy",
+    "Open changes to the Hindi and Marathi rules in NVIDIA NeMo-text-processing",
+    "Any NPCI rule on how a spoken amount must be confirmed"
+  ],
+  "skills": [
+    "Python",
+    "Running speech models",
+    "Designing fair tests",
+    "Hindi or another Indian language, or a partner who has it"
+  ],
+  "difficulty": "weeks",
+  "confidence": {
+    "level": "medium",
+    "reason": "The models, recordings and code are real and were opened. The gap is inferred from code and papers, not from a measured failure rate, which is exactly what the first build would supply."
+  },
+  "notChecked": [
+    "We did not run any model or number tool, so no error rate for spoken amounts is claimed.",
+    "We could not open NPCI's own pages on 123PAY or its paper on conversational payments. Putting this inside a live UPI payment would need a bank or licensed partner; we did not check the exact terms.",
+    "Bhashini's API documentation did not load, so who may get a key is unconfirmed. The first build does not use it.",
+    "We did not check whether IndicVoices payment clips can be filtered by label, or how their amounts are written.",
+    "The number tools for Tamil, Telugu, Bengali and other languages were not examined."
+  ],
+  "reviewBy": "2027-06-30",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "SraVaani 1.0 model card",
+      "publisher": "ARTPARK and Indian Institute of Science",
+      "url": "https://huggingface.co/ARTPARK-IISc/SraVaani-1.0",
+      "kind": "primary",
+      "publishedOn": "2026-08",
+      "accessedOn": "2026-12-29",
+      "observation": "Open model of about 430 million parameters and 900 MB, for 65 Indian languages and dialects. Access requires agreeing to share account details. Lists word error by language and test set.",
+      "establishes": "A usable model exists, with public error figures that are much worse for some languages and test sets.",
+      "doesNotEstablish": "Nothing about accuracy on amounts. The figures are the authors' own.",
+      "confidence": "high",
+      "anchors": [
+        "65 Indian languages and dialects",
+        "900 MB",
+        "20.93"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "SraVaani 1.0: Scaling Inclusive Speech Recognition for Indic Languages",
+      "publisher": "arXiv",
+      "url": "https://export.arxiv.org/abs/2608.08235",
+      "kind": "academic",
+      "publishedOn": "2026-08-08",
+      "accessedOn": "2026-12-29",
+      "observation": "Paper describing training on 31,255 hours of unlabelled speech and testing on eight benchmarks.",
+      "establishes": "The release date, coverage and method.",
+      "doesNotEstablish": "Independent confirmation of the results.",
+      "confidence": "high",
+      "anchors": [
+        "31,255 hours",
+        "65 Indian languages"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "IndicConformer per-language ONNX packs",
+      "publisher": "nmukthap on Hugging Face",
+      "url": "https://huggingface.co/nmukthap/vertexvoice-indic",
+      "kind": "practitioner",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A volunteer's nine single-language packs of 131 MB each, changed so they run on a phone processor. Accuracy was checked on one clip per language, 61 words in all.",
+      "establishes": "Small packs exist, and somebody has worked through the phone-specific faults.",
+      "doesNotEstablish": "Real accuracy. One clip per language is far too few.",
+      "confidence": "medium",
+      "anchors": [
+        "131 MB each",
+        "61 words total",
+        "80.3%"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "IndicVoices: Towards building an Inclusive Multilingual Speech Dataset for Indian Languages",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2403.01926",
+      "kind": "academic",
+      "publishedOn": "2024-03",
+      "accessedOn": "2026-12-29",
+      "observation": "Describes collecting speech in 22 languages, including acted digital payment requests built from templates with bank names, account numbers and amounts.",
+      "establishes": "Recordings of payment-style speech were deliberately collected.",
+      "doesNotEstablish": "That amounts are labelled with their value, or that everyday number forms are well covered.",
+      "confidence": "high",
+      "anchors": [
+        "Digital financial transactions",
+        "small to large"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s5",
+      "title": "SCRIBE: Diagnostic Evaluation and Rich Transcription Models for Indic ASR",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2605.20712",
+      "kind": "academic",
+      "publishedOn": "2026-05",
+      "accessedOn": "2026-12-29",
+      "observation": "Splits errors into words, punctuation, numbers and special terms. For Malayalam, overall word error had no significant link with expert ratings of number accuracy, while the number-specific rate had a strong one.",
+      "establishes": "Overall word error is a poor guide to whether numbers are right.",
+      "doesNotEstablish": "How often everyday spoken rupee amounts fail.",
+      "confidence": "high",
+      "anchors": [
+        "ERnum",
+        "IN22-Legal",
+        "0.92"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "indic-numtowords Hindi number table",
+      "publisher": "AI4Bharat on GitHub",
+      "url": "https://raw.githubusercontent.com/AI4Bharat/indic-numtowords/master/indic_numtowords/hin/data/nums.py",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The table of everyday Hindi variants runs from 125 to 975 and spells the quarter-more word with a long first vowel.",
+      "establishes": "This library offers no everyday variant for amounts such as 1,500 or 2,500 in that table.",
+      "doesNotEstablish": "How the library behaves when run, or how often people use these forms.",
+      "confidence": "high",
+      "anchors": [
+        "variations_dict",
+        "सावा सौ",
+        "\"975\""
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "Hindi number test cases for words to digits",
+      "publisher": "NVIDIA NeMo-text-processing on GitHub",
+      "url": "https://raw.githubusercontent.com/NVIDIA/NeMo-text-processing/main/tests/nemo_text_processing/hi/data_inverse_text_normalization/test_cases_cardinal.txt",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Test pairs of Hindi number words and digits, including half and quarter forms in hundreds and thousands.",
+      "establishes": "Open rules exist for these forms when the text is already correct.",
+      "doesNotEstablish": "That they work on the output of a speech model.",
+      "confidence": "high",
+      "anchors": [
+        "सवा सात सौ~७२५",
+        "सवा सोलह सौ~१६२५"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s8",
+      "title": "Evaluating Indian language ASR",
+      "publisher": "Sarvam AI",
+      "url": "https://www.sarvam.ai/blogs/evaluating-indian-language-asr",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A speech company explains why word error misleads for Indian languages and proposes a score for names, places, numbers and dates.",
+      "establishes": "Number-aware scoring is already on sellers' minds, so a general leaderboard is not new.",
+      "doesNotEstablish": "Neutral evidence about any model's accuracy.",
+      "confidence": "medium",
+      "anchors": [
+        "Entity Preservation Score",
+        "Numeric Format Variability"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s9",
+      "title": "UPI 123PAY",
+      "publisher": "Digital India",
+      "url": "https://www.digitalindia.gov.in/?p=6741",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Government page listing four ways to pay from a feature phone, including an automated call and a missed call.",
+      "establishes": "Official payment routes exist for people without a smartphone.",
+      "doesNotEstablish": "How many people use them, or whether amounts are spoken or keyed.",
+      "confidence": "medium",
+      "anchors": [
+        "feature phone users",
+        "missed call-based approach"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s10",
+      "title": "LAHAJA: A Robust Multi-accent Benchmark for Evaluating Hindi ASR Systems",
+      "publisher": "arXiv (AI4Bharat)",
+      "url": "https://arxiv.org/pdf/2408.11440",
+      "kind": "academic",
+      "publishedOn": "2024-08-21",
+      "accessedOn": "2026-12-29",
+      "observation": "12.5 hours from 132 speakers. A cloud model scored 63.2% WER on the numbers, dates and names task and 40.8% on digital-payment requests, far worse than on read sentences.",
+      "establishes": "Numbers and payment talk are where Hindi speech recognition breaks.",
+      "doesNotEstablish": "Current 2026 model performance on the same task.",
+      "confidence": "high",
+      "anchors": [
+        "Task of five",
+        "63.2",
+        "40.8",
+        "132 speakers"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s11",
+      "title": "Shruti model card",
+      "publisher": "Udgam Labs on Hugging Face",
+      "url": "https://huggingface.co/udgamlabs/shruti",
+      "kind": "primary",
+      "publishedOn": "2026-10",
+      "accessedOn": "2026-12-29",
+      "observation": "A 55M-parameter Hindi, English and Hinglish model, 29.5 MB at 4-bit, timed on a Galaxy F62 with 80 MB peak memory. It writes numbers as words; noise and music were not tested.",
+      "establishes": "Offline Hindi speech runs on an older mid-range phone in a tiny footprint.",
+      "doesNotEstablish": "Accuracy on spoken amounts or in noisy shops; the WER figures are self-measured.",
+      "confidence": "medium",
+      "anchors": [
+        "29.5 MB",
+        "80 MB",
+        "Galaxy F62",
+        "Noise and music were not tested"
+      ],
+      "problemEvidence": false
+    }
+  ]
+}

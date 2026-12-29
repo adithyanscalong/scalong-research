@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best tech ideas</title>
+<meta name="claude:search" content="A reading page of eight researched technology project ideas, each with what changed, the angle, a first build, what would stop it and its sources. Opens with a chart of how long each first build takes, on a dark plum background. Also a project shortlist, side project ideas or idea report.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--up:#281a2f;--ink:#fff;--soft:#d3c6db;--rose:#ff8fa3;--dusk:#8f7aa8;--line:#46344f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.band>*{max-width:1160px;margin-inline:auto}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:300;letter-spacing:-.02em;text-wrap:balance;margin-block:0}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05}
+h2{font-size:clamp(27px,3.6vw,38px);line-height:1.12}
+h3{font-size:16px;font-weight:600;margin:0 0 4px}
+p{margin:0 0 14px}
+a{color:var(--rose);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--rose);outline-offset:4px;border-radius:2px}
+.lede{color:var(--soft);margin-block:18px 30px}
+.lede span{display:block;max-width:64ch}
+.chart a{display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr);gap:4px 24px;align-items:center;min-height:52px;color:inherit;text-decoration:none;border-top:1px solid var(--line)}
+.chart a:hover b{text-decoration:underline}
+.chart b{font-weight:500;line-height:1.3}
+.bar{position:relative;height:28px;}
+.bar i{position:absolute;inset-block:4px;background:var(--dusk);border-radius:3px}
+.bar em{position:absolute;top:2px;font:500 14px/24px Inter,sans-serif;padding-inline:10px;white-space:nowrap;color:var(--soft)}
+.first i{background:var(--rose)}
+.note{color:var(--soft);font-size:14px;margin-top:14px}
+.idea{border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(28px,5vw,72px)}
+.when{color:var(--rose);font-weight:500;font-size:15px;margin-bottom:10px}
+.sum{color:var(--soft);margin-top:16px}
+.build{background:var(--up);border-radius:6px;padding:20px 22px;margin-block:6px 18px}
+.build p:last-child{margin:0}
+.src{font-size:14px;color:var(--soft)}
+.more{background:var(--up)}
+.more h3{color:var(--rose);margin:28px 0 6px;font-size:18px}
+.more ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 40px}
+.more li{padding-block:10px;border-top:1px solid var(--line)}
+.more li b{display:block;font-weight:500}
+.more li{color:var(--soft)}.more li b{color:var(--ink)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.chart a{grid-template-columns:minmax(0,1fr);padding-block:10px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band">
+<h1>Eight tech ideas worth your time, and how long each takes to try</h1>
+<p class="lede"><span>Start with spoken rupee amounts: you can test it on your own voice in a weekend. No paying customer was found for any of these, so treat them as things to build, learn from and publish before calling them businesses.</span></p>
+<nav class="chart" id="chart" aria-label="Ideas by length of first build"></nav>
+<p class="note">Weeks for one experienced developer to finish the first build. These are our estimates; some assume part-time work. Tap an idea to jump to it.</p>
+</header>
+<main id="ideas"></main>
+<section class="band more">
+<h2>Eighteen more, in a line each</h2>
+<div id="more"></div>
+</section>
+<footer class="band"><p class="note">Desk research, December 2026. Nobody was interviewed and none of the tools were run. We re-read main facts behind every idea at the sources, though not every claim. Biology is set aside for now.</p></footer>
+<script>
+{
+const I=[
+{id:"rupee",t:"Check that rupee amounts spoken aloud are heard correctly",w:[3,4],l:"3 to 4 weeks; first test in a weekend",when:"Build now",
+s:"Voice apps are scored on words. For a shop ledger or a payment, only one thing really matters: did the amount come out right?",
+c:"Speech models small enough to work offline now exist. One Hindi and Hinglish model is a 29.5 MB file that runs on a 2021 phone. But spoken numbers are hard: on one multi-accent Hindi test, a big cloud model got 40.8% of words wrong on payment requests, against 18.6% on read sentences. An open research model did much better, at 12.7% on payments, so results vary widely by model.",
+a:"Test only the rupee value, including everyday forms such as “dhai sau” (250). When the system is unsure, it repeats the amount back or asks for the keypad. Two of our researchers reached this idea separately.",
+b:"Record 300 Hindi amounts from ₹10 to ₹5 lakh, run two open speech models, turn the words into digits, and compare. Then add the read-back step.",
+d:"a public table shows how many amounts were wrong and accepted, wrong but caught, and right but questioned.",
+k:"Current models may already get amounts right for most speakers, or people may simply prefer the keypad.",
+r:[["Hindi accent test","https://arxiv.org/pdf/2408.11440"],["Shruti offline model","https://huggingface.co/udgamlabs/shruti"],["SraVaani, 65 languages","https://huggingface.co/ARTPARK-IISc/SraVaani-1.0"]]},
+{id:"undo",t:"Test whether an AI agent’s actions can really be undone",w:[2,3],l:"2 to 3 weeks",when:"Build now",
+s:"AI agents can now post invoices and move stock in business software. Tools label actions as safe or risky, but we found almost nobody running the undo and checking what is left behind.",
+c:"Frappe, the framework under the open-source accounting system ERPNext, now includes a server that lets agents submit and cancel documents. It is on by default for new sites.",
+a:"Whether something can be undone depends on the moment. In India an e-invoice can be cancelled only within 24 hours. In ERPNext a cancelled document can never be made active again. So measure it, and give each action an “undo receipt” listing what still differs.",
+b:"Run the free ERPNext demo, script 20 action-and-undo pairs, and compare the database before, after and after the undo.",
+d:"all 20 pairs run three times from a fresh install with the same result, and the receipts are published.",
+k:"Results from a clean install may not carry over to real companies. A close rival project could also add live tests first; then join it.",
+r:[["Frappe agent server","https://docs.frappe.io/framework/guides-integration/mcp.md"],["E-invoice 24-hour rule","https://docs.frappe.io/erpnext/e-invoice-failed-or-cancel.md"],["Rival: Reversibility Classes","https://arxiv.org/pdf/2611.22075"]]},
+{id:"phone",t:"A lost-phone drill that finds the accounts you could not get back",w:[4,5],l:"about 4 to 5 weeks",when:"Build now",
+s:"Map how your accounts, phone and SIM unlock each other. Switch the phone off for an hour. See what still opens.",
+c:"More of our sign-in now lives on the phone. At the large services in a 2026 industry index, passkeys made up 36% of successful sign-ins, up from 26%. In India, six messaging apps are due to check from 1 January 2027 that your registered SIM is in the phone.",
+a:"Most security tools ask how a thief gets in. This asks how you get locked out. Public data is thin: in the 2FA Directory, only 195 of 2,455 services with a second sign-in step list a recovery link.",
+b:"A web page that runs only in the browser and never asks for a password. You tick what each account accepts; it removes the phone and SIM and shows what no longer opens. Then write up how 50 services let people back in.",
+d:"ten people have done the drill, and at least 90% of the page’s predictions match what really opened.",
+k:"Apple and Google could add a “pretend I lost this phone” test, or people may not want to list their accounts.",
+r:[["Passkey Index 2026","https://fidoalliance.org/wp-content/uploads/2026/10/Passkey-Index-October-2026.pdf"],["SIM checks in India","https://internetfreedom.in/sim-binding-starts-on-1-january-2027-dot-has-not-published-the-directions-that-require-it/"],["2FA Directory data","https://api.2fa.directory/v4/all.json"]]},
+{id:"satellite",t:"A repeatable satellite dead zone for testing phone apps",w:[1,2],l:"1 to 2 weeks",when:"One to two years",
+s:"Phones can now send ordinary app data through satellites. The link drops in a rhythm that most apps were never tested against.",
+c:"In December 2026, researchers measured how Starlink’s phone service fails. Coverage is reshuffled every 15 seconds, one in five reshuffles breaks the radio link, and a typical break stops data for 1.848 seconds. The measurements come from US sites only.",
+a:"That is a pattern, so it can be replayed. Put it into an app’s automatic tests and check that every action is sent exactly once. The same discipline should help apps on weak 2G and 4G.",
+b:"About 200 lines of code driving Toxiproxy, a free network-fault tool, with a sample form app and a server that counts missing and duplicate submissions.",
+d:"200 form submissions in a one-hour run produce exactly 200 records, and a deliberately careless app fails the same test.",
+k:"Google or Apple could ship a realistic satellite mode, or ordinary weak-network testing may find the same bugs.",
+r:[["Starlink measurements","https://arxiv.org/pdf/2612.00709"],["Android satellite guide","https://developer.android.com/develop/connectivity/satellite/constrained-networks"],["Toxiproxy","https://github.com/shopify/toxiproxy"]]},
+{id:"review",t:"Show reviewers what a code change does, not only what it says",w:[2,3],l:"2 to 3 weeks",when:"Build now",
+s:"Run the old and new code on the same inputs and hand the reviewer a few results that changed.",
+c:"Finding changed behaviour automatically is now fairly reliable: a 2026 research tool exposed a difference in 78.2% of 463 Python code changes. Written AI review helps less than hoped. In a test with 29 experts it did not help them find more serious bugs, and it saved no time.",
+a:"Don’t let AI guess whether a change was intended; one tool’s guess was right only 55% of the time it raised an alarm. Show at most five cases, such as “this gave 10.00, now gives 9.99”, and have the author mark each as intended or not.",
+b:"Make one-page reports for 20 small Python changes, plant bugs in half, and ask a few developers to review with and without the page.",
+d:"you have a table of bugs caught and minutes spent. “It didn’t help” still counts, because we found no published answer.",
+k:"Reviewers may catch no more bugs with the page, or GitHub could ship the same thing free.",
+r:[["DiffTestGen","https://arxiv.org/pdf/2607.16024"],["AI review experiment","https://arxiv.org/abs/2411.11401v3"],["Testora","https://arxiv.org/html/2503.18597v3"]]},
+{id:"heat",t:"Heat insurance that pays for hot nights, not only hot afternoons",w:[2,3],l:"2 to 3 weeks",when:"One to two years",
+s:"Heat cover for low-paid women in India mostly pays when the afternoon temperature crosses a line. Many homes stay hot all night on days that never cross it.",
+c:"One product covered 225,000 women through the SEWA union but paid back only about 2.27% of its premiums. The case study says night temperature also matters to heat stress.",
+a:"Use real indoor readings to grade the rules that trigger a payout. Our own quick, unreviewed check counted nights when the typical home stayed at 32°C or more. In Delhi, 36 of 39 followed a day that peaked below 43°C, a level one product uses. In Yavatmal it was 37 of 71, so the gap depends on the place.",
+b:"An open notebook that scores five payout rules against public indoor temperature data, then replays them on past weather to see how often each would have paid.",
+d:"one command prints the hot nights caught, missed and wrongly flagged for each rule, at two or more sites.",
+k:"A plain “warm night” rule may do nearly as well, or night payouts may be so frequent that cover becomes too expensive.",
+r:[["SEWA case study (ILO)","https://social-justice-coalition.ilo.org/sites/default/files/2026-06/SEWAs%20journey%20towards%20climate%20resilience%20final%20-%20ILO%20Case%20Study%20.pdf"],["Indoor heat data","https://pmc.ncbi.nlm.nih.gov/articles/PMC9184534/"],["Weather history","https://open-meteo.com/en/docs/historical-weather-api"]]},
+{id:"robot",t:"Tell a cheap robot arm its camera has moved, before it fails",w:[2,3],l:"2 to 3 weeks; no robot needed",when:"Build now",
+s:"Low-cost robot arms learn from recorded examples, then fail when the setup shifts slightly.",
+c:"In tests on an arm costing about $200, moving the wrist camera 2 cm cut one leading model’s towel folding from 100% to 40%. Each condition had only 15 trials.",
+a:"Others check the training recordings. Check the setup on the day instead, and name the problem: “the wrist camera has moved left”, not just “success is low”.",
+b:"Start with a webcam and a public set of recordings. Move the camera, change the exposure, swap the cameras, and have the tool name each change. Buy an arm only once this works.",
+d:"in 100 blind trials it catches at least 45 of 50 changes with no more than 3 false alarms. These targets are ours.",
+k:"The popular LeRobot toolkit could add the same check, so aim to contribute it there. Newer models may also stop caring about camera position.",
+r:[["Robot arm benchmark","https://arxiv.org/pdf/2605.20774"],["Lighting test","https://arxiv.org/pdf/2611.13810"],["Rival: RoboAudit","https://github.com/parkjb0826/roboaudit"]]},
+{id:"proof",t:"Small software libraries that arrive with a proof",w:[4,8],l:"4 to 8 weeks",when:"Long bet: three years or more",
+s:"AI can now write code along with a mathematical proof that it follows its rules. The bet is that small, risky libraries will come with one.",
+c:"Someone attacked a compression library with proved code using over 105 million test runs. The proved part had no memory faults. The bugs were in the language’s own runtime and in a file reader nobody had proved.",
+a:"The weak point has moved to the edges of the proof. So publish a tiny library with a one-page list of what the proof does not cover, then attack exactly those parts.",
+b:"A reader for payment QR codes, using Hong Kong’s public specification and a free proof tool. Use made-up payment details only.",
+d:"one command re-checks every proof, and the reader survives 10 million odd inputs without a crash.",
+k:"Ordinary testing may find the same faults for much less effort, and we found nobody buying proved general-purpose libraries.",
+r:[["The 105 million-run attack","https://kirancodes.me/posts/log-who-watches-the-watchers.html"],["lean-zip","https://github.com/kim-em/lean-zip"],["QR specification","https://www.hkma.gov.hk/media/chi/doc/key-functions/financial-infrastructure/infrastructure/retail-payment-initiatives/Common_QR_Code_Specification.pdf"]]}
+];
+const M={"Build now":[["Do AI voice marks survive WhatsApp?","New. Send marked AI voices through real voice notes and see whether the hidden mark can still be read. Two phones and two weekends."],["Faults planted in open chips","New. Break small public chip designs on purpose and count how many breaks their own tests notice."],["Time-of-day electricity bills","Turn Indian states’ rules into tested code and show, in rupees, where they are unclear."],["A flood map for rice that admits doubt","Use two radar wavelengths from the NASA-ISRO satellite to mark fields as “cannot tell”."]],
+"One to two years":[["Captions for noisy tables","New. For glasses and phones: decide what to show, and when to say “unclear”, when several people talk at once."],["Withdraw data consent without a smartphone","A paper slip and phone-call route that works when a family shares one number."],["Shopping agents that ask first","An open test of whether an agent stops and asks when its maker is being paid."],["Home-made apps that keep their promises","Refuse any AI edit that breaks an example the owner approved."],["Offline image descriptions that admit doubt","For blind computer users: mark what a small local model is unsure about."],["Replacement parts that fit","Check a scanned part with a few measurements and a small test print before the full print."],["A watch on digital ID requests","Read the EU’s public registers and flag organisations asking for unusual amounts of data."]],
+"Three years or more":[["Agents that trade shifts for you","First measure whether they understood what you wanted."],["AI models that live in cheap storage","Test swappable language packs for tiny chips, starting with Hindi."],["New security keys for old devices","Swap factory keys for quantum-safe ones without killing the device in a power cut."],["Safe rooftop solar promises","Help a home judge how much power it can promise to sell tomorrow."],["Replaceable robot fingertips","A shared way to calibrate touch sensors, so a worn one can be swapped."],["Recheck quantum computing claims","Rebuild headline results from raw data and add what was left out."],["A blind test for crushed-rock carbon credits","See whether soil samples can really find the carbon removed."]]};
+const $=i=>document.getElementById(i);
+$("chart").innerHTML=I.map((o,n)=>{const [a,b]=o.w,left=b>5;return `<a href="#${o.id}"${n?"":' class="first"'}><b>${o.t}</b><span class="bar"><i style="left:${a*12.5-(a===b?1:0)}%;width:${(b-a)*12.5}%"></i><em style="${left?`right:${100-a*12.5}%`:`left:${b*12.5}%`}">${o.l.split(";")[0]}</em></span></a>`}).join("");
+$("ideas").innerHTML=I.map(o=>`<section class="band idea" id="${o.id}"><div class="cols"><div><p class="when">${o.when}</p><h2>${o.t}</h2><p class="sum">${o.s}</p></div><div><h3>What changed</h3><p>${o.c}</p><h3>The angle</h3><p>${o.a}</p><div class="build"><h3>First build: ${o.l}</h3><p>${o.b}</p><p><strong>Done when</strong> ${o.d}</p></div><h3>What could stop it</h3><p>${o.k}</p><p class="src">Sources: ${o.r.map(([n,u])=>`<a href="${u}">${n}</a>`).join(", ")}</p></div></div></section>`).join("");
+$("more").innerHTML=Object.entries(M).map(([h,x])=>`<h3>${h}</h3><ul>${x.map(([t,d])=>`<li><b>${t}</b>${d}</li>`).join("")}</ul>`).join("");
+}
+</script>
+</body>
+</html>

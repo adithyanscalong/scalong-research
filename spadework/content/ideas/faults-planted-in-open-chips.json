@@ -1,0 +1,197 @@
+{
+  "slug": "faults-planted-in-open-chips",
+  "title": "Plant faults in open chip designs and see whether their tests notice",
+  "oneLine": "AI can now draft a whole processor design in hours. The slow part is knowing whether it is right. Take small public chip designs, break them on purpose in many small ways, and publish how many breaks their own tests catch.",
+  "field": "Open chips",
+  "horizon": "now",
+  "horizonReason": "The designs, the tests and the fault-planting tool are all free, and it runs on an ordinary computer.",
+  "kind": "project",
+  "whatChanged": "In 2026 the company Verkor reported that its AI agent took a small RISC-V processor from idea to a factory-ready layout in 12 hours [s1]. The layout used an academic practice process, and the paper is the maker's own account. Cheap shared manufacturing has grown too: Tiny Tapeout, which puts many small designs on one chip, planned for thousands more projects in September 2026 [s2].",
+  "crowded": "The crowded version is an AI that writes chip code, or one that writes the tests. Both have benchmarks and many papers; one 2026 system trains models to write tests using only open tools [s3].",
+  "angle": "Check the checkers people already use. A test can run a design thoroughly without checking a single output, and so accept a broken one [s3]. When GPT-4 wrote both the chip code and its first tests, 22% to 29% of designs that passed were still wrong [s4]. Those are laboratory exercises. We found nobody publishing the same measure for small public designs that people really send to be made. A free tool, MCY, already plants thousands of small faults and reports which ones a test misses [s5]. The contribution is the survey and plain advice, not a new tool.",
+  "hardPart": "Some planted faults change nothing that matters, and counting them would be unfair to the author; MCY uses formal proof to filter those out [s5], which can be slow. A paper on similar methods warns that a surviving fault may simply not show within the time examined [s6]. Public projects also differ in layout, so expect to repair many builds by hand. Name results kindly: these are mostly learners, so tell them first and help fix the tests.",
+  "firstBuild": {
+    "what": "Pick 20 small digital designs from public Tiny Tapeout projects that include an automated test; the official template comes with a test folder [s7]. Run each design's own test, then use MCY [s5] to plant up to 200 faults in each and count how many are caught. For the three weakest, write one better check each and offer it to the author.",
+    "effort": "Estimate: three to four weeks part-time for someone who knows some Verilog; longer if new to it.",
+    "needs": [
+      "A computer running Linux, or Windows with WSL",
+      "Yosys, MCY, Icarus Verilog and cocotb, all free",
+      "Basic knowledge of digital logic",
+      "Permission from authors before naming a weak result"
+    ],
+    "doneWhen": "A public table shows, for 20 designs, faults planted, faults that matter and faults caught, rerunnable with one command, and at least three improved tests have been offered to their authors."
+  },
+  "whoCares": "Students and hobbyists who wait months for a chip and cannot patch it afterwards, teachers who mark such projects, and small teams tempted to trust AI-written designs. It is also a low-cost way into chip work from India, with no factory or paid tools.",
+  "whoPays": "We found nobody paying for this survey. Checking is a real cost in industry: one 2026 study estimated it at 49% of chip project effort [s3]. Consulting or teaching could follow, but that is a guess.",
+  "alreadyThere": [
+    {
+      "name": "MCY",
+      "note": "The free fault-planting tool from YosysHQ [s5]. It measures one design at a time and publishes no survey that we found."
+    },
+    {
+      "name": "CheckmateRTL",
+      "note": "A 2026 research system that trains models to write better chip tests with open tools [s3]."
+    },
+    {
+      "name": "Open assertion checker",
+      "note": "A 2026 method that plants faults to reject weak AI-written checks, using Yosys-based tools [s6]."
+    }
+  ],
+  "kills": [
+    "Most public designs have no automated test, so there is too little to measure.",
+    "Nearly all tests catch nearly everything, which would be good news and a short post.",
+    "Tiny Tapeout adds fault planting to its own submission checks.",
+    "Repairing other people's builds takes more time than the measuring."
+  ],
+  "watch": [
+    "Verkor releasing its design files, as its paper says it will",
+    "Tiny Tapeout changing its test requirements",
+    "AI-designed chips reported as working after manufacture"
+  ],
+  "skills": [
+    "Verilog and digital logic",
+    "Open chip tools",
+    "Test design",
+    "Working with open-source authors"
+  ],
+  "difficulty": "weeks",
+  "confidence": {
+    "level": "medium",
+    "reason": "The tool is documented and the weakness of tests is shown in research. How weak the tests in public hobby designs are is unknown; that is what the project would find out."
+  },
+  "notChecked": [
+    "We did not run MCY or any design.",
+    "We did not count how many Tiny Tapeout projects include a working test.",
+    "Verkor's claims are its own, and we found no report of the chip being manufactured.",
+    "The industry effort figure was read in a paper that cites it, not in the original study."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Design Conductor: An agent autonomously builds a 1.5 GHz Linux-capable RISC-V CPU",
+      "publisher": "Verkor (arXiv)",
+      "url": "https://arxiv.org/html/2603.08716",
+      "kind": "vendor",
+      "publishedOn": "2026-08-24",
+      "accessedOn": "2026-12-30",
+      "observation": "The company says its agent built several versions of a processor layout in 12 hours, using the ASAP7 practice process.",
+      "establishes": "What the maker claims its agent produced.",
+      "doesNotEstablish": "That the chip works; no manufacture is reported in what we read.",
+      "confidence": "medium",
+      "anchors": [
+        "In 12 hours and fully autonomously",
+        "ASAP 7nm PDK"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s2",
+      "title": "Updating the community at ORConf",
+      "publisher": "Tiny Tapeout",
+      "url": "https://tinytapeout.com/news/orconf-2026/",
+      "kind": "primary",
+      "publishedOn": "2026-09-18",
+      "accessedOn": "2026-12-30",
+      "observation": "The project reports growth and plans for thousands more small designs.",
+      "establishes": "Shared chip making for small designs is active and growing.",
+      "doesNotEstablish": "How many designs are tested well.",
+      "confidence": "high",
+      "anchors": [
+        "ORConf",
+        "thousands more projects"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "From Coverage to Checking: A Post-Training Recipe for SystemVerilog Testbench Stimulus and Checking",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2612.17179",
+      "kind": "academic",
+      "publishedOn": "2026-12",
+      "accessedOn": "2026-12-30",
+      "observation": "The authors explain that a test can exercise a design without checking outputs, and cite a study putting verification at 49% of project effort.",
+      "establishes": "Running a design is not the same as checking it.",
+      "doesNotEstablish": "How often this happens in public hobby designs.",
+      "confidence": "high",
+      "anchors": [
+        "without checking a single output",
+        "49%"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s4",
+      "title": "AutoVeriFix",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2509.08416",
+      "kind": "academic",
+      "publishedOn": "2025-09",
+      "accessedOn": "2026-12-30",
+      "observation": "Before coverage feedback, 22% to 29% of GPT-4 designs that passed the generated tests were wrong; feedback brought it below 9%.",
+      "establishes": "AI-written tests can pass wrong designs, and better tests help.",
+      "doesNotEstablish": "Rates for newer models or for human-written tests.",
+      "confidence": "high",
+      "anchors": [
+        "ranges from 22% to 29%",
+        "28.4%"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "Mutation Cover with Yosys (MCY)",
+      "publisher": "YosysHQ",
+      "url": "https://github.com/YosysHQ/mcy",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-30",
+      "observation": "The tool plants thousands of small changes, filters out harmless ones with formal methods, and shows which the test misses.",
+      "establishes": "A free tool for this measurement exists.",
+      "doesNotEstablish": "How long it takes on typical public designs.",
+      "confidence": "high",
+      "anchors": [
+        "1000s of mutations",
+        "ISC license"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "Closing the Loop on LLM-Generated RTL Assertions with Quality-Aware Formal Verification",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2606.21451",
+      "kind": "academic",
+      "publishedOn": "2026-06",
+      "accessedOn": "2026-12-30",
+      "observation": "A framework uses planted faults to reject weak checks and warns that some faults do not show within the explored window.",
+      "establishes": "Planted faults are a recognised way to judge checks, with limits.",
+      "doesNotEstablish": "Results on community designs.",
+      "confidence": "high",
+      "anchors": [
+        "effective kill rate",
+        "open-source framework"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "Tiny Tapeout Verilog project template",
+      "publisher": "Tiny Tapeout (GitHub)",
+      "url": "https://github.com/TinyTapeout/ttsky-verilog-template",
+      "kind": "primary",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-30",
+      "observation": "The official starting template includes a test folder and asks authors to adapt the testbench.",
+      "establishes": "Projects begin with a place for automated tests.",
+      "doesNotEstablish": "That authors write good tests.",
+      "confidence": "high",
+      "anchors": [
+        "Adapt the testbench to your design"
+      ],
+      "problemEvidence": false
+    }
+  ],
+  "researchedOn": "2026-12-30",
+  "reviewBy": "2027-06-30"
+}

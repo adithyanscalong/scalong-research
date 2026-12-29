@@ -1,0 +1,78 @@
+{
+  "picks": [
+    {
+      "slug": "spoken-rupee-amounts",
+      "why": "The quickest honest answer on this list: a first test on your own voice takes a weekend. It suits India, needs nobody's permission, and the test set is useful even if today's models do well."
+    },
+    {
+      "slug": "voice-note-watermark-test",
+      "why": "Two phones and a laptop are enough. Laboratory work shows hidden marks can be lost in compression, and we found nobody checking a real voice note."
+    },
+    {
+      "slug": "tested-undo-for-business-agents",
+      "why": "It is free to run and produces a clear table. Businesses are starting to let agents post invoices, and labels alone cannot say what an undo leaves behind."
+    },
+    {
+      "slug": "lost-phone-recovery-drill",
+      "why": "Anyone can use the result, including families who share one phone. It becomes more timely as passkeys spread and SIM checks begin in India."
+    },
+    {
+      "slug": "satellite-gap-test-harness",
+      "why": "The smallest engineering job here, at one to two weeks. The same tests should help apps on weak ordinary networks, so the work is not wasted if satellite service is slow to arrive."
+    }
+  ],
+  "threads": [
+    {
+      "title": "Checking is becoming harder than making",
+      "finding": "AI now produces code, chip designs and part drawings quickly. The open question in each case is whether the result is right, and a small, careful test can be worth more than another generator.",
+      "ideas": [
+        "behaviour-diff-review",
+        "faults-planted-in-open-chips",
+        "small-parsers-with-proofs",
+        "measured-replacement-parts",
+        "home-made-app-promises"
+      ]
+    },
+    {
+      "title": "A useful system says when it does not know",
+      "finding": "Several ideas win by refusing to guess: ask again about an amount, mark a field as 'cannot tell', or say a picture detail is unsure. The measure is how often it is wrong when it does answer.",
+      "ideas": [
+        "spoken-rupee-amounts",
+        "rice-flood-radar-that-abstains",
+        "offline-image-description-that-hedges",
+        "captions-that-cope-with-many-voices"
+      ]
+    },
+    {
+      "title": "Rules arrive before anyone checks them",
+      "finding": "New rules on digital identity, AI marks, data consent and paid agents say what must happen. We found few independent tests of whether it does, which leaves room for a small public one.",
+      "ideas": [
+        "who-asks-for-your-id-watch",
+        "voice-note-watermark-test",
+        "consent-you-can-withdraw-by-phone",
+        "paid-agent-must-ask-first"
+      ]
+    },
+    {
+      "title": "Averages hide the failure that hurts",
+      "finding": "Word error, daily peak temperature and errors per round all look tidy while missing the wrong amount, the hot night or the slow machine. Choosing a better measure is often the whole project.",
+      "ideas": [
+        "spoken-rupee-amounts",
+        "night-heat-insurance-trigger",
+        "recompute-quantum-claims",
+        "rock-weathering-blind-test"
+      ]
+    },
+    {
+      "title": "Test the bad day, not the demo",
+      "finding": "Phones get lost, power fails, links drop and cameras move. These ideas cause the bad day on purpose and count what survives.",
+      "ideas": [
+        "lost-phone-recovery-drill",
+        "satellite-gap-test-harness",
+        "boot-key-change-that-survives-power-cuts",
+        "robot-arm-setup-check",
+        "tested-undo-for-business-agents"
+      ]
+    }
+  ]
+}

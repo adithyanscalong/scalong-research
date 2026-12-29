@@ -1,0 +1,249 @@
+{
+  "slug": "small-parsers-with-proofs",
+  "title": "Everyday libraries that arrive with a proof",
+  "oneLine": "AI can now write machine-checked proofs along with code. The bet is that small, risky libraries will ship with a proof that anyone can re-check. Start with one tiny payment QR reader, and be honest about what the proof leaves out.",
+  "field": "Software made by AI",
+  "researchedOn": "2026-12-29",
+  "horizon": "later",
+  "horizonReason": "One full library has been written and proved mostly by AI [s1], but the proof system around it still had serious bugs in 2026 [s2][s3]. We found no package site that checks proofs. Ordinary developers relying on this is three or more years away, in our judgement.",
+  "kind": "bet",
+  "whatChanged": "The lean-zip project holds a compression library written in Lean, a language whose programs can carry proofs. Its page says loosely supervised AI agents wrote both the code and more than 1,100 theorems, and that automatic checks re-run the proofs on every change [s1]. A 2025 benchmark had already found that general models could produce verified code for 82% of its Dafny tasks but only 27% of its Lean tasks [s4].",
+  "crowded": "Startups and labs racing to build a better AI prover, and large efforts on cryptography. A team at Runtime Verification, for example, has linked Rust code to Lean proofs for cryptographic code, with people still supplying the difficult steps [s6]. One person should not compete there.",
+  "angle": "The weak point has moved from the proof to its edges. When someone attacked lean-zip with over 105 million test runs, the proved code had no memory faults. The bugs were in Lean's own runtime and in an archive reader nobody had proved [s2]. So publish a small library with a one-page \"what this proof does not cover\" list, and attack exactly those parts. We found no common format for such a list.",
+  "hardPart": "Saying what \"correct\" means. A proof only shows that code matches its written rule, and the rule can be too weak. A tool that plants faults in Dafny programs found five weak rules in 24 files it examined closely [s5]. The checker is also software: a 2026 Lean bug let a false statement appear proved when a risky shortcut was used [s3]. Speed, and calling the result from Python or JavaScript, come after that.",
+  "firstBuild": {
+    "what": "Write a reader for the text inside merchant payment QR codes. The format is small: a two-digit label, a two-digit length, then up to 99 characters, sometimes nested, as Hong Kong's public specification explains [s8]. Use Vest, a Rust toolkit for proved readers [s7], or Dafny. Prove that it never reads past the end and that writing then reading returns the same data. Then fuzz it, meaning feed it millions of odd inputs, and compare it with two existing open-source readers.",
+    "effort": "Estimate: four to eight weeks for one experienced developer new to proofs; less with prior experience.",
+    "needs": [
+      "A laptop; no special hardware",
+      "Vest with Verus, or Dafny; all are free",
+      "Hong Kong's Common QR Code Specification, which is public",
+      "A language model to draft proofs",
+      "A fuzzing tool such as cargo-fuzz",
+      "Made-up QR contents only; never real payment details"
+    ],
+    "doneWhen": "One command re-checks every proof with no skipped steps, the reader survives 10 million fuzzed inputs without a crash, 20 deliberately planted faults are each caught by a proof or listed as uncovered, and the page of exclusions is published."
+  },
+  "whoCares": "Anyone whose program reads files or codes made by strangers. Payment apps are a clear case, in India and in other countries where shops take payment by QR code. Small teams would gain most if the proof is free to reuse, because they cannot afford a specialist audit. The skill of stating rules exactly also keeps its value if proofs never become common.",
+  "whoPays": "We found nobody buying proved general-purpose libraries. Security-critical groups fund such work; the Rust-to-Lean project sits inside an Ethereum Foundation effort [s6]. Expect grants or consulting before any product.",
+  "alreadyThere": [
+    {
+      "name": "lean-zip",
+      "note": "The strongest demonstration: compression and decompression proved to undo each other [s1]. Active, last push 19 December 2026. Its page says a little C code and the Lean runtime must still be trusted."
+    },
+    {
+      "name": "Vest",
+      "note": "Rust toolkit that generates proved readers and writers from a format description [s7]. It does much of the heavy lifting, so the new part here is the format, the exclusions page and the attack."
+    },
+    {
+      "name": "EverParse",
+      "note": "Long-running project that generates proved readers in C and Rust. Its page says it has been used for TLS and QUIC network messages [s9]. Active on the day we checked."
+    },
+    {
+      "name": "MutDafny",
+      "note": "Plants faults to reveal weak rules in Dafny programs [s5]. Useful as a check on your own work. Last push 18 December 2026."
+    }
+  ],
+  "kills": [
+    "Ordinary fuzzing plus a memory-safe language finds the same faults for much less effort in your own test.",
+    "Keeping proofs working after each tool update takes more time than the library itself.",
+    "Nobody outside the proof community installs the first two libraries."
+  ],
+  "watch": [
+    "A package site such as crates.io or PyPI showing or checking proofs",
+    "New reports of false proofs being accepted by Lean, Dafny or Verus",
+    "lean-zip or a similar library being used inside a widely installed product",
+    "Success rates for Lean and Rust on newer benchmarks"
+  ],
+  "skills": [
+    "Rust or Dafny",
+    "Writing exact specifications",
+    "Fuzz testing",
+    "Reading format standards"
+  ],
+  "difficulty": "months",
+  "confidence": {
+    "level": "medium",
+    "reason": "High confidence that AI-assisted proofs of small libraries are possible [s1][s4]. Low confidence that developers will choose libraries because of them; we found no evidence of that demand."
+  },
+  "notChecked": [
+    "The official EMVCo specification was not opened; we used Hong Kong's public document, which builds on it.",
+    "India's Bharat QR and UPI documents did not open as text, so check their field numbers before claiming support.",
+    "We did not re-run any proof.",
+    "No search was made for an existing proved payment QR reader beyond one web search, which found none.",
+    "Whether the lean-zip archive reader has since been fixed."
+  ],
+  "reviewBy": "2027-12-31",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "lean-zip repository",
+      "publisher": "GitHub (kim-em)",
+      "url": "https://github.com/kim-em/lean-zip",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The project page describes a compression library with proofs that compression and decompression undo each other, over 1,100 theorems, and code and proofs written by loosely supervised AI agents. It lists what must still be trusted.",
+      "establishes": "A useful library has been built and proved mostly by AI, with checks on every change.",
+      "doesNotEstablish": "That it is safe in every setting; the project describes itself.",
+      "confidence": "high",
+      "anchors": [
+        "1,100 theorems",
+        "loosely supervised AIs",
+        "trusted computing base"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s2",
+      "title": "Lean proved this program was correct; then I found a bug",
+      "publisher": "Kiran Codes",
+      "url": "https://kirancodes.me/posts/log-who-watches-the-watchers.html",
+      "kind": "practitioner",
+      "publishedOn": "2026-04-13",
+      "accessedOn": "2026-12-29",
+      "observation": "An AI agent ran over 105 million fuzzing executions on lean-zip. It found no memory faults in the proved code, one overflow in the Lean runtime and one crash in an unproved archive reader.",
+      "establishes": "Proofs held where they applied, and the bugs were at the edges.",
+      "doesNotEstablish": "The present state of those bugs; a runtime fix was pending when written.",
+      "confidence": "high",
+      "anchors": [
+        "105 million fuzzing executions",
+        "lean_alloc_sarray",
+        "zero theorems"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s3",
+      "title": "A proof of Fermat's Last Theorem that fits the margin",
+      "publisher": "Trail of Bits",
+      "url": "https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/",
+      "kind": "practitioner",
+      "publishedOn": "2026-09-09",
+      "accessedOn": "2026-12-29",
+      "observation": "A mismatch between Lean's logic and its compiled code allowed a contradiction, and so a false proof, when native evaluation was used. The authors say it was not a flaw in the kernel, and it was fixed within days.",
+      "establishes": "Checking which assumptions a proof relies on is essential.",
+      "doesNotEstablish": "That normal Lean proofs are unsound.",
+      "confidence": "high",
+      "anchors": [
+        "4.33.1",
+        "native_decide",
+        "kernel soundness"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s4",
+      "title": "A benchmark for vericoding: formally verified program synthesis",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2509.22908v1",
+      "kind": "academic",
+      "publishedOn": "2025-09",
+      "accessedOn": "2026-12-29",
+      "observation": "Tests models on 12,504 formal specifications. Success was 82% in Dafny, 44% in Verus/Rust and 27% in Lean. Some specifications were weak enough to allow trivial answers.",
+      "establishes": "Models can often produce proved code when given a specification.",
+      "doesNotEstablish": "Results for 2026 models, or for whole libraries.",
+      "confidence": "high",
+      "anchors": [
+        "12,504",
+        "82%",
+        "27%"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s5",
+      "title": "MutDafny: A Mutation-Based Approach to Assess Dafny Specifications",
+      "publisher": "arXiv (ICSE 2026)",
+      "url": "https://arxiv.org/html/2511.15403v1",
+      "kind": "academic",
+      "publishedOn": "2025-11",
+      "accessedOn": "2026-12-29",
+      "observation": "Plants small faults in Dafny programs and looks for ones that still pass. Close reading of 24 files revealed five weak specifications.",
+      "establishes": "Programs that pass a proof check can still have rules too weak to exclude wrong behaviour.",
+      "doesNotEstablish": "How common this is in professional projects.",
+      "confidence": "high",
+      "anchors": [
+        "794 real-world Dafny programs",
+        "five weak",
+        "24 files"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "A Rust-to-Lean Verification Pipeline with AI Provers: An Experience Report",
+      "publisher": "arXiv (Runtime Verification)",
+      "url": "https://arxiv.org/html/2605.30106",
+      "kind": "practitioner",
+      "publishedOn": "2026-07-02",
+      "accessedOn": "2026-12-29",
+      "observation": "Describes turning production Rust cryptography into Lean and proving it with AI help. People still had to find loop rules, choose assumptions and handle tool version changes.",
+      "establishes": "AI closes many proof steps on real code but not the design decisions.",
+      "doesNotEstablish": "Cost or time for a typical team.",
+      "confidence": "high",
+      "anchors": [
+        "Aeneas",
+        "Ethereum Foundation",
+        "What required manual work"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s7",
+      "title": "Vest repository",
+      "publisher": "GitHub (secure-foundations)",
+      "url": "https://github.com/secure-foundations/vest",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A Rust framework, built on the Verus checker, for proved readers and writers of binary formats. It includes a small format language and a compiler that generates the code.",
+      "establishes": "A free starting point exists for the first build.",
+      "doesNotEstablish": "That it fits text-digit lengths without extra work.",
+      "confidence": "medium",
+      "anchors": [
+        "vest_lib",
+        "Verus",
+        "MIT license"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s8",
+      "title": "Common QR Code Specification for Retail Payments in Hong Kong",
+      "publisher": "Hong Kong Monetary Authority",
+      "url": "https://www.hkma.gov.hk/media/chi/doc/key-functions/financial-infrastructure/infrastructure/retail-payment-initiatives/Common_QR_Code_Specification.pdf",
+      "kind": "primary",
+      "publishedOn": "2017-12",
+      "accessedOn": "2026-12-29",
+      "observation": "Explains the tree of fields used in merchant payment QR codes: a two-digit label, a two-digit length and a value of up to 99 characters. It builds on the EMV specification.",
+      "establishes": "The format is small, public and suitable for a first proof.",
+      "doesNotEstablish": "The exact fields used by India's QR codes.",
+      "confidence": "high",
+      "anchors": [
+        "two-digit numeric value",
+        "99 characters",
+        "EMV QRCPS"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s9",
+      "title": "EverParse repository",
+      "publisher": "GitHub (Project Everest)",
+      "url": "https://github.com/project-everest/everparse",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Generates proved readers from format descriptions, with C and Rust output for some formats. The page says it was used for TLS and QUIC messages.",
+      "establishes": "Proved readers predate AI provers and are practical for real formats.",
+      "doesNotEstablish": "How widely the generated code is deployed today.",
+      "confidence": "high",
+      "anchors": [
+        "EverCBOR",
+        "TLS and QUIC"
+      ],
+      "problemEvidence": false
+    }
+  ]
+}

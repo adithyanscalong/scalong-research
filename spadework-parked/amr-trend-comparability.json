@@ -1,0 +1,184 @@
+{
+  "slug": "amr-trend-comparability",
+  "title": "Antibiotic resistance trend lines that are honest about moving goalposts",
+  "oneLine": "National resistance reports plot eight-year trend lines without saying which laboratory cut-off was in force each year. The cut-off tables are now open data, the reports are not. Join the two and every trend line can carry a flag saying whether its own definition moved.",
+  "field": "Health and biology",
+  "horizon": "now",
+  "horizonReason": "Every input exists and is free: the breakpoint history is a published R dataset covering 2011 to 2026 [s2], India's surveillance reports are public PDFs [s1], and WHO's global report is a public download [s5]. Nothing here needs a laboratory, a licence or a partner. The work is table extraction and careful joining, which one person can do on a laptop.",
+  "kind": "project",
+  "whatChanged": "The clinical breakpoint tables that decide whether a bacterium counts as resistant used to live in paid standards documents; they are now a single machine-readable dataset of 50,664 rows covering EUCAST and CLSI from 2011 to 2026 [s2]. WHO published its 2025 global antibiotic resistance report in October 2025 and an enhanced data dashboard behind it [s5]. India's ICMR network published its 2024 report with susceptibility series running back to 2017 [s1]. So the history of the measuring stick became open at roughly the moment national series got long enough for trends to be read off them.",
+  "crowded": "Dashboards that re-plot national percentages are well covered. AMRnet already does a polished job for genome-derived resistance in six pathogens, sourced from Pathogenwatch and Enterobase and released under GPLv3 [s6]. WHO runs its own GLASS dashboard [s5]. Another map with coloured countries on it adds nothing.",
+  "angle": "Do not plot the numbers again; annotate them. A susceptibility percentage is only comparable with last year's if the cut-off for that organism, that drug and that test method did not move. The 2019 CLSI revision of ciprofloxacin and levofloxacin cut-offs was estimated to reclassify about 4% of Enterobacteriaceae and 10% of Pseudomonas aeruginosa isolates from susceptible to resistant, with no bacterium changing [s4]. The ICMR 2024 report prints susceptibility series from 2017 to 2024 but mentions CLSI only three times, never with an edition year and never as a caveat on the trends [s1]. A public table that flags, for each organism-drug pair and each year gap, whether the definition moved would let a reader tell a real rise from a redefinition.",
+  "hardPart": "Breakpoints are not a flat list. A change is only meaningful at the level of organism group, drug, test method (disk or MIC), infection site and dosing assumption, and the naming of all of these drifts between editions, so joining 2017 rows to 2026 rows is mostly entity reconciliation [s2]. Worse, the reports do not say which edition they used in which year [s1], so you can never correct a published percentage, only bound how much of a move could be definitional. Getting the tables out of a 6.6 MB PDF with merged cells is dull but real work.",
+  "firstBuild": {
+    "what": "Two artefacts. First, a CSV of breakpoint changes derived from the AMR R package's clinical_breakpoints dataset [s2]: one row per organism-drug-method-guideline-year, with the previous value and a changed flag, for 2017 to 2026. Second, the ICMR AMRSN trend tables for the top five pathogens extracted from the 2024 report PDF [s1] into tidy CSV, each year-to-year step joined to the first table and marked moved or stable.",
+    "effort": "Three to five weeks for one experienced developer, estimate. Most of it is PDF table extraction and name reconciliation, not modelling.",
+    "needs": [
+      "R with the AMR package, or Python reading its exported clinical_breakpoints table [s2]",
+      "A PDF table extractor such as camelot, tabula or pdfplumber",
+      "The ICMR AMRSN annual report PDFs from icmr.gov.in [s1]",
+      "EUCAST breakpoint tables for cross-checking, free from eucast.org [s3]",
+      "A laptop; no cloud compute, no laboratory, no data agreement"
+    ],
+    "doneWhen": "The extracted ICMR tables reconcile to the report's own printed total of 99,027 culture-positive isolates for 2024 [s1], and every year-to-year step in the top-five-pathogen susceptibility series carries a moved or stable flag with the guideline edition that caused it named."
+  },
+  "whoCares": "Microbiologists and infection teams in Indian hospitals who are asked whether resistance really rose this year. State health officials writing antibiotic policy from a national PDF. Researchers who currently re-type percentages out of reports by hand. Journalists, who repeat headline rises without knowing a cut-off moved underneath them.",
+  "whoPays": "Nobody was found paying for this. We saw no procurement, grant call or product priced against breakpoint comparability. The realistic shape is an unpaid open dataset that earns credibility, with any money later coming from the institutions that already fund surveillance tooling, not from clinicians or patients. Nobody affected by the confusion should be charged for it.",
+  "alreadyThere": [
+    {
+      "name": "AMR R package (amr-for-r.org)",
+      "note": "Carries EUCAST and CLSI 2011-2026 breakpoints as 50,664 rows and converts MIC or disk values to S/I/R under a chosen guideline [s2]. It is the engine this idea builds on, but it needs raw laboratory measurements, which published national reports do not contain."
+    },
+    {
+      "name": "WHONET",
+      "note": "A free desktop Windows application from the WHO Collaborating Centre, updated to the 2026 CLSI and EUCAST breakpoints [s7]. It works inside a laboratory on that laboratory's own records; it is not aimed at reconciling already-published national percentages."
+    },
+    {
+      "name": "AMRnet",
+      "note": "An open dashboard of genome-derived resistance for six pathogens, drawing on Pathogenwatch and Enterobase [s6]. Genomic calling sidesteps breakpoints entirely, so it answers a different question than a hospital antibiogram and does not cover the phenotypic series that national reports publish."
+    },
+    {
+      "name": "WHO GLASS dashboard and 2025 report",
+      "note": "Publishes global and national resistance estimates with a downloadable report [s5]. It aggregates what countries submit; it does not expose, per organism-drug pair, whether the definition changed between the years it plots."
+    }
+  ],
+  "kills": [
+    "ICMR, NCDC or WHO start publishing the underlying tables as CSV with the guideline edition recorded per year, which would make the extraction half of this worthless.",
+    "The breakpoint diff turns out to show no movement for the organism-drug pairs that national reports actually plot, so every flag reads stable and the artefact says nothing.",
+    "Reports turn out to re-interpret historical isolates under the current edition each year, making the series already comparable; the ICMR report does not say either way [s1], so this must be checked by asking before much is built.",
+    "Nobody uses it. An annotation layer with no audience is a hobby, and no payer was found."
+  ],
+  "watch": [
+    "Whether the ICMR AMRSN 2025 report, which extends the network to secondary-care and district hospitals, states its CLSI edition and any comparability caveat.",
+    "Whether the AMR R package keeps shipping new CLSI and EUCAST editions promptly [s2].",
+    "Whether WHO's GLASS dashboard starts exposing per-pathogen methodology metadata alongside the estimates [s5].",
+    "Any EUCAST or CLSI revision to carbapenem breakpoints, which would hit the series India reports most prominently [s1][s3]."
+  ],
+  "skills": [
+    "Data wrangling in R or Python",
+    "PDF table extraction and patient manual checking",
+    "Enough clinical microbiology vocabulary to tell an organism group from a species",
+    "Writing documentation that a non-programmer epidemiologist can follow"
+  ],
+  "difficulty": "weeks",
+  "confidence": {
+    "level": "medium",
+    "reason": "High confidence that the breakpoint tables change and that reclassification can be large [s4], and that India's report omits the edition used [s1]. Lower confidence about how much of the published Indian trend movement is definitional, because that cannot be computed without knowing which edition each centre applied. No evidence of anyone paying."
+  },
+  "notChecked": [
+    "The ICMR AMRSN 2025 report (the one covering 2025 data) could not be opened; only the 2024 edition was read.",
+    "The NCDC NARS-Net semi-annual bulletin PDF returned 404, so India's second national network was not examined.",
+    "CLSI M100 itself is behind a registration wall, so edition-to-edition change summaries were not read first-hand.",
+    "Whether the AMR R package's breakpoint rows carry a stable identifier across editions, which decides how hard the join really is.",
+    "Pathogenwatch, Enterobase and AMASS were not examined as rivals in any depth."
+  ],
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-06-30",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Annual Report, Antimicrobial Resistance Surveillance Network, January 2024 to December 2024",
+      "publisher": "Indian Council of Medical Research",
+      "url": "https://www.icmr.gov.in/icmrobject/uploads/Report/1763981012_icmramrsnannualreport2024.pdf",
+      "kind": "primary",
+      "publishedOn": "2025",
+      "accessedOn": "2026-12-29",
+      "observation": "The report covers 99,027 culture-positive isolates and prints susceptibility series stretching from 2017 to 2024, for instance MRSA rising from 33% in 2017 to nearly 53% in 2024. Searching the full extracted text finds CLSI mentioned three times: in the abbreviations list, in a note that azithromycin cut-offs are absent for Salmonella Paratyphi A, and in a note on MRSA detection methods. No edition year is given anywhere and no caution is offered about comparing years.",
+      "establishes": "A large national surveillance report publishes multi-year resistance trend lines without stating which breakpoint edition was applied in which year, and without warning the reader that definitions may have moved.",
+      "doesNotEstablish": "It does not establish that any particular trend in the report is an artefact, nor what each participating centre actually used. Absence of the word in the text is not proof that no re-interpretation happened behind the scenes.",
+      "confidence": "high",
+      "anchors": ["99027", "33% in 2017", "AMR Surveillance Network"],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "clinical_breakpoints: Data set with clinical breakpoints for SIR interpretation",
+      "publisher": "AMR package for R (amr-for-r.org)",
+      "url": "http://amr-for-r.org/reference/clinical_breakpoints.html",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The documented dataset holds 50,664 observations across 15 variables and covers EUCAST 2011-2026 and CLSI 2011-2026 for human clinical use, plus animal breakpoints and epidemiological cut-off values. Each row records the guideline name, the testing method and the breakpoint values, and as.sir() turns MIC or disk measurements into S/I/R categories.",
+      "establishes": "The full modern history of both major breakpoint systems is available as an open, structured table that can be diffed edition by edition in a few lines of code.",
+      "doesNotEstablish": "It does not establish that organism and drug identifiers are stable across editions, which is the practical difficulty, nor that the package's transcription of each edition is complete or error-free.",
+      "confidence": "high",
+      "anchors": ["50 664 observations", "clinical_breakpoints", "EUCAST 2011-2026 and CLSI 2011-2026"],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "Clinical breakpoints and dosing of antibiotics",
+      "publisher": "EUCAST",
+      "url": "https://www.eucast.org/clinical_breakpoints/",
+      "kind": "primary",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "The page offers the current breakpoint tables as valid for a dated window, 24 June 2026 to 31 December 2026, with older tables pushed into a document archive. It notes that breakpoints published in an addendum during the year become part of the next table.",
+      "establishes": "Breakpoint tables are versioned, dated and superseded within a year, and the superseded ones are deliberately marked no longer valid.",
+      "doesNotEstablish": "It does not say how to compare surveillance results produced under different versions, and offers no guidance on trend comparability at all.",
+      "confidence": "high",
+      "anchors": ["24 June 2026", "31 December 2026", "Breakpoints published in Addendum"],
+      "problemEvidence": true
+    },
+    {
+      "id": "s4",
+      "title": "Don't Get Wound Up: Revised Fluoroquinolone Breakpoints for Enterobacteriaceae and Pseudomonas aeruginosa",
+      "publisher": "Journal of Clinical Microbiology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6595448/",
+      "kind": "academic",
+      "publishedOn": "2019",
+      "accessedOn": "2026-12-29",
+      "observation": "This minireview on the CLSI M100 29th-edition revision of ciprofloxacin and levofloxacin breakpoints estimates that the new cut-offs would move about 4% of Enterobacteriaceae and 10% of P. aeruginosa isolates from susceptible to resistant. It also notes that many automated susceptibility instruments do not test the concentration range the new breakpoints need.",
+      "establishes": "A single breakpoint revision can shift reported resistance by several percentage points with no biological change, and the shift differs sharply by organism.",
+      "doesNotEstablish": "The reclassification estimates are attributed to a personal communication from a surveillance programme, not to published primary results, and they are US isolates from 2011-2013, not Indian ones.",
+      "confidence": "medium",
+      "anchors": ["4% of Enterobacteriaceae", "10% of P. aeruginosa", "Don't Get Wound Up"],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "Global antibiotic resistance surveillance report 2025",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/publications/i/item/9789240116337",
+      "kind": "primary",
+      "publishedOn": "2025-10-13",
+      "accessedOn": "2026-12-29",
+      "observation": "WHO published this report on 13 October 2025, drawing on data countries submit to its GLASS system, with the full document offered as a direct download. It sits alongside an enhanced GLASS dashboard showing the crude data behind the modelled national estimates.",
+      "establishes": "There is an active, current international reporting channel for national resistance figures, and the reports and dashboards are public rather than paywalled.",
+      "doesNotEstablish": "It does not establish what methodology metadata travels with each country's submission, nor whether GLASS records the breakpoint edition applied.",
+      "confidence": "medium",
+      "anchors": ["Global antibiotic resistance surveillance report 2025", "13 October 2025"],
+      "problemEvidence": false
+    },
+    {
+      "id": "s6",
+      "title": "AMRnet documentation",
+      "publisher": "AMRnet / LSHTM",
+      "url": "https://amrnet.readthedocs.io/en/latest/",
+      "kind": "practitioner",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "AMRnet presents national annual resistance prevalence and trends for six pathogens, broken down by lineage and genotype, using data sourced from the Pathogenwatch and Enterobase platforms. It is free and open source under the GPLv3 License, and it does not generate sequence data itself. The docs call careful curation of public data a major barrier to using it for surveillance.",
+      "establishes": "A credible open dashboard already occupies the genome-derived resistance space, so a new dashboard there would be redundant.",
+      "doesNotEstablish": "It does not cover phenotypic laboratory susceptibility data, so it says nothing about the breakpoint comparability problem this idea targets.",
+      "confidence": "high",
+      "anchors": ["Pathogenwatch", "Enterobase", "GPLv3"],
+      "problemEvidence": false
+    },
+    {
+      "id": "s7",
+      "title": "WHONET",
+      "publisher": "WHO Collaborating Centre for Surveillance of Antimicrobial Resistance",
+      "url": "https://whonet.org/",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "WHONET is described as a free desktop Windows application for managing and analysing microbiology laboratory data, built for Windows 10 and 11. The 2026 release includes the 2026 CLSI and EUCAST human and animal breakpoints as well as epidemiological cut-off values.",
+      "establishes": "The incumbent free tool is laboratory-side and current with breakpoint editions, so any new work must sit downstream of it, on already-published aggregates.",
+      "doesNotEstablish": "The page does not say whether WHONET can re-interpret previously stored results under an older or newer edition, so its overlap with this idea is unclear.",
+      "confidence": "medium",
+      "anchors": ["free desktop Windows application", "2026 CLSI and EUCAST human and animal breakpoints"],
+      "problemEvidence": false
+    }
+  ]
+}

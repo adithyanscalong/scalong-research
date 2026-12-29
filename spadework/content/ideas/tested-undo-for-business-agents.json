@@ -1,0 +1,222 @@
+{
+  "slug": "tested-undo-for-business-agents",
+  "title": "Undo that has been tried: test what really comes back when an agent's action in a business app is reversed",
+  "oneLine": "Agents can now post invoices and move stock in ordinary business software. Tools label actions as safe or dangerous, but almost nobody runs the action, runs the undo, and checks what is left behind.",
+  "field": "AI agents",
+  "horizon": "now",
+  "horizonReason": "Everything needed is free and runs on one computer. ERPNext, an open-source accounting and stock system, has a disposable demo setup [s6], and its framework has a built-in agent interface from version 16 [s3].",
+  "kind": "project",
+  "whatChanged": "Frappe, the framework under ERPNext, now ships a server for MCP, the common protocol that lets AI agents call software. It is on by default for new sites and has 13 tools, one of which can call methods such as submit or cancel on a document [s3]. In October and November 2026 two papers looked closely at agent recovery: one tested agents on mocked services [s2], the other labelled 536 tools by how reversible they are [s1].",
+  "crowded": "The crowded version is an undo button for coding agents, or an approval pop-up in front of risky tools. File undo is the easy case: small projects already save a copy of a file and restore it [s7]. Labels are also covered: MCP has a hint for destructive tools, though the specification says hints are not guaranteed to be faithful [s8].",
+  "angle": "Measure undo instead of declaring it. In a real application the answer depends on the moment, not only on the tool: ERPNext may refuse to cancel an invoice once a later document depends on it, or once the period is closed [s4]. In India an e-invoice can be cancelled only within 24 hours, and after that the fix is a credit note [s5]. One generic tool covers both submit and cancel [s3], so a single label per tool cannot carry this. The output would be an undo receipt: the action, the conditions, the undo tried, and every record that still differs.",
+  "hardPart": "Deciding what counts as restored. ERPNext's cancel leaves the document in place as cancelled, and a cancelled document cannot be made active again [s4], so an exact database match is the wrong test. You need a rule for each kind of leftover: harmless trace, changed balance, used-up number, or message already sent. Judgement is contested too: in the labelling paper, an assisted reviewer matched the draft label on only 75 of 148 ratings [s1].",
+  "firstBuild": {
+    "what": "Start the disposable ERPNext demo from the frappe_docker project [s6] and create a test company. Write 20 action-and-undo pairs through the MCP server, such as submit and cancel a sales invoice, with and without a linked payment, a later stock entry or a frozen period. Snapshot the database tables before the action, after it and after the undo, then publish the differences as a table. Drive the calls with a script first; add an AI model only once the script is reliable.",
+    "effort": "Estimate: two to three weeks part-time for one experienced developer.",
+    "needs": [
+      "A computer that can run Docker with a database and several services",
+      "frappe_docker and its pwd.yml demo file, which used ERPNext version 16 when opened [s6]",
+      "The Frappe MCP server guide, including token sign-in [s3]",
+      "Basic bookkeeping knowledge, or someone who can check the results",
+      "Optional: the e-invoice test mode in the India Compliance add-on, which may need its own account; not needed for the first 20 pairs"
+    ],
+    "doneWhen": "All 20 pairs run unattended from a fresh install three times with the same result, and each has a receipt listing the undo outcome (restored, corrected with leftovers, or refused) and every changed table. At least five pairs show a different outcome for the same tool under different conditions, or you publish that they did not."
+  },
+  "whoCares": "Small firms that let an agent do bookkeeping, the consultants who set up their systems, and people building agent permission screens. A small Indian business has a sharp version of this, because a wrong e-invoice becomes harder to fix after one day [s5]. The software itself is free, so the tests can help firms that cannot buy a control product.",
+  "whoPays": "Nobody was found paying for this. Possible payers are firms that install and support ERPNext, or makers of agent gateways, but that is a guess to test. Treat it as an open project first.",
+  "alreadyThere": [
+    {
+      "name": "Reversibility Classes",
+      "note": "The closest work: a five-level scale, a registry of 536 tools on 20 servers and a small classifier. The labels are drafts and its own controlled recovery tests used files, Git, SQLite and browsers, not a business application [s1]. Contributing results to it may beat starting a rival."
+    },
+    {
+      "name": "UndoBench",
+      "note": "Tests whether agents recover when a call succeeds but the reply is lost. It uses mocked versions of services such as Stripe, and focuses on the agent rather than on what the application can restore [s2]."
+    },
+    {
+      "name": "Agent Rewind",
+      "note": "A small open-source proxy that shows file changes and keeps undo records for them. It covers the file system only, and its page showed no stars when opened [s7]."
+    }
+  ],
+  "kills": [
+    "Business apps start publishing accurate, machine-readable undo rules for each document and state, which would make outside testing redundant.",
+    "The leftovers prove so dependent on each company's settings that results from a clean install do not carry over.",
+    "The Reversibility Classes project adds live application tests first; then join it instead."
+  ],
+  "watch": [
+    "Whether MCP adds a field for undo or recovery; the current tool hints cover read-only, destructive, repeatable and open-world only [s8]",
+    "New releases of the Reversibility Classes registry and whether outside reviewers join",
+    "Changes to the 24-hour e-invoice rule in India"
+  ],
+  "skills": [
+    "Python or TypeScript",
+    "SQL and database snapshots",
+    "Docker",
+    "Basic double-entry bookkeeping",
+    "MCP client calls"
+  ],
+  "difficulty": "weeks",
+  "confidence": {
+    "level": "high",
+    "reason": "The tools, limits and gap were read in primary documents, and the first build needs no permission from anyone. Confidence that others will use the results is only medium, because no user was interviewed."
+  },
+  "notChecked": [
+    "We did not install ERPNext or run any test; the behaviour described comes from its documentation.",
+    "Demo setup on Windows or on machines with little memory was not tried.",
+    "The official GST portal text for the 24-hour rule was not opened; we relied on ERPNext's own guide.",
+    "Third-party undo tools for Slack, GitHub and Stripe appeared in search but were not examined.",
+    "Whether other agent servers for ERPNext behave differently from the built-in one."
+  ],
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-06-30",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Can You Undo It? Reversibility Classes for AI Agent Actions",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2611.22075",
+      "kind": "academic",
+      "publishedOn": "2026-11-17",
+      "accessedOn": "2026-12-29",
+      "observation": "Presents a five-level scale and a draft registry of agent tools. One co-author, helped by AI, rated a sample and matched the draft on about half.",
+      "establishes": "Labels for reversibility exist, are argument-sensitive, and are hard to agree on.",
+      "doesNotEstablish": "That the labels are right for a live deployment; the authors say so themselves.",
+      "confidence": "high",
+      "anchors": [
+        "536 tools across 20 MCP servers",
+        "148 ratings",
+        "75 matching the registry"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "UndoBench: Separating Task Competence from Recovery Capability in Tool-Using AI Agents",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2610.05622",
+      "kind": "academic",
+      "publishedOn": "2026-10-04",
+      "accessedOn": "2026-12-29",
+      "observation": "Injects faults into agent workflows and checks state and duplicate effects. Models that could do the task often failed to recover when an acknowledgement was lost.",
+      "establishes": "Recovery is a separate weakness from task skill, and this benchmark uses mocked services.",
+      "doesNotEstablish": "How real business applications behave when an action is reversed.",
+      "confidence": "high",
+      "anchors": [
+        "36 base workflows",
+        "83.54%",
+        "46.72%",
+        "mocked Stripe/AWS"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s3",
+      "title": "Connecting Agents using MCP or CLI",
+      "publisher": "Frappe documentation",
+      "url": "https://docs.frappe.io/framework/guides-integration/mcp.md",
+      "kind": "primary",
+      "publishedOn": "2026-11-04",
+      "accessedOn": "2026-12-29",
+      "observation": "Describes the built-in agent server, its tools, sign-in and permission checks. One tool calls document methods, with submit and cancel given as examples.",
+      "establishes": "Agents can post and cancel business documents through a supported interface.",
+      "doesNotEstablish": "How many sites use it, or that it has caused harm.",
+      "confidence": "high",
+      "anchors": [
+        "exposes 13 tools",
+        "call_document_method",
+        "Frappe v16 or later"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "Why can't I cancel, delete or change a Sales Order or Sales Invoice?",
+      "publisher": "ERPNext documentation",
+      "url": "https://docs.frappe.io/erpnext/cancel-delete-or-change-sales-documents.md",
+      "kind": "primary",
+      "publishedOn": "2026-10-24",
+      "accessedOn": "2026-12-29",
+      "observation": "Lists when cancelling is blocked: linked payments under some settings, later documents, an old e-invoice, or a closed period. Amending is the only way back from a cancelled document.",
+      "establishes": "Whether an action can be undone depends on state and settings, not only on the action.",
+      "doesNotEstablish": "What an agent sees or does when it meets these blocks.",
+      "confidence": "high",
+      "anchors": [
+        "A cancelled document cannot be made active again",
+        "The period is closed or frozen"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "e-Invoice shows Failed, has no IRN, or cannot be cancelled",
+      "publisher": "ERPNext documentation",
+      "url": "https://docs.frappe.io/erpnext/e-invoice-failed-or-cancel.md",
+      "kind": "primary",
+      "publishedOn": "2026-10-24",
+      "accessedOn": "2026-12-29",
+      "observation": "Explains that the Indian portal allows cancellation for a day after an e-invoice is generated. Later corrections use a credit or debit note.",
+      "establishes": "A real undo window with a hard time limit in a common business task.",
+      "doesNotEstablish": "How often firms miss the window.",
+      "confidence": "high",
+      "anchors": [
+        "within 24 hours of generating it",
+        "credit or debit note"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "frappe_docker",
+      "publisher": "GitHub",
+      "url": "https://github.com/frappe/frappe_docker",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The project offers container setups for Frappe applications, including a single-file disposable demo. The demo file named an ERPNext version 16 image when opened.",
+      "establishes": "A throwaway test installation is available without a licence.",
+      "doesNotEstablish": "How much memory or time it needs on a given machine.",
+      "confidence": "high",
+      "anchors": [
+        "pwd.yml",
+        "Disposable demo"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s7",
+      "title": "agent-rewind",
+      "publisher": "GitHub",
+      "url": "https://github.com/YanhanLi/agent-rewind",
+      "kind": "practitioner",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A local proxy that previews and reverses file changes made through MCP. The page describes files and directories only.",
+      "establishes": "File-level undo for agents is already being built in the open.",
+      "doesNotEstablish": "Quality or adoption of the tool.",
+      "confidence": "medium",
+      "anchors": [
+        "safely undo filesystem actions"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s8",
+      "title": "MCP specification 2026-07-28, schema reference",
+      "publisher": "Model Context Protocol",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/schema.md",
+      "kind": "primary",
+      "publishedOn": "2026-07-28",
+      "accessedOn": "2026-12-29",
+      "observation": "Defines the optional tool hints and warns that they may not describe behaviour faithfully. No hint in that list describes how to reverse an action.",
+      "establishes": "The protocol leaves undo undescribed and tells clients not to rely on hints from untrusted servers.",
+      "doesNotEstablish": "That no proposal for an undo hint exists elsewhere.",
+      "confidence": "high",
+      "anchors": [
+        "destructiveHint",
+        "idempotentHint",
+        "openWorldHint"
+      ],
+      "problemEvidence": false
+    }
+  ]
+}

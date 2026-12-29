@@ -1,0 +1,915 @@
+{
+  "slug": "child-care-subsidy-underpayment",
+  "title": "Child care subsidy underpayment that nobody measures",
+  "oneLine": "The federal error rate cannot see care that was never paid for, and providers get weeks or a few months to notice. A tool that finds shortfalls for centres is already on sale. The open job is a completeness check inside the state's own payment run, and no buyer for it has been found.",
+  "sectors": [
+    "Early childhood education",
+    "Government payments",
+    "Small business operations"
+  ],
+  "regions": [
+    "United States"
+  ],
+  "status": "corroborated",
+  "statusReason": "The blind spot in the federal measure, the short correction windows and the missing notices are proven from primary documents, with first-hand accounts from two states. The size of the unpaid amount is unknown, the Missouri audit that appears to test it could not be opened, and no buyer evidence was found.",
+  "confidence": {
+    "level": "low",
+    "reason": "High confidence in the rules and in what the federal statistic leaves out [s4][s5]. Low confidence in the business: a direct rival exists [s18], ledger features cost about a dollar a child [s20], and a proposed rule would remove the provider's federal dispute right [s3]."
+  },
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-03-31",
+  "reviewTrigger": "The 22 February 2027 close of comments on the proposed CCDF rule, any final rule that keeps or drops the dispute process, or a state publishing counts of underpayment claims.",
+  "problem": {
+    "summary": "States pay child care providers for subsidised children after checking eligibility, authorised hours, attendance, rates and family co-payment. When one of those is wrong the provider is paid short or not at all. Finding it is the provider's job: DC, for example, requires each provider to reconcile every monthly statement [s14]. About 247,000 providers served subsidised children in FY 2023, of which 78,373 were centres [s26].",
+    "visibleSymptom": "A deposit arrives that does not match the children who came. One Missouri director put the gap at $20,000 to $25,000 [s9]. A West Virginia operator described waiting on $80,000 [s8].",
+    "rootCause": "Nobody upstream is asked to look for care that went unpaid. The federal review samples only cases where a payment was made, and rules out errors in issuing payments [s4]. Its $48.92 million underpayment estimate [s5] therefore covers wrong authorised amounts, not missing payments. Providers are left to spot the rest inside short windows, often without being told that the authorisation changed [s6]."
+  },
+  "workflow": {
+    "performs": "The centre director, owner or office manager. In a home-based program it is the person caring for the children.",
+    "feels": "The provider, which has already paid staff. Families feel it when unpaid absences are passed on to them [s11].",
+    "buys": "Mostly unproven. Centres buy general management software. Iowa's human services department has paid for it on providers' behalf [s23]. No purchase of underpayment checking by a state was found.",
+    "steps": [
+      {
+        "step": "State or county approves the child, hours, rate and family co-payment, and renews it periodically",
+        "actor": "Eligibility worker",
+        "tool": "State case system",
+        "breaks": "Michigan sent no benefit letters to an estimated 2,900 licence-exempt providers, and did not warn providers that a renewal was due [s6]."
+      },
+      {
+        "step": "Provider links the child and site to the state's IDs",
+        "actor": "Provider or its software",
+        "tool": "Centre software and state attendance system",
+        "breaks": "Mismatched or changed child IDs and slow syncing of approvals cause rejected submissions [s24]."
+      },
+      {
+        "step": "Attendance and absences are recorded and submitted",
+        "actor": "Parent, then provider",
+        "tool": "State tablet or portal, approved third-party app, or paper",
+        "breaks": "In West Virginia an imperfect sheet delays the money [s8]. In Missouri, absences beyond five a month go unpaid by policy, not by mistake [s11]."
+      },
+      {
+        "step": "State calculates and pays, within 21 days of a complete invoice under current federal rules [s2]",
+        "actor": "State payment system",
+        "tool": "Payment calculator",
+        "breaks": "Missouri's calculator was wrong for months after a vendor change in December 2023 [s10]."
+      },
+      {
+        "step": "Provider compares the remittance with the care given",
+        "actor": "Director",
+        "tool": "Spreadsheet, ledger, or a matching tool such as hayway [s18]",
+        "breaks": "Common software records what the agency paid once the provider types it in [s19]. It does not say what should have been paid."
+      },
+      {
+        "step": "Provider asks for a correction before the window closes",
+        "actor": "Director",
+        "tool": "State form or portal",
+        "breaks": "The Ohio text we read allows four weeks and no new attendance [s17]. Washington needs the original invoice within three months of service [s15]. DC's manual considers only the latest monthly payment [s13]."
+      }
+    ],
+    "cost": "Not known. The official estimate is 0.43% of payments [s5], which should be read as a floor for a narrow class of error. Provider accounts run to tens of thousands of dollars for one site [s8][s9], but those come from states in visible trouble and part of the money was late, not lost.",
+    "failureConsequence": "Credit lines, cut staff and, in Missouri, some closures [s9][s10]. A national group's head said in January 2026 that a single month without funds could close centres [s28].",
+    "whyAlternativesInadequate": "The matching tool on sale covers two states and starts from the centre's own attendance [s18], so it needs a remittance with per-child detail. It can show a shortfall; it cannot reopen an expired window or fix an authorisation. A bookkeeper can match deposits [s25], but nothing on that page mentions state rates or correction requests."
+  },
+  "inflection": {
+    "changes": [
+      {
+        "when": "December 2023 to early 2025",
+        "change": "Missouri's system change produced a year of wrong and missing payments [s10]."
+      },
+      {
+        "when": "January 2026",
+        "change": "HHS froze the federal child care fund and tied its release to state data [s28]."
+      },
+      {
+        "when": "13 July 2026",
+        "change": "The federal duties to pay on enrolment and in advance ended. This allows attendance-based pay; it does not require it. HHS counted 29 agencies paying on enrolment in March 2026 and said they may continue [s1]."
+      },
+      {
+        "when": "21 December 2026",
+        "change": "ACF published each state's error rate for the first time and put six states on notice [s30]."
+      },
+      {
+        "when": "22 December 2026",
+        "change": "HHS proposed to make states reconcile attendance with billing and send attendance records to HHS every quarter. The same proposal deletes the duties to give providers prompt notice of changes and a process for disputing inaccurate payments [s3]."
+      }
+    ],
+    "buildableNow": "The matching is ordinary software and a small vendor already does it [s18]. Texas certifies more than a dozen outside products to send attendance [s21], and Iowa's bridge sends payment information back [s23]. The hard parts are access to authorisation history and encoding each state's rate, absence and co-payment rules."
+  },
+  "competitors": [
+    {
+      "name": "hayway",
+      "url": "https://haywayapp.com/reconcile",
+      "product": "Builds expected claims from attendance, imports the state remittance, and separates short-paid from pending [s18]",
+      "targetCustomer": "Centres in Indiana and Kentucky",
+      "pricing": "Not published; reconciliation is part of its Pro plan [s18]",
+      "distribution": "Demo requests, a free worksheet and an offer to review one remittance",
+      "limitations": "Two states for this feature. It does not file with the state. No customer count or recovered amount is given.",
+      "gap": "State-side cases where no payment was ever generated, and claims about to expire. Both are easy additions."
+    },
+    {
+      "name": "brightwheel subsidy tracking",
+      "url": "https://help.mybrightwheel.com/en/articles/6909093-subsidy-tracking-overview",
+      "product": "Agencies as payers, agency billing plans and reports [s19]",
+      "targetCustomer": "Centres, home programs and state partners",
+      "pricing": "No price on the pages read; free to providers in some state partnerships [s29]",
+      "distribution": "Direct sales and state contracts",
+      "limitations": "In the ordinary set-up the provider logs each agency payment by hand [s19].",
+      "gap": "An independent expected amount. It already has the attendance, the users and state contracts, so it could close this gap quickly."
+    },
+    {
+      "name": "MyKidReports",
+      "url": "https://mykidreports.com/childcare-subsidy-management",
+      "product": "Split invoices with unpaid and received totals for each agency [s20]",
+      "targetCustomer": "Small centres and home programs",
+      "pricing": "$0.99 per child a month, subsidy tracking included [s20]",
+      "distribution": "Self-serve web",
+      "limitations": "The page shows balances, not a check against state rules.",
+      "gap": "Explaining why a balance is open."
+    },
+    {
+      "name": "Silver Tally",
+      "url": "https://www.silvertally.com/industries/daycare-bookkeeping/",
+      "product": "Outsourced bookkeeping that matches state and family payments [s25]",
+      "targetCustomer": "US small businesses, with a page for child care",
+      "pricing": "$99 to $999 a month by transaction volume [s25]",
+      "distribution": "Web and free consultation",
+      "limitations": "General bookkeeping. No mention of authorisations, absence limits or claim deadlines.",
+      "gap": "State-specific correction requests."
+    },
+    {
+      "name": "State-paid software with a payment bridge (Iowa)",
+      "url": "https://hhs.iowa.gov/media/7310/download",
+      "product": "State-funded brightwheel or Playground, linked to KinderTrack in both directions [s23]",
+      "targetCustomer": "Iowa providers",
+      "pricing": "Free to the provider; the state's contract price was not found",
+      "distribution": "State program with a financial coach",
+      "limitations": "The update says payments flow back. It does not say shortfalls are flagged.",
+      "gap": "A completeness test on top of the bridge."
+    }
+  ],
+  "failures": [
+    {
+      "name": "Missouri's December 2023 payment system",
+      "attempted": "Replace the software that calculates and pays child care subsidies [s10].",
+      "outcome": "Months of missed or partial payments, some closures, and a backlog the state still called about 25% unresolved in January 2025 [s10].",
+      "why": "State leaders blamed the software and later said the calculator had been fixed [s10]. A director described three separate faults: authorised children unpaid, wrong amounts, and backdating not done [s9].",
+      "lesson": "A payment system can fail without a check that asks which authorised children got nothing. That check is cheap to run before launch and at each payment cycle (our inference)."
+    },
+    {
+      "name": "Mississippi's finger-scan attendance system",
+      "attempted": "A Xerox-run biometric system to record drop-off and pick-up for subsidised children [s27].",
+      "outcome": "The state put off the wider launch in October 2012 after complaints and a hearing [s27].",
+      "why": "Providers reported glitches and pressure to sign contracts [s27].",
+      "lesson": "Attendance technology built only for the payer meets resistance. Offering providers proof of what they are owed could change that bargain, though this is untested."
+    },
+    {
+      "name": "State attendance links that go unused",
+      "attempted": "Data connections between centre software and state subsidy systems.",
+      "outcome": "Advisers to states report that many are little used or do not work as planned [s24].",
+      "why": "IDs that do not match, absence codes, back-billing and late syncing of approvals [s24].",
+      "lesson": "One failed submission means a provider is not paid. Error messages and exceptions are the product; the connection is not."
+    }
+  ],
+  "orders": {
+    "first": [
+      "Providers carry the cost of unpaid or late care until someone corrects it [s8][s9]."
+    ],
+    "second": [
+      "Centres may limit subsidised places when payment is unreliable. Federal rule-makers acknowledge that late payment can push providers out [s1].",
+      "If states must reconcile attendance with billing [s3], they will hold the data needed to find underpayment too (inference)."
+    ],
+    "third": [
+      "Published error rates may push states to cut overpayment quickly, with no matching pressure on underpayment, because the measure is mostly blind to it (inference from [s4][s30])."
+    ]
+  },
+  "transfer": {
+    "from": "Completeness testing in financial audit, where the auditor starts from deliveries and looks for missing invoices, not from invoices and looks for errors",
+    "insight": "The federal review starts from payments and asks whether each was too large or too small [s4]. Start instead from authorised children with attendance and ask who has no payment. The same tables answer both questions."
+  },
+  "insight": {
+    "obvious": "Attendance rules are tightening, providers are paid short, so sell centres software that compares attendance with the state's payment. Hayway sells exactly that [s18].",
+    "deeper": "Underpayment looks tiny because of where the ruler is placed. HHS reports $514.71 million over and $48.92 million under [s5], roughly ten to one by our arithmetic. But the sample contains only children with a payment, and payment-processing errors do not count [s4]. A child authorised, present and never paid appears nowhere.",
+    "overlooked": "The correction window matters more than the detection. Four weeks in the Ohio text read [s17], three months to invoice in Washington [s15], and in DC the latest payment only [s13], while DC recovers overpayments of any size and Washington can reclaim money paid by its own mistake [s16]. DC's three documents even give three filing dates: the fifth calendar day, the fifth business day and the 10th calendar day [s12][s14][s13].",
+    "timing": "The May 2026 rule is often described as a return to attendance-based pay. It only removed a federal requirement [s1]. The live event is the December 2026 proposal, which would compel reconciliation while deleting the provider's notice and dispute protections [s3]. Comments close on 22 February 2027.",
+    "contrarian": "Blocked integrations are not the main obstacle. Texas and Washington publish long lists of approved outside products [s21][s22]. Nor is all missing money an error: unpaid absences beyond Missouri's limit are policy [s11], and no software recovers them.",
+    "strategic": "Do not build another centre ledger. Offer a state, or the auditor who examines it, a one-time completeness test: authorised children with accepted attendance and no payment, or a payment below the rule. If the count is small, stop. If it is large, the state has a repair list and providers have evidence."
+  },
+  "commercial": {
+    "whoPays": "A state lead agency or its system contractor is the most plausible payer. Iowa shows that a state will fund provider software from public money [s23][s29]. Individual centres have thin margins [s28] and a $0.99-a-child price anchor [s20].",
+    "why": "Six states are under notice for error rates [s30], and reconciliation of attendance and billing may become compulsory [s3]. The honest difficulty is that finding underpayment costs a state money and does not lower its published overpayments.",
+    "how": "Untested hypothesis: a fixed-fee test on one past quarter, priced below the state's small-purchase limit, then a recurring check at each payment run. For centres, a bookkeeper could add correction filing to a plan already priced between $99 and $999 a month [s25].",
+    "firstCustomers": "A state about to replace its payment system, where the test doubles as launch insurance. West Virginia is building electronic attendance now [s8]. A state auditor or provider association with access to records is the second route."
+  },
+  "validation": {
+    "exists": {
+      "answer": "Yes. DC has a form code for never paid [s12], Michigan's auditor documented unpaid care after a missed notice [s6], and Missouri acknowledged a broken calculator [s10].",
+      "confidence": "high"
+    },
+    "frequency": {
+      "answer": "Unknown. The one national figure excludes the main case [s4]. Monthly or more frequent payment cycles give many chances for error.",
+      "confidence": "low"
+    },
+    "pain": {
+      "answer": "Severe where a state system fails [s8][s9][s10]. For a typical month in a stable state there is no evidence either way.",
+      "confidence": "medium"
+    },
+    "who": {
+      "answer": "Centres and home programs with many subsidised children, most of all where pay follows attendance.",
+      "confidence": "high"
+    },
+    "buyer": {
+      "answer": "Not established. A state has the budget and the data but little reason to look. A centre has the reason and little money.",
+      "confidence": "low"
+    },
+    "alternatives": {
+      "answer": "A spreadsheet, a free worksheet, hayway, ordinary centre software, or a bookkeeper [s18][s19][s20][s25].",
+      "confidence": "high"
+    },
+    "insufficiency": {
+      "answer": "They work from what the centre knows. They do not see authorisation changes the provider was never told about [s6], and general tools do not compute the expected amount.",
+      "confidence": "medium"
+    },
+    "barriers": {
+      "answer": "Few on the centre side. State data access, procurement and privacy rules are the real barriers on the state side.",
+      "confidence": "medium"
+    },
+    "buildable": {
+      "answer": "Yes for one state with record access. Rules differ by state and change, so each addition is real work.",
+      "confidence": "medium"
+    },
+    "reach": {
+      "answer": "Selling to single centres at these prices looks uneconomic. There are few state buyers and their cycles are slow.",
+      "confidence": "low"
+    },
+    "size": {
+      "answer": "Federal outlays used for the estimate were about $11.39 billion [s5]. No defensible underpayment total can be derived from the sources read.",
+      "confidence": "low"
+    },
+    "failure": {
+      "answer": "A test that finds little unpaid care, states declining to look, or brightwheel, Playground or Procare adding the check for free.",
+      "confidence": "high"
+    }
+  },
+  "risks": [
+    {
+      "risk": "The amount may be small. Late payment, policy limits on absences and true underpayment are easily confused in provider accounts [s8][s11].",
+      "severity": "high",
+      "mitigation": "Run one state's data for one quarter before building anything. Report late, denied by rule and wrongly unpaid separately."
+    },
+    {
+      "risk": "The provider loses the federal hook. The proposed rule removes the duty to run a payment dispute process [s3].",
+      "severity": "high",
+      "mitigation": "Rely on state agreements and state rules, and check which states have their own appeal rights. The 21-day payment limit stays in the proposal [s3]."
+    },
+    {
+      "risk": "States have no incentive to find money they owe.",
+      "severity": "high",
+      "mitigation": "Bundle both directions in one reconciliation and sell it as launch or audit assurance."
+    },
+    {
+      "risk": "Incumbents already hold attendance, users and state contracts [s21][s29].",
+      "severity": "high",
+      "mitigation": "Work as a testing service across vendors, not as another system of record."
+    },
+    {
+      "risk": "Fraud enforcement makes every claim sensitive. Attendance errors are a documented finding in audits [s7], and a mistaken correction request could look like overbilling.",
+      "severity": "medium",
+      "mitigation": "File only with the matching attendance and authorisation attached, and surface overpayments as well as shortfalls."
+    }
+  ],
+  "killCriteria": [
+    "A completeness test on one quarter in one attendance-paying state finds wrongly unpaid care below 0.5% of payments.",
+    "None of five state agencies or auditors contacted will allow a test on de-identified records.",
+    "Of 20 centres with mostly subsidised children, fewer than five can show a shortfall over $500 that is an error and not policy or timing.",
+    "A leading centre-management product ships per-child expected-versus-paid checks across several states at no extra charge."
+  ],
+  "nextTests": [
+    "Request, under public records law, one year of underpayment or payment-error reports from DC, Washington and Missouri: number filed, paid, denied as late, and dollars.",
+    "Ask 15 centres for one redacted remittance with matching attendance and authorisations, and sort every gap into error, policy, timing or lapse.",
+    "Read the payment-correction rule in the ten states with the most subsidised children and publish one table: window, start date, evidence, and how far back the state can recover.",
+    "Ask an official in a state replacing its payment system whether pre-launch testing includes authorised children with no payment.",
+    "Read the comments filed on the December 2026 proposal for provider evidence on disputes."
+  ],
+  "purchasingEvidence": [],
+  "openQuestions": [
+    "How much authorised and attended care is never paid? No source read measures it.",
+    "Do any states count underpayment claims refused because the window had closed?",
+    "Will the final rule keep the payment dispute process and prompt notice?",
+    "How long can each state look back when it recovers money? The sections read for DC and Washington do not give a clear limit.",
+    "Does Iowa's bridge let a provider see a per-child shortfall, and has anyone measured the result?",
+    "Which DC filing deadline controls?",
+    "What does Ohio's current adjustment rule say, now that it sits at 5180:6-1-09?"
+  ],
+  "coverage": {
+    "investigated": [
+      "Federal Register rules of May and December 2026, and the current text of 45 CFR 98.45",
+      "ACF's 2025-2028 error-rate instructions, provider counts and the HHS FY 2026 financial report",
+      "HHS OIG's Minnesota audit and Michigan's full November 2025 provider-communication audit",
+      "Payment-correction rules or forms in DC, Washington and Ohio",
+      "Reporting on Missouri and West Virginia, including provider statements",
+      "State lists of approved attendance products in Texas and Washington, and Iowa's state-paid software program",
+      "Product or price pages for hayway, brightwheel, MyKidReports and Silver Tally",
+      "Searches for a dedicated subsidy-recovery service; none was found"
+    ],
+    "unavailable": [
+      "Missouri State Auditor reports on the new payment system (403). Search results suggest they tested overpaid and underpaid providers, so this is the most important missing document",
+      "Missouri DESE pages on payment requests and the finished backlog review (403)",
+      "Current Ohio rule pages at codes.ohio.gov (timed out)",
+      "Texas Workforce Commission documents, including its error-rate report (timed out)",
+      "Virginia child care subsidy attendance notices (403)",
+      "Louisiana Illuminator and States Newsroom reports on children dropped after missed renewal notices (403). That lead is unverified and is not used",
+      "The Daily Signal and First Five Years Foundation pages on error rates (403)",
+      "Colorado county manual-claim guidance (403)",
+      "Reddit and private provider groups (not attempted)",
+      "The court docket on the January 2026 funding freeze (not searched)",
+      "Procare publishes no price and Playground's pricing page leads to a demo form. Kangarootime, Famly, iCare and KidKare were not profiled",
+      "Shared-service alliance fee schedules beyond two old profiles, which were not used"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Final rule: Restoring Flexibility in the Child Care and Development Fund, 91 FR 25796",
+      "publisher": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/05/12/2026-09382/restoring-flexibility-in-the-child-care-and-development-fund-ccdf",
+      "kind": "primary",
+      "publishedOn": "2026-05-12",
+      "accessedOn": "2026-12-29",
+      "observation": "HHS withdrew the 2024 duties to pay in advance and to pay on enrolment. States may still choose enrolment. The rule keeps a dispute process and a 21-day limit after a complete invoice.",
+      "establishes": "The federal position since 13 July 2026, and HHS's count that 29 lead agencies paid on authorised enrolment and nine paid everyone in advance as of March 2026.",
+      "doesNotEstablish": "How each state has acted since, or how often providers are paid late.",
+      "confidence": "high",
+      "anchors": [
+        "July 13, 2026",
+        "29 Lead Agencies",
+        "nine Lead Agencies",
+        "85 percent"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s2",
+      "title": "45 CFR 98.45, Equal access",
+      "publisher": "eCFR",
+      "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-E/section-98.45",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Paragraph (m) requires payment within 21 days of a complete invoice, a way to soften occasional absences, same-day notice to providers of eligibility changes that may affect payment, and an appeal process for payment inaccuracies.",
+      "establishes": "The rights providers have in federal regulation today.",
+      "doesNotEstablish": "That states honour them, or that a provider can enforce them directly.",
+      "confidence": "high",
+      "anchors": [
+        "21 calendar days",
+        "payment inaccuracies and disputes",
+        "prompt notice",
+        "91 FR 25807"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "Proposed rule: Reducing Bureaucracy and Burden in the Child Care and Development Fund, 91 FR 85112",
+      "publisher": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26074/reducing-bureaucracy-and-burden-in-the-child-care-and-development-fund-ccdf",
+      "kind": "primary",
+      "publishedOn": "2026-12-22",
+      "accessedOn": "2026-12-29",
+      "observation": "The proposal drops the notice-of-change and payment-dispute requirements, requires child-level attendance records to go to the state and then to HHS each quarter, and makes attendance-to-billing reconciliation compulsory for states.",
+      "establishes": "What HHS proposes and the 22 February 2027 comment deadline. HHS says it lacks data to estimate the full cost of the attendance duty.",
+      "doesNotEstablish": "What will be finalised, or when. The reconciliation is framed around fraud and correct payment, not around finding underpayment.",
+      "confidence": "high",
+      "anchors": [
+        "February 22, 2027",
+        "timely appeal and resolution processes",
+        "quarterly basis",
+        "98.15 Provider payments"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "CCDF Improper Payments Data Collection Instructions 2025-2028",
+      "publisher": "Administration for Children and Families",
+      "url": "https://acf.gov/sites/default/files/documents/occ/CCDF_Improper_Payments_Data_Collection_Instructions_2025-2028.pdf",
+      "kind": "primary",
+      "publishedOn": "2025-03-12",
+      "accessedOn": "2026-12-29",
+      "observation": "States draw the sample only from cases where a payment was made for the month. The method covers eligibility and authorised amount. Errors in later processes, including issuing payments, are declared out of scope.",
+      "establishes": "That a child whose care was never paid cannot enter the national sample, and that payment-processing errors are not counted.",
+      "doesNotEstablish": "How large the uncounted amount is.",
+      "confidence": "high",
+      "anchors": [
+        "Errors in back-end processes",
+        "with a payment made for services received",
+        "including issuing payments",
+        "03/12/2025"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "FY 2026 Agency Financial Report",
+      "publisher": "US Department of Health and Human Services",
+      "url": "https://www.hhs.gov/sites/default/files/fy-2026-hhs-agency-financial-report.pdf",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The child care fund's estimate splits into overpayments of $514.71 million and underpayments of $48.92 million, out of outlays of about $11.39 billion.",
+      "establishes": "The official measured underpayment figure, 0.43% of payments, inside a 4.95% total.",
+      "doesNotEstablish": "Underpayment outside the method's scope, or how much falls on providers rather than families.",
+      "confidence": "high",
+      "anchors": [
+        "$ 514.71",
+        "$ 48.92",
+        "0.43%",
+        "4.95 percent"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "Communication with Child Development and Care Program Providers, audit 313-0298-24",
+      "publisher": "Michigan Office of the Auditor General",
+      "url": "https://audgen.michigan.gov/wp-content/uploads/2025/11/r313029824-69243.pdf",
+      "kind": "primary",
+      "publishedOn": "2025-11",
+      "accessedOn": "2026-12-29",
+      "observation": "Auditors found that most licence-exempt providers were sent no benefit letters, that the billing site showed conflicting active records for 53 of 59 providers tested, and one case where care was given and billed for two weeks after the child had become ineligible.",
+      "establishes": "How a provider can work unpaid because the authorisation changed and nobody told it.",
+      "doesNotEstablish": "The dollars lost, or how often unpaid care followed a missing notice.",
+      "confidence": "high",
+      "anchors": [
+        "2,900 (75%)",
+        "53 (90%) of the 59",
+        "60%",
+        "8,154 CDC providers"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "Minnesota Could Better Ensure That Childcare Assistance Providers Comply With Attendance Requirements, A-05-24-00001",
+      "publisher": "HHS Office of Inspector General",
+      "url": "https://oig.hhs.gov/reports/all/2025/minnesota-could-better-ensure-that-childcare-assistance-providers-comply-with-attendance-requirements",
+      "kind": "primary",
+      "publishedOn": "2025-05-21",
+      "accessedOn": "2026-12-29",
+      "observation": "OIG tested 200 payments to centres and found attendance or payment errors in 38. Its recommendations are to collect overpayments, review records and automate attendance.",
+      "establishes": "That attendance records are a real weak point and that federal audit work looks for money to recover.",
+      "doesNotEstablish": "That the errors were fraud, or that anyone tested for care delivered and not paid.",
+      "confidence": "high",
+      "anchors": [
+        "38 of the 200",
+        "11 percent",
+        "1,155",
+        "A-05-24-00001"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s8",
+      "title": "Childcare providers, lawmakers frustrated as department hasn't followed new law",
+      "publisher": "West Virginia Watch via Yahoo News",
+      "url": "https://www.yahoo.com/news/politics/articles/childcare-providers-lawmakers-frustrated-department-202828074.html",
+      "kind": "press",
+      "publishedOn": "2026-11-10",
+      "accessedOn": "2026-12-29",
+      "observation": "A West Virginia centre operator told lawmakers it had been waiting on $80,000 and that an imperfect attendance sheet delays funding. The state's electronic attendance system, due July 2026, was then expected in late spring 2027.",
+      "establishes": "A first-hand account of late payment tied to attendance paperwork, in November 2026.",
+      "doesNotEstablish": "That the amount was independently checked, or that the sum was finally lost.",
+      "confidence": "medium",
+      "anchors": [
+        "$80,000",
+        "July of 2026",
+        "House Bill 4191",
+        "1,300 childcare providers"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s9",
+      "title": "Missouri child care providers and families in a bind because of state's backlog of subsidies",
+      "publisher": "St. Louis Public Radio via KCUR",
+      "url": "https://www.kcur.org/education/2024-10-30/missouri-child-care-providers-and-families-in-a-bind-because-of-states-backlog-of-subsidies",
+      "kind": "press",
+      "publishedOn": "2024-10-30",
+      "accessedOn": "2026-12-29",
+      "observation": "One centre director estimated $20,000 to $25,000 owed, made up of authorised children never paid, children paid the wrong amount, and promised backdating that did not happen.",
+      "establishes": "The three ways money goes missing, in a provider's own account.",
+      "doesNotEstablish": "A verified balance, or how typical it was.",
+      "confidence": "medium",
+      "anchors": [
+        "$20,000 to $25,000",
+        "line of credit",
+        "400 applications"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s10",
+      "title": "Missouri's backlog of child care subsidy payments will be cleared next month, commissioner says",
+      "publisher": "Missouri Independent via KCUR",
+      "url": "https://www.kcur.org/education/2025-01-30/missouri-child-care-subsidy-payment-backlog-cleared",
+      "kind": "press",
+      "publishedOn": "2025-01-30",
+      "accessedOn": "2026-12-29",
+      "observation": "About a year after a December 2023 vendor change, the commissioner said 70% of the payment backlog was cleared and the system's calculator was fixed. Some centres had closed.",
+      "establishes": "That a state payment calculator produced wrong results for months and that the harm was acknowledged by the state.",
+      "doesNotEstablish": "How much was finally paid, or how many closures were caused by the backlog alone.",
+      "confidence": "high",
+      "anchors": [
+        "70%",
+        "December of 2023",
+        "calculator"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s11",
+      "title": "Missouri shelves childcare payment overhaul while thousands of families remain waitlisted",
+      "publisher": "Missouri Independent via KCUR",
+      "url": "https://www.kcur.org/education/2026-07-21/missouri-shelves-childcare-payment-overhaul-while-thousands-of-families-remain-waitlisted",
+      "kind": "press",
+      "publishedOn": "2026-07-21",
+      "accessedOn": "2026-12-29",
+      "observation": "Missouri dropped its plan to pay on enrolment and kept a limit of five paid absences a month. A centre in the ended pilot said seven of its children had already passed five absences that month.",
+      "establishes": "That a state reversed course after the federal change, and that lost pay for absences can be a rule working as written.",
+      "doesNotEstablish": "The dollar effect across the state.",
+      "confidence": "high",
+      "anchors": [
+        "7,389 children",
+        "five to 10 days",
+        "July 1"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s12",
+      "title": "DC Child Care Subsidy Program Payment Error Report form",
+      "publisher": "DC Office of the State Superintendent of Education",
+      "url": "https://osse.dc.gov/sites/default/files/dc/sites/osse/publication/attachments/Provider%20Payment%20Error%20Report%20Template_English_Fillable%20%281%29.pdf",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The form has standard codes for never paid, partly paid and services ended. It asks for filing by the fifth calendar day and says errors reported after 90 days may be refused.",
+      "establishes": "That non-payment is common enough to have its own code, and that late reports can be denied.",
+      "doesNotEstablish": "How many reports are filed or paid.",
+      "confidence": "high",
+      "anchors": [
+        "Never Paid",
+        "Partial Payment",
+        "more than 90 days"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s13",
+      "title": "DC Child Care Subsidy Program Policy Manual",
+      "publisher": "DC Office of the State Superintendent of Education",
+      "url": "https://osse.dc.gov/sites/default/files/dc/sites/osse/publication/attachments/DC%20Child%20Care%20Subsidy%20Program%20Policy%20Manual.pdf",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Section 12 limits underpayment corrections to the latest monthly payment, recovers overpayments whatever their size, and gives the 10th calendar day as the filing date.",
+      "establishes": "The unequal treatment of errors in each direction, in one official document.",
+      "doesNotEstablish": "How strictly it is applied. The form allows up to 90 days, so the two texts pull apart.",
+      "confidence": "high",
+      "anchors": [
+        "10th calendar day",
+        "most recent monthly payment",
+        "regardless of the amount"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s14",
+      "title": "DC Child Care Subsidy Program: Payment Error Report page",
+      "publisher": "DC Office of the State Superintendent of Education",
+      "url": "https://osse.dc.gov/node/1797491",
+      "kind": "primary",
+      "publishedOn": "2026-06-15",
+      "accessedOn": "2026-12-29",
+      "observation": "The page makes providers responsible for reconciling each monthly statement and sets the fifth business day as the deadline.",
+      "establishes": "That reconciliation is the provider's job, and that a third filing date is in circulation.",
+      "doesNotEstablish": "Which date controls.",
+      "confidence": "high",
+      "anchors": [
+        "fifth business day",
+        "review and reconcile"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s15",
+      "title": "WAC 110-15-0267, Provider underpayments",
+      "publisher": "Washington State Legislature",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=110-15-0267",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Washington considers an underpayment request only if the original invoice was submitted within three months of the service date.",
+      "establishes": "A hard cut-off on the provider's side of the ledger.",
+      "doesNotEstablish": "How many claims are lost to it.",
+      "confidence": "high",
+      "anchors": [
+        "three months after the date of service",
+        "Provider underpayments"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s16",
+      "title": "WAC 110-15-0268, Provider overpayments",
+      "publisher": "Washington State Legislature",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=110-15-0268",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Billing without approved electronic attendance can create an overpayment. A provider may have to repay even when the state agency made the mistake.",
+      "establishes": "That agency error in the provider's favour is recoverable.",
+      "doesNotEstablish": "How far back recovery reaches; this section does not say.",
+      "confidence": "high",
+      "anchors": [
+        "DCYF error in issuing payment",
+        "45 calendar days"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s17",
+      "title": "Ohio Admin. Code 5101:2-16-09, Provider responsibilities for publicly funded child care",
+      "publisher": "Legal Information Institute, Cornell",
+      "url": "https://www.law.cornell.edu/regulations/ohio/Ohio-Admin-Code-5101-2-16-09",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The version read gives four weeks from the payment date to request an adjustment and bars adding new attendance at that stage. A county data error can extend the period, but must be corrected first.",
+      "establishes": "A short correction window that cannot repair missing attendance.",
+      "doesNotEstablish": "The current wording. Ohio has since renumbered the rule as 5180:6-1-09, and that page would not open.",
+      "confidence": "medium",
+      "anchors": [
+        "within four weeks of the payment date",
+        "No new attendance may be submitted",
+        "county agency data entry error"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s18",
+      "title": "Childcare subsidy reconciliation",
+      "publisher": "hayway",
+      "url": "https://haywayapp.com/reconcile",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Hayway imports a state remittance, matches it to claims built from attendance, and separates short-paid from pending. It covers Indiana and Kentucky centres and also offers a free worksheet.",
+      "establishes": "That the obvious provider product already exists.",
+      "doesNotEstablish": "Number of customers, amounts recovered or price.",
+      "confidence": "high",
+      "anchors": [
+        "Short-paid",
+        "Indiana & Kentucky",
+        "Included in Pro"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s19",
+      "title": "Get started with tracking subsidies",
+      "publisher": "brightwheel Help Center",
+      "url": "https://help.mybrightwheel.com/en/articles/6909093-subsidy-tracking-overview",
+      "kind": "vendor",
+      "publishedOn": "2026-03-17",
+      "accessedOn": "2026-12-29",
+      "observation": "Agencies are set up as payers. The provider types in what the agency paid and applies it to an invoice; agencies cannot pay through the product.",
+      "establishes": "That the general-purpose tool tracks agency balances but relies on manual logging of payments in the ordinary case.",
+      "doesNotEstablish": "Behaviour in states with a direct data bridge.",
+      "confidence": "high",
+      "anchors": [
+        "March 17, 2026",
+        "Log Agency Payments",
+        "Agencies are not able to pay directly"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s20",
+      "title": "Subsidy billing software",
+      "publisher": "MyKidReports",
+      "url": "https://mykidreports.com/childcare-subsidy-management",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Splits each invoice between family and agency and shows unpaid and received totals per agency, at $0.99 per child a month with no extra module fee.",
+      "establishes": "That agency balance tracking sells for very little.",
+      "doesNotEstablish": "That it checks a payment against state rates, absence limits or a remittance.",
+      "confidence": "high",
+      "anchors": [
+        "$0.99 per child per month",
+        "Unlimited agencies"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s21",
+      "title": "API/CMS vendor list, Texas Child Care Connection",
+      "publisher": "KinderSystems for Texas Workforce Commission",
+      "url": "https://tx3c.info/index.php/api-cms-vendor-list/",
+      "kind": "primary",
+      "publishedOn": "2026-12-18",
+      "accessedOn": "2026-12-29",
+      "observation": "Texas lists the outside products certified to send attendance into KinderConnect, among them brightwheel, Kangarootime, Playground and Procare. It also notes a workaround for Procare users who need several IDs at one site.",
+      "establishes": "That the state attendance system is open to third parties in Texas.",
+      "doesNotEstablish": "That the link returns payment data, or that other KinderConnect states are as open.",
+      "confidence": "high",
+      "anchors": [
+        "December 18, 2026",
+        "KinderBridge",
+        "Kangarootime",
+        "multiple IDs"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s22",
+      "title": "Approved attendance systems",
+      "publisher": "Washington Department of Children, Youth, and Families",
+      "url": "https://dcyf.wa.gov/services/early-learning-providers/electronic-attendance-system/approved-systems",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Washington publishes a long list of approved third-party attendance products, including the main centre-management brands, beside its own system.",
+      "establishes": "That approval to capture attendance is not a barrier there.",
+      "doesNotEstablish": "That any of them check payments.",
+      "confidence": "high",
+      "anchors": [
+        "Brightwheel",
+        "Kangarootime",
+        "Procare",
+        "Wonderschool"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s23",
+      "title": "Project update: Iowa Child Care Shared Services, July 2023",
+      "publisher": "Iowa Department of Health and Human Services",
+      "url": "https://hhs.iowa.gov/media/7310/download",
+      "kind": "primary",
+      "publishedOn": "2023-07",
+      "accessedOn": "2026-12-29",
+      "observation": "Iowa pays providers' subscription fees for brightwheel or Playground, and its data bridge updates the provider's payment records each time the state issues a payment.",
+      "establishes": "That a state has bought this kind of software for providers and returned payment data to them.",
+      "doesNotEstablish": "The contract value, or whether the bridge exposes per-child shortfalls. The document is from 2023.",
+      "confidence": "high",
+      "anchors": [
+        "JULY 2023",
+        "automatically updated each time the state issues",
+        "September 2024",
+        "KinderTrack"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s24",
+      "title": "From Silos to Systems: Unlocking Child Care Data with APIs",
+      "publisher": "Opportunities Exchange",
+      "url": "https://static1.squarespace.com/static/5f4d7a7ef6c82325c5ec80c0/t/686e9215d057657ee109a212/1752076821950/OppEx_2025_Issue+Brief_API+Narrative.pdf",
+      "kind": "practitioner",
+      "publishedOn": "2025-07",
+      "accessedOn": "2026-12-29",
+      "observation": "Consultants who advise states say many state links go little used or fail. They point to mismatched provider and child IDs, absence coding, back-billing and slow syncing of approvals.",
+      "establishes": "The points where a submission breaks and a provider goes unpaid.",
+      "doesNotEstablish": "Failure rates, or named states.",
+      "confidence": "medium",
+      "anchors": [
+        "July, 2025",
+        "not widely used",
+        "Child ID",
+        "How far back are providers allowed to bill"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s25",
+      "title": "Daycare bookkeeping services",
+      "publisher": "Silver Tally",
+      "url": "https://www.silvertally.com/industries/daycare-bookkeeping/",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A US bookkeeping firm says it matches family and state payments, with flat monthly plans from $99 to $999.",
+      "establishes": "A published price for a human doing part of the job.",
+      "doesNotEstablish": "That it prices care against state rules or files correction requests.",
+      "confidence": "high",
+      "anchors": [
+        "$99",
+        "$999",
+        "state subsidy payments"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s26",
+      "title": "Characteristics of Families and Children, FY 2023 (preliminary)",
+      "publisher": "Administration for Children and Families",
+      "url": "https://acf.gov/sites/default/files/documents/occ/FY2023_Characteristics_Families_Children.pdf",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "ACF counted 247,010 providers serving subsidised children in FY 2023, of which 78,373 were centres.",
+      "establishes": "The size of the affected population.",
+      "doesNotEstablish": "How many are underpaid, or how many depend on subsidy.",
+      "confidence": "high",
+      "anchors": [
+        "247,010",
+        "78,373",
+        "143,621"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s27",
+      "title": "DHS pauses finger scan expansion",
+      "publisher": "Mississippi Free Press (Jackson Free Press archive)",
+      "url": "https://www.mississippifreepress.org/dhs-pauses-finger-scan-expansion/",
+      "kind": "press",
+      "publishedOn": "2012-10-17",
+      "accessedOn": "2026-12-29",
+      "observation": "Mississippi halted the wider launch of a Xerox-run finger-scan attendance system in 2012 after provider complaints and a hearing. Providers described glitches and pressure to sign contracts.",
+      "establishes": "That a state-imposed attendance product stalled when providers saw risk and little benefit.",
+      "doesNotEstablish": "The programme's final fate; later coverage was not opened.",
+      "confidence": "medium",
+      "anchors": [
+        "October 17, 2012",
+        "Xerox",
+        "Nov. 1"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s28",
+      "title": "Amid fraud claims, HHS reveals changes to child care funding",
+      "publisher": "NPR",
+      "url": "https://www.npr.org/2026/01/05/nx-s1-5667019/hhs-child-care-federal-funding%E2%80%9D",
+      "kind": "press",
+      "publishedOn": "2026-01-05",
+      "accessedOn": "2026-12-29",
+      "observation": "HHS froze the child care fund and tied release to state administrative data. A national child care group's head said margins are very thin and one month without funds could close centres.",
+      "establishes": "The January 2026 disruption and the lack of buffer, as described by an advocate.",
+      "doesNotEstablish": "How long each state waited, or the current status of related litigation.",
+      "confidence": "medium",
+      "anchors": [
+        "Dec. 30",
+        "freezing",
+        "even a month"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s29",
+      "title": "How to get brightwheel for free: state partnerships",
+      "publisher": "brightwheel",
+      "url": "https://mybrightwheel.com/blog/how-to-get-brightwheel-free",
+      "kind": "vendor",
+      "publishedOn": "2026-07-30",
+      "accessedOn": "2026-12-29",
+      "observation": "Brightwheel says Iowa's funded access runs to 30 June 2027 and is paid from the federal child care fund. It lists Kentucky as another state partner.",
+      "establishes": "That state-paid distribution continues, on the vendor's account.",
+      "doesNotEstablish": "Contract price or usage.",
+      "confidence": "medium",
+      "anchors": [
+        "June 30, 2027",
+        "Child Care and Development Fund",
+        "Kentucky"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s30",
+      "title": "ACF releases state-by-state child care payment error rates",
+      "publisher": "StateScoop",
+      "url": "https://statescoop.com/acf-releases-state-by-state-child-care-payment-error-rates-signaling-greater-federal-scrutiny/",
+      "kind": "press",
+      "publishedOn": "2026-12-21",
+      "accessedOn": "2026-12-29",
+      "observation": "ACF published every state's improper payment rate for the first time. Six states were above the 10% line and received preliminary notices.",
+      "establishes": "That states face new public pressure over payment accuracy, and that the figure is not a fraud rate.",
+      "doesNotEstablish": "How much of each state's rate is underpayment.",
+      "confidence": "high",
+      "anchors": [
+        "December 21, 2026",
+        "35.1%",
+        "10% threshold"
+      ],
+      "problemEvidence": false
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-12-29",
+      "entry": "First investigation. The starting idea, software that shows centres their short payments, was set aside because hayway already sells it. The entry was narrowed to unpaid care that the federal error measure excludes, and the starting claim that attendance-based pay had become a federal requirement was corrected: it became an option."
+    }
+  ]
+}

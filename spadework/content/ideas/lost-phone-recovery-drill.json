@@ -1,0 +1,243 @@
+{
+  "slug": "lost-phone-recovery-drill",
+  "title": "A lost-phone drill that finds which accounts you could not get back",
+  "oneLine": "Map how your accounts, phone, SIM and backups unlock each other, switch the phone off for an hour, and see what still opens. Feed what you learn into an open record of how each service lets people back in.",
+  "field": "Security and trust",
+  "horizon": "now",
+  "horizonReason": "Nothing new has to be invented: the method is published [s6] and the site list is open data [s4]. The timing is good because passkeys are now routine at large services [s5], and India starts tying messaging accounts to the SIM in the phone on 1 January 2027 [s7].",
+  "kind": "project",
+  "whatChanged": "Passkeys (sign-in keys kept on your device or synced by Apple, Google or a password manager) made up 36% of successful sign-ins at the large services that reported to the 2026 FIDO index, up from 26%. Two-thirds of the participants plan accounts with no password within a year [s5]. That removes the old fallback many people relied on. In India, from 1 January 2027 six messaging apps are to check that the registered SIM is in the phone, and may restrict or log out accounts that fail [s7]. A lost phone can therefore take the passkey, the SIM and the chat account together.",
+  "crowded": "Password managers, security checklists and directories of which sites support passkeys or two-step login. Tools that score how easily an attacker could get in are common too, including a student project that already draws an account recovery graph and finds its weakest link [s9].",
+  "angle": "Look at being locked out, not only at being broken into, and test it instead of asking about it. In a survey of 185 people, 27 Google or Apple accounts hung on a single access method, and in 26 of those the method was the main phone [s6]. The public data that should help is nearly empty: we counted the 2FA Directory file on 29 December 2026 and found a recovery link for only 195 of 2,455 services that list a second factor [s4]. A drill gives each household an answer, and its anonymous by-product fills that gap.",
+  "hardPart": "Knowing what a service really does when you have lost everything. Researchers who locked themselves out of 71 accounts often found that the help pages did not match what happened [s1]. Services also change their rules quietly, so each record needs a date and a way to go stale. Publishing the details can help thieves as well, so the open record should hold what a service officially accepts and whether a lockout is possible, never a recipe for getting round a check.",
+  "firstBuild": {
+    "what": "A web page that runs entirely in the browser and never asks for a password or a code. The user lists up to 15 accounts and ticks what each accepts: passkey and where it is synced, authenticator app, SMS, recovery email, printed codes, a trusted person. The page removes 'phone' and 'SIM' from the map and lists what no longer opens, then prints a one-page drill. Seed it with the 2FA Directory JSON [s4], and write up the recovery rules of 50 services by hand using the four classes in the NIST guideline: saved codes, issued codes, recovery contacts and repeated identity checks [s8].",
+    "effort": "Estimate: two to three weekends for the page, then about two weeks of reading for the first 50 services.",
+    "needs": [
+      "2FA Directory JSON, version 4 (MIT licence, attribution required)",
+      "A list of 50 services, at least 15 of them widely used in India",
+      "Ten volunteers, including people who share a phone or use prepaid SIMs",
+      "No server and no special hardware"
+    ],
+    "doneWhen": "Ten people have done the drill with their own phone switched off for an hour. For each, the page's prediction of what would still open is compared with what did open, account by account, and at least 90% of the predictions match. All 50 service records carry a source link and a check date."
+  },
+  "whoCares": "Anyone with one phone and no second device, which is where a loss hurts most. In a survey cited by the Internet Freedom Foundation, 86% of consumers said family members use their phone or SIM for messaging [s7]. Carers, small shop owners, travellers and people who help older relatives also have a reason to run it.",
+  "whoPays": "We found nobody paying for this. Households should not have to. Possible sponsors are digital-literacy charities, libraries, banks or password managers, but that is a guess and no evidence of demand was found.",
+  "alreadyThere": [
+    {
+      "name": "Account access graphs (academic work)",
+      "note": "Büttner and Gruschka modelled Google and Apple accounts this way and published their tool and data [s6]. The repository is public but was last pushed in March 2024, so treat it as a method to reuse and not a product."
+    },
+    {
+      "name": "Weakest Link, Port Said University",
+      "note": "A student's open-source browser tool, active in December 2026, that maps recovery channels and plans the cheapest hardening. It is in Arabic and centres on attack paths [s9]. It is the closest rival, so study it or offer to contribute before starting afresh."
+    },
+    {
+      "name": "2FA Directory",
+      "note": "The best open list of which services offer a second factor. It has a recovery field but it is rarely filled [s4]. The sensible route is to send corrections there and not to start a competing list."
+    },
+    {
+      "name": "PASSKEYS-RADAR",
+      "note": "Tracks which sites support passkeys and how safely they do it. It found 25 sites that allow only one passkey and 3 where deleting a passkey needs that same passkey [s3]. It does not guide a person through a lockout."
+    }
+  ],
+  "kills": [
+    "Apple and Google add a real 'pretend I lost this phone' test to their security check-ups.",
+    "The predictions turn out wrong too often because services decide case by case with hidden risk scores.",
+    "People will not list their accounts, or will not switch the phone off, even with help.",
+    "The record goes out of date faster than volunteers can recheck it."
+  ],
+  "watch": [
+    "What actually happens to locked-out users in India after 1 January 2027, and whether the government publishes the SIM-binding directions [s7]",
+    "The share of services in the next FIDO index that have dropped passwords [s5]",
+    "How many 2FA Directory entries gain a recovery link [s4]"
+  ],
+  "skills": [
+    "Front-end web development",
+    "Simple graph logic",
+    "Careful reading of help pages",
+    "Running small user tests"
+  ],
+  "difficulty": "weeks",
+  "confidence": {
+    "level": "medium",
+    "reason": "The lockout risk and the poor guidance are shown by independent studies [s1][s2][s6]. They were done before passkeys became routine, on samples that lean towards large Western services. That a drill changes behaviour is our guess."
+  },
+  "notChecked": [
+    "Whether Apple, Google or Microsoft already offer a lost-device rehearsal; only one Google recovery help page was opened.",
+    "The unpublished Indian directions on SIM binding. We rely on a digital-rights group's account of them.",
+    "The original 2019 account access graph paper, whose repository pages could not be read.",
+    "How accurate the Weakest Link tool is. Only its description was read.",
+    "Recovery rules of any Indian bank or payment app."
+  ],
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-06-30",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "\"We've Disabled MFA for You\": An Evaluation of the Security and Usability of Multi-Factor Authentication Recovery Deployments",
+      "publisher": "arXiv (Amft and others)",
+      "url": "https://arxiv.org/abs/2306.09708",
+      "kind": "academic",
+      "publishedOn": "2023-09-19",
+      "accessedOn": "2026-12-29",
+      "observation": "The authors read the help pages of 1,303 sites with multi-factor login, then went through recovery on 71 of them with real accounts. Help pages and actual behaviour often disagreed, and an email account alone was frequently enough.",
+      "establishes": "Recovery guidance is unreliable across many sites, measured by trying it.",
+      "doesNotEstablish": "The state of recovery in late 2026, or behaviour with passkeys.",
+      "confidence": "high",
+      "anchors": [
+        "1,303",
+        "71 websites"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "Study of single-factor, two-factor and password reset deployments on 50 websites",
+      "publisher": "ACSAC 2025",
+      "url": "https://reitermk.github.io/papers/2025/ACSAC.pdf",
+      "kind": "academic",
+      "publishedOn": "2025",
+      "accessedOn": "2026-12-29",
+      "observation": "The authors worked out by hand how login, second factors and password reset combine on 50 major sites, and described the results as logic formulas. They note that weak recovery and hard-to-reach accounts both come from how the pieces are joined.",
+      "establishes": "Recovery has to be judged across the whole combination of methods, not one method at a time.",
+      "doesNotEstablish": "How ordinary users fare, since the researchers used their own test accounts in 2024.",
+      "confidence": "high",
+      "anchors": [
+        "50 major websites",
+        "Karnaugh"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s3",
+      "title": "The State of Passkeys: Studying the Adoption and Security of Passkeys on the Web",
+      "publisher": "USENIX Security 2026",
+      "url": "https://www.usenix.org/system/files/conference/usenixsecurity26/sec26_prepub_jannett.pdf",
+      "kind": "academic",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "A scanner found 872 passkey sites and the team tested 208 by hand. On 25 only one passkey could be used, and on 3 removing a passkey required that same passkey.",
+      "establishes": "Some live sites make it impossible to hold a backup passkey or remove a lost one.",
+      "doesNotEstablish": "That those sites have not been fixed since the tests in 2025.",
+      "confidence": "high",
+      "anchors": [
+        "872",
+        "208",
+        "PASSKEYS-RADAR"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s4",
+      "title": "2FA Directory data file, version 4",
+      "publisher": "2factorauth",
+      "url": "https://api.2fa.directory/v4/all.json",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The file lists 3,374 domains. By our own count on 29 December 2026, 2,455 list at least one second-factor method and 195 have a recovery link.",
+      "establishes": "The main open list of second factors holds little on recovery.",
+      "doesNotEstablish": "That those services have no recovery page. The field may simply not have been filled in.",
+      "confidence": "high",
+      "anchors": [
+        "\"recovery\"",
+        "\"methods\"",
+        "zoom.us"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "Passkey Index October 2026",
+      "publisher": "FIDO Alliance",
+      "url": "https://fidoalliance.org/wp-content/uploads/2026/10/Passkey-Index-October-2026.pdf",
+      "kind": "vendor",
+      "publishedOn": "2026-10",
+      "accessedOn": "2026-12-29",
+      "observation": "Fifteen large consumer services reported. On average 36% of successful sign-ins used a passkey, against 26% a year earlier, and two-thirds plan accounts without passwords in the next 12 months.",
+      "establishes": "Passkeys are routine at these services and password fallbacks are likely to shrink.",
+      "doesNotEstablish": "Adoption at ordinary sites. The group is self-selected and changed between years, and the publisher promotes passkeys.",
+      "confidence": "medium",
+      "anchors": [
+        "36%",
+        "26%",
+        "two-thirds"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s6",
+      "title": "Evaluating the Influence of Multi-Factor Authentication and Recovery Settings on the Security and Accessibility of User Accounts",
+      "publisher": "ICISSP 2024 (Büttner and Gruschka)",
+      "url": "https://www.scitepress.org/Papers/2024/123190/123190.pdf",
+      "kind": "academic",
+      "publishedOn": "2024",
+      "accessedOn": "2026-12-29",
+      "observation": "A survey of 185 people was turned into account graphs. Ten Google and seventeen Apple accounts depended on one access method, and in all but one of these the main phone was the key item. Most participants had at least two ways in.",
+      "establishes": "Lockout can be computed from settings, and the phone is the usual single point of failure.",
+      "doesNotEstablish": "How common this is in the general population or in India, or for services other than Google and Apple.",
+      "confidence": "high",
+      "anchors": [
+        "185",
+        "seventeen accounts"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "SIM binding starts on 1 January 2027. DoT has not published the directions that require it.",
+      "publisher": "Internet Freedom Foundation",
+      "url": "https://internetfreedom.in/sim-binding-starts-on-1-january-2027-dot-has-not-published-the-directions-that-require-it/",
+      "kind": "analysis",
+      "publishedOn": "2026-12-16",
+      "accessedOn": "2026-12-29",
+      "observation": "From 1 January 2027 six messaging services are to check for the registered SIM and may restrict or log out accounts that fail. The group lists travellers and families sharing a phone as most exposed and cites a survey in which 86% shared a phone or SIM for messaging.",
+      "establishes": "A dated rule change in India that makes the SIM more central to keeping an account.",
+      "doesNotEstablish": "The exact wording of the directions, which are unpublished, or how strictly apps will apply them. The author opposes the measure.",
+      "confidence": "medium",
+      "anchors": [
+        "1 January 2027",
+        "86%",
+        "10 December 2026"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s8",
+      "title": "SP 800-63B-4: Authentication and Authenticator Management",
+      "publisher": "NIST",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "kind": "primary",
+      "publishedOn": "2025",
+      "accessedOn": "2026-12-29",
+      "observation": "The guideline recognises four general classes of account recovery: saved codes, issued codes, recovery contacts and repeated identity proofing. It says services should encourage people to keep at least two separate ways to sign in.",
+      "establishes": "A neutral vocabulary for recording how a service handles recovery.",
+      "doesNotEstablish": "That commercial services follow it. It is written for US federal systems.",
+      "confidence": "high",
+      "anchors": [
+        "Saved Recovery Codes",
+        "recovery contacts"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s9",
+      "title": "weakest-link-security",
+      "publisher": "GitHub (Mohamed Neqody)",
+      "url": "https://raw.githubusercontent.com/mohamedneqody/weakest-link-security/main/README.md",
+      "kind": "primary",
+      "publishedOn": "2026-12",
+      "accessedOn": "2026-12-29",
+      "observation": "An Arabic-language university project that maps recovery links between accounts in the browser, simulates how a break-in spreads and proposes a hardening plan without storing passwords.",
+      "establishes": "A working project close to this idea already exists.",
+      "doesNotEstablish": "That it has users, or that its claims about accuracy hold.",
+      "confidence": "medium",
+      "anchors": [
+        "Weakest Link",
+        "Min-Cut"
+      ],
+      "problemEvidence": false
+    }
+  ]
+}

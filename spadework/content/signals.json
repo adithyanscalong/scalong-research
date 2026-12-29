@@ -1,0 +1,293 @@
+[
+  {
+    "id": "forest-screening-tool-retires",
+    "title": "A free deforestation screening tool closes a day after the EU rule starts",
+    "status": "investigating",
+    "observedOn": "2026-12-29",
+    "whatWeSaw": "Global Forest Watch Pro retires on 31 December 2026 and deletes its users' data. Its check for clearing after 2020 is, for now, offered only in a version that users must host themselves.",
+    "whyItMatters": "Cooperatives and small organisations are named by the operator itself as the ones with a short runway. Moving saved farm boundaries and running the check for them may be a small, urgent service.",
+    "whatIsMissing": "How many cooperatives rely on it, and whether any would pay. The hosted replacement may gain the check within months and end the need.",
+    "sources": [
+      {
+        "title": "GFW Pro is consolidating into Global Nature Watch",
+        "publisher": "Global Forest Watch",
+        "url": "https://pro-news.globalforestwatch.org/news-events/gfw-pro-is-consolidating-into-global-nature-watch",
+        "anchors": [
+          "December 31, 2026",
+          "Self-Hosted Monitoring"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "india-crop-insurance-tenants",
+    "title": "India's tenant farmers are covered by crop insurance on paper",
+    "status": "discovered",
+    "observedOn": "2026-12-29",
+    "whatWeSaw": "Researchers writing in April 2026 say tenant farmers are still being excluded from the national crop insurance scheme in practice. The government has added automatic 12% penalties for insurers, and later states, that pay or fund claims late.",
+    "whyItMatters": "Penalties speed up payment to people already enrolled. They do nothing for someone who farms land with no written lease. The missing piece may be proof of who is cultivating a field.",
+    "whatIsMissing": "Counts of tenant farmers enrolled and refused, state rules on proof of tenancy, and first-hand accounts. The exclusion claim comes from an opinion article.",
+    "sources": [
+      {
+        "title": "When crop insurance fails farmers: PMFBY needs a rethink",
+        "publisher": "Down To Earth",
+        "url": "https://www.downtoearth.org.in/amp/story/agriculture/when-crop-insurance-fails-farmers-pmfby-needs-a-rethink",
+        "anchors": [
+          "tenant farmers",
+          "7th Apr, 2026"
+        ]
+      },
+      {
+        "title": "Crop insurance: claims, penalties and state share",
+        "publisher": "Press Information Bureau, Government of India",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2289028",
+        "anchors": [
+          "Kharif 2024",
+          "Kharif 2025"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "german-orphaned-solar",
+    "title": "A failed German installer leaves about 45,000 solar systems needing a new keeper",
+    "status": "investigating",
+    "observedOn": "2026-12-29",
+    "whatWeSaw": "EKD entered insolvency proceedings in December 2026. Its administrator is negotiating for an investor to take over existing customers and service contracts, and found nobody willing to continue the business itself.",
+    "whyItMatters": "It tests our US finding in another legal system: service contracts attract a buyer even when the company does not.",
+    "whatIsMissing": "The price paid, the terms, and whether customers must agree to the transfer.",
+    "sources": [
+      {
+        "title": "German solar installer EKD to cease operations after insolvency",
+        "publisher": "pv magazine",
+        "url": "https://pv-magazine.com/2026/12/02/german-solar-installer-ekd-to-cease-operations-after-insolvency",
+        "anchors": [
+          "45,000",
+          "Leipzig District Court"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "property-tax-appeal-surge",
+    "title": "Property tax appeals in Anchorage rose more than fourfold in a year",
+    "status": "discovered",
+    "observedOn": "2026-12-29",
+    "whatWeSaw": "Owners filed about 1,990 appeals in 2026, against 455 in 2025 and 311 in 2024. Just over 90% were settled by the assessor or withdrawn before a hearing, and the board's chair reported frequent no-shows.",
+    "whyItMatters": "Tools for homeowners already exist. A volunteer board facing four times the cases may need help sorting them, which is the opposite side of the table.",
+    "whatIsMissing": "Whether other places see the same, and why. Nothing we read links the rise to AI tools, and one city's valuation swings may explain all of it.",
+    "sources": [
+      {
+        "title": "Anchorage has a trust problem with property tax assessments, board chair says",
+        "publisher": "Anchorage Daily News",
+        "url": "https://adn.com/alaska-news/anchorage/2026/10/10/anchorage-has-a-trust-problem-with-property-tax-assessments-board-chair-says/",
+        "anchors": [
+          "1,990 appeals",
+          "455 appeals"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ibm-i-undocumented-knowledge",
+    "title": "IBM i shops now fear losing people more than being hacked",
+    "status": "discovered",
+    "observedOn": "2026-12-29",
+    "whatWeSaw": "In the 2026 marketplace survey, 69% of 315 IBM i respondents named skills as a top concern, moving it ahead of cybersecurity. Practitioners quoted in the same publication describe undocumented knowledge held by a few people near retirement.",
+    "whyItMatters": "The exposure may be the business rules only one person understands, not the programming language. Capturing those rules before someone leaves is a different product from code conversion.",
+    "whatIsMissing": "Evidence that owners pay before a retirement, not after. The survey is run by a company that sells IBM i software, so its sample and framing need independent support.",
+    "sources": [
+      {
+        "title": "Skills displaces cybersecurity as top concern for IBM i shops",
+        "publisher": "The Four Hundred (IT Jungle)",
+        "url": "https://www.itjungle.com/2026/02/02/skills-displaces-cybersecurity-as-top-concern-for-ibm-i-shops/",
+        "anchors": [
+          "69 percent",
+          "315"
+        ]
+      },
+      {
+        "title": "Shaking the IBM i Magic Eight Ball for 2026",
+        "publisher": "The Four Hundred (IT Jungle)",
+        "url": "https://www.itjungle.com/2026/01/26/shaking-the-ibm-i-magic-eight-ball-for-2026/",
+        "anchors": [
+          "undocumented knowledge",
+          "succession"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hospital-unsupported-devices",
+    "title": "Hospital technicians keep unsupported devices alive without service information",
+    "status": "discovered",
+    "observedOn": "2026-12-29",
+    "whatWeSaw": "PIRG surveyed 107 hospital repair technicians in December 2025 and January 2026. 82 said they often service equipment the maker no longer supports, and 84 reported being refused service information for critical devices somewhat frequently or more.",
+    "whyItMatters": "Technicians solve the same faults separately. A shared, checked record of repairs on out-of-support equipment could be useful without needing the makers to cooperate.",
+    "whatIsMissing": "A buyer with budget, and a view on liability and manual copyright. The survey comes from a campaign group and the sample is small; an industry spokesperson disputes that repairs are delayed at all.",
+    "sources": [
+      {
+        "title": "Hospital Repair Restrictions II",
+        "publisher": "U.S. PIRG Education Fund",
+        "url": "https://pirg.org/edfund/resources/hospital-repair-restrictions-ii/",
+        "anchors": [
+          "82 of 107",
+          "84 of 107"
+        ]
+      },
+      {
+        "title": "Right to repair laws expand, but medical devices remain sidelined",
+        "publisher": "24x7 Magazine",
+        "url": "https://24x7mag.com/standards/servicing-legislation/right-to-repair/right-repair-laws-expand-medical-devices-remain-sidelined",
+        "anchors": [
+          "21,000",
+          "powered wheelchairs"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "prior-auth-practice-side",
+    "title": "Insurers must open prior-authorization APIs in January 2027; nobody knows if practices can use them",
+    "status": "investigating",
+    "observedOn": "2026-12-29",
+    "whatWeSaw": "Certain CMS-regulated health plans must run these APIs from 1 January 2027. A February 2026 industry survey was reported as showing 67% of providers unsure of their progress.",
+    "whyItMatters": "The duty falls on the insurer, while the work stays with the practice and depends on its records vendor. The gap between a live API and a usable workflow could last for years.",
+    "whatIsMissing": "Trustworthy data. A later article says the survey had 86 responses, about 5% of them from providers. That is roughly four people, so the 67% figure should not be used to size anything.",
+    "sources": [
+      {
+        "title": "Electronic prior authorization overview",
+        "publisher": "CMS",
+        "url": "https://www.cms.gov/priorities/electronic-prior-authorization/overview",
+        "anchors": [
+          "January 1, 2027"
+        ]
+      },
+      {
+        "title": "WEDI survey on prior-authorization API readiness",
+        "publisher": "HIT Consultant",
+        "url": "https://hitconsultant.net/2026/03/12/wedi-himss26-survey-cms-0057-f-prior-auth-api-readiness/",
+        "anchors": [
+          "67%",
+          "47%"
+        ]
+      },
+      {
+        "title": "January 1 won't end prior authorization work in your office",
+        "publisher": "HIT Consultant",
+        "url": "https://hitconsultant.net/2026/12/02/january-1-wont-end-prior-authorization-work-in-your-office-2027/",
+        "anchors": [
+          "86 ",
+          "5%"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "agent-purchase-disputes",
+    "title": "No one has settled who pays when a shopping agent buys the wrong thing",
+    "status": "investigating",
+    "observedOn": "2026-12-29",
+    "whatWeSaw": "A payment processor says the card networks have launched agent programmes but the loss in a dispute is still largely unassigned. A law firm lists causes that look alike from outside: an agent exceeding its limits, making an error or being compromised, and a buyer's regret.",
+    "whyItMatters": "If those cases are hard to tell apart, a record of what the shopper actually approved becomes the thing merchants need. That is a layer below the shopping agents themselves.",
+    "whatIsMissing": "Real dispute counts. We found legal and vendor commentary and no merchant reporting actual losses. The card networks may also supply this record themselves.",
+    "sources": [
+      {
+        "title": "Agentic commerce liability is still being written",
+        "publisher": "Worldpay",
+        "url": "https://worldpay.com/insights/articles/agentic-commerce-liability-is-still-being-written",
+        "anchors": [
+          "Agent Purchase Protection",
+          "EMVCo"
+        ]
+      },
+      {
+        "title": "When AI made the purchase, what did the consumer authorize?",
+        "publisher": "Venable LLP",
+        "url": "https://www.venable.com/insights/publications/2026/12/when-ai-made-the-purchase-what-did-the-consumer",
+        "anchors": [
+          "Regulation E",
+          "exceeded its mandate"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "battery-passport-suppliers",
+    "title": "Battery passports arrive in February 2027 and need data from suppliers who are not covered",
+    "status": "discovered",
+    "observedOn": "2026-12-29",
+    "whatWeSaw": "EU battery passport duties begin in February 2027. Fraunhofer opened a test environment in June 2026 and singled out small and mid-sized firms as facing a particular challenge. The UK government was still asking its battery sector for views in July 2026.",
+    "whyItMatters": "The company that needs the passport depends on data held further up its supply chain. Supplier-side data collection may be a separate need from issuing the passport.",
+    "whatIsMissing": "First-hand accounts from suppliers, results from the UK survey, and a check of the passport vendors already selling.",
+    "sources": [
+      {
+        "title": "BatteryPass-Ready launches test environment",
+        "publisher": "Fraunhofer IPK",
+        "url": "https://www.ipk.fraunhofer.de/en/media/news/20260624-batterypass-ready-launches-test-environment-for-digital-battery-passport.html",
+        "anchors": [
+          "February 2027",
+          "SMEs"
+        ]
+      },
+      {
+        "title": "EU Battery Passport requirements survey",
+        "publisher": "UK Department for Business and Trade",
+        "url": "https://www.gov.uk/government/publications/eu-battery-passport-requirements-survey",
+        "anchors": [
+          "February 2027",
+          "17 July 2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ada-small-government-documents",
+    "title": "Web accessibility for small governments: the deadline moved a year",
+    "status": "set-aside",
+    "observedOn": "2026-12-29",
+    "whatWeSaw": "The Justice Department pushed compliance to 26 April 2027 for governments of 50,000 or more people, and to 26 April 2028 for smaller ones and special districts. The SBA's advocacy office had argued that costs for small governments were underestimated.",
+    "whyItMatters": "It shows the main risk in any deadline-driven business: the buyer's urgency can be cancelled by a single notice.",
+    "whatIsMissing": "Urgency. Set aside until the smaller governments' date is within a year, or enforcement starts against larger ones.",
+    "sources": [
+      {
+        "title": "First steps toward complying with the web rule",
+        "publisher": "ADA.gov, US Department of Justice",
+        "url": "https://www.ada.gov/resources/web-rule-first-steps/",
+        "anchors": [
+          "April 26, 2028",
+          "April 26, 2027"
+        ]
+      },
+      {
+        "title": "Justice Department finalizes web accessibility rule",
+        "publisher": "SBA Office of Advocacy",
+        "url": "https://advocacy.sba.gov/2024/04/25/justice-department-finalizes-rule-requiring-state-and-local-governments-to-make-their-websites-accessible/",
+        "anchors": [
+          "underestimated",
+          "limited revenues"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "food-traceability-suppliers",
+    "title": "Food traceability records: Congress froze enforcement until July 2028",
+    "status": "set-aside",
+    "observedOn": "2026-12-29",
+    "whatWeSaw": "The FDA's traceability rule was due in January 2026. The agency proposed a 30-month extension and Congress then barred enforcement before 20 July 2028.",
+    "whyItMatters": "Large retailers could still require lot-level data by contract, which would make the retailer, not the regulator, the source of demand.",
+    "whatIsMissing": "A retailer's own supplier document showing the requirement and its penalties. We saw trade articles claim this and have not read a primary document that proves it.",
+    "sources": [
+      {
+        "title": "FSMA final rule on additional traceability records",
+        "publisher": "US Food and Drug Administration",
+        "url": "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods",
+        "anchors": [
+          "July 20, 2028",
+          "30 months"
+        ]
+      }
+    ]
+  }
+]

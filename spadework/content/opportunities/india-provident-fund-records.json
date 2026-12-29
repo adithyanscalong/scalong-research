@@ -1,0 +1,916 @@
+{
+  "slug": "india-provident-fund-records",
+  "title": "Provident fund records of contract and factory workers in India",
+  "oneLine": "Rejected provident fund claims are real and common, but a paid claim-fixing app does not suit low-paid workers: balances are small, the official service is free, and the employer is being removed from many corrections. What survives is a check by the contractor or client company at joining and leaving, and even that may be a service rather than a business.",
+  "sectors": [
+    "Contract labour and staffing",
+    "Garment and factory work",
+    "Social security administration"
+  ],
+  "regions": [
+    "India"
+  ],
+  "status": "corroborated",
+  "statusReason": "Rejections by claim type come from the fund's own annual report, and access problems are backed by unions, a labour helpline, a staffing body and fund officers. No source splits rejections by wage level, contract status or reason, and nobody was found paying for the joining-and-leaving check proposed here.",
+  "confidence": {
+    "level": "low",
+    "reason": "High confidence that many claims are rejected [s1]. Low confidence in how many rejected claimants are low-paid contract workers, and low confidence that a contractor or client company would pay to prevent it. Two rule changes and a troubled database migration in 2026 also make older figures a poor guide [s4][s5][s21]."
+  },
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-04-30",
+  "reviewTrigger": "Formal notification of the November 2026 withdrawal changes, a decision on licensed Suvidha Providers, publication of the 2025-26 annual report with rejection counts, or a bulk fix for dates changed in the July 2026 migration.",
+  "problem": {
+    "summary": "The Employees' Provident Fund Organisation (EPFO) holds compulsory savings for factory, security, housekeeping and other wage workers. In 2023-24 it rejected 1.59 crore of 6.24 crore claims, or 25.5% [s1]. A press report of the next annual report gives about 174 lakh of 796 lakh, near 22% [s2]. For a worker who has left a job, the rejected money is often the emergency fund [s6][s7].",
+    "visibleSymptom": "A claim comes back because a name, date of birth, bank detail or exit date does not match, or because an older account was never joined to the current one [s2]. By then the worker may have left the city and the contractor.",
+    "rootCause": "Errors enter when an employer files monthly data and stay hidden until money is claimed. EPFO officers writing in the fund's own journal say the monthly return checks format and arithmetic, not whether service history or identity details agree [s20]. But bad records are only one cause: a 2026 rule also made leavers wait a year for part of their money [s4]."
+  },
+  "workflow": {
+    "performs": "The contractor's payroll clerk, or an outside payroll firm, files joiners, wages and leavers. The worker files the claim on a phone, or asks a cyber cafe, union or helpline.",
+    "feels": "The worker, and the family if the worker dies. Migrants' families at home may not know that the fund exists or how to claim [s7].",
+    "buys": "Today, some workers pay agents. For prevention, the plausible budget holder is the client company, called the principal employer, because it stays responsible for contributions of workers hired through a contractor [s4]. No purchase of this check was found.",
+    "steps": [
+      {
+        "step": "Create or find the worker's Universal Account Number (UAN)",
+        "actor": "Worker on the UMANG app, with employer help",
+        "tool": "Aadhaar face check",
+        "breaks": "A staffing federation covering about 18 lakh contract workers says many have no mobile number linked to Aadhaar, and that phone cameras and low digital skill also cause failures [s23]."
+      },
+      {
+        "step": "File the monthly return of wages and contributions",
+        "actor": "Contractor or payroll firm",
+        "tool": "EPFO employer portal",
+        "breaks": "The return is checked for arithmetic but not for service continuity or full identity agreement [s20]."
+      },
+      {
+        "step": "Tell the client company who was covered",
+        "actor": "Contractor",
+        "tool": "Form XI, due within ten days of month end [s4]",
+        "breaks": "The form asks for name, UAN, wages and contributions. It has no field for exit date, Aadhaar status or unlinked older accounts [s4]."
+      },
+      {
+        "step": "Report workers who left",
+        "actor": "Employer",
+        "tool": "Portal upload, due within fifteen days of month end [s4]",
+        "breaks": "This goes to EPFO, not to the worker or client company. Missing exit updates by past employers are a commonly reported cause of failure [s2]."
+      },
+      {
+        "step": "Correct a mismatch",
+        "actor": "Worker, employer or EPFO office, depending on when and how the UAN was made [s9]",
+        "tool": "Online or paper joint declaration",
+        "breaks": "If the employer has closed, an unverified worker needs a paper form attested by someone on an approved list and must take it to a regional office [s10]."
+      },
+      {
+        "step": "File the claim and receive the money",
+        "actor": "Worker",
+        "tool": "Member portal or UMANG",
+        "breaks": "In 2023-24, 30.4% of Form 19 final-settlement claims were rejected [s1]. A clean record still does not release the last 25% until twelve months after leaving, under the rule in force [s4]."
+      }
+    ],
+    "cost": "Informal price lists put a cyber cafe claim at about ₹100 and an Aadhaar update at ₹50 [s16]; this is a weak source. Specialist firms were reported at ₹2,000 to ₹25,000, or a share of the money [s14]. For a garment worker on ₹13,000 a month [s7], we estimate about ₹24,400 a year goes into the withdrawable fund (15.67% of wages, before interest, if all pay counts). A ₹2,000 fee would take about 8% of one year's savings.",
+    "failureConsequence": "The worker waits, borrows, pays an agent or gives up. At March 2026, ₹9,330 crore sat in 30.9 lakh inoperative accounts [s17], about ₹30,200 each by our division. That is not all owed to rejected or low-paid workers.",
+    "whyAlternativesInadequate": "Free official channels assume a phone, a working one-time password, a familiar language and time off. Paid firms suit larger balances: one of them says percentage-fee consultants often avoid cases below ₹10 lakh [s13]. Helplines and unions reach the right people but depend on staff time and grants. EPFO has begun a pilot to pay verified inoperative balances of ₹1,000 or less without a claim [s18], which would serve the smallest accounts better than any agent."
+  },
+  "inflection": {
+    "changes": [
+      {
+        "when": "January 2025",
+        "change": "Workers whose UAN was generated from Aadhaar since 1 October 2017 were given the lightest correction route, and older or unverified records kept more employer and office steps [s9]."
+      },
+      {
+        "when": "August 2025",
+        "change": "New UANs moved to an Aadhaar face check on the worker's phone, reducing the employer's role in typing identity data [s23]."
+      },
+      {
+        "when": "November 2025",
+        "change": "An employer's monthly return can be blocked if Aadhaar and UAN are not linked [s28]. This closes part of the joining-stage gap without any new product."
+      },
+      {
+        "when": "29 June 2026",
+        "change": "The EPF Scheme 2026 replaced the 1952 scheme. It kept 25% back and required twelve months without covered work for full withdrawal, while setting a twenty-day limit for complete claims [s4]."
+      },
+      {
+        "when": "8 July 2026",
+        "change": "EPFO finished moving accounts from more than 120 regional databases into one. Members then reported wrong joining and exit dates, and one regional office accepted that the migration had caused some [s21]."
+      },
+      {
+        "when": "19 November 2026",
+        "change": "The fund's board approved a 10% minimum balance and a two-month wait. Neither was in force when reported, because formal notification was still needed [s5]."
+      }
+    ],
+    "buildableNow": "A checklist and spreadsheet can compare each worker's UAN status, linked mobile, older accounts and exit filing before a contractor is paid. The fields come from published forms and correction rules [s4][s9]. It must not collect passwords or one-time codes. No public EPFO interface for third-party record checks was found, so some steps would rely on the worker showing a screen."
+  },
+  "competitors": [
+    {
+      "name": "EPFO's own portal, UMANG and outreach camps",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2136592",
+      "product": "Free claims, transfers, identity updates and grievances [s11]",
+      "targetCustomer": "All members",
+      "pricing": "₹0 [s11]",
+      "distribution": "Government portals, app, regional offices and camps",
+      "limitations": "Fund officers list language, one-time-password and server problems, and suggest assisted centres [s20].",
+      "gap": "Hands-on help in the worker's language at the workplace. A Karnataka fund official has promised multilingual Sunday desks at workplaces [s7], which would fill this too."
+    },
+    {
+      "name": "EPFO principal-employer view",
+      "url": "https://www.greythr.com/notifications/unified-portal-for-principal-employers-to-check-epf-compliances",
+      "product": "Lets a client company view contractors' compliance and payments by UAN [s24]",
+      "targetCustomer": "Companies using contract labour",
+      "pricing": "No charge mentioned on the page read [s24]",
+      "distribution": "EPFO employer login",
+      "limitations": "The description covers payment of contributions. It does not mention exit dates, identity mismatches or unlinked accounts [s24].",
+      "gap": "A joining-and-leaving check. EPFO could add it at any time."
+    },
+    {
+      "name": "Kustodian",
+      "url": "https://kustodian.life/resources/pf-epf-consultant-charges-price",
+      "product": "Specialist firm for stuck provident fund and other assets [s13]",
+      "targetCustomer": "Salaried members and families; its site also courts employers",
+      "pricing": "Own fee not published. It describes market fees of ₹5,000 to ₹10,000 flat, 2-3% of the balance, or ₹1,000 to ₹3,000 for advice [s13]",
+      "distribution": "Search content, press releases and employer links",
+      "limitations": "Vendor account. It says small balances are often dropped by percentage-fee consultants [s13].",
+      "gap": "Balances of ₹10,000 to ₹60,000, where even a fair fee hurts."
+    },
+    {
+      "name": "FinRight",
+      "url": "https://www.magzter.com/en/stories/newspaper/Mint-Bangalore/IS-EPF-ADVISORY-THE-NEXT-FINTECH-GOLDMINE",
+      "product": "Provident fund consulting start-up [s15]",
+      "targetCustomer": "Job-changing salaried staff",
+      "pricing": "No price list opened. One customer reported a fee of ₹10,000 to ₹20,000 [s15]",
+      "distribution": "LinkedIn, press and web content",
+      "limitations": "The two people in the preview had worked for several employers; one had a contractual stint, but neither is described as low-paid [s15]. The second is not said there to be a customer.",
+      "gap": "Low-wage workers who cannot pay by case."
+    },
+    {
+      "name": "Cyber cafes and local agents",
+      "url": "https://www.loansjagat.com/news/pf-news-all-pf-services-are-free-epfo-reminds-members-amid-rising-third-party-frauds",
+      "product": "Form filling on the official portal",
+      "targetCustomer": "Workers near factories and industrial areas",
+      "pricing": "About ₹100 per claim, ₹50 for Aadhaar linking, ₹150 for a UAN, in one unaudited list [s16]",
+      "distribution": "Walk-in, close to home and in the local language",
+      "limitations": "Not authorised by EPFO, which warns of needless fees and exposed personal data [s11].",
+      "gap": "Safe help without handing over a login. The low price also caps what any paid helper can charge."
+    },
+    {
+      "name": "India Labour Line",
+      "url": "https://workfairandfree.org/wp-content/uploads/2026/07/15-07-26-edits.pdf",
+      "product": "Free helpline, mediation and legal support in six languages [s8]",
+      "targetCustomer": "Informal and migrant workers",
+      "pricing": "Free to workers; supported by a foundation [s8]",
+      "distribution": "Toll-free number, field offices and partner groups",
+      "limitations": "Provident fund cases were 1,933, or 4.8% of its register; most cases concern unpaid wages [s8].",
+      "gap": "Prevention before a worker leaves the site."
+    },
+    {
+      "name": "Payroll software such as Pocket HRMS",
+      "url": "https://www.pockethrms.com/payroll-software-pricing/",
+      "product": "General payroll and statutory filing [s27]",
+      "targetCustomer": "Small and mid-size employers",
+      "pricing": "₹2,995 a month for 50 employees, then ₹60 per extra employee [s27]",
+      "distribution": "Web sales and demos",
+      "limitations": "The pricing page read shows payroll and compliance features, not a check on workers' past accounts.",
+      "gap": "Small: a leaver checklist would be an easy feature to add."
+    }
+  ],
+  "failures": [
+    {
+      "name": "Provident fund services through Common Service Centres",
+      "attempted": "EPFO let village-level service centres link Aadhaar to provident fund accounts [s25].",
+      "outcome": "Stopped from 22 March 2018 pending vulnerability checks. EPFO said no leak had been established [s25].",
+      "why": "A letter about possible data theft put the channel's security in question [s25].",
+      "lesson": "An assisted channel can be closed overnight over data safety. Do not store Aadhaar numbers, logins or one-time codes."
+    },
+    {
+      "name": "Relying on the client company to check contractors, Indian Railways",
+      "attempted": "EPFO told client companies to confirm a contractor's registration before award and enter it on the portal [s26].",
+      "outcome": "Of 463 railway contracts audited, registration had been confirmed before award in 20. Records were not produced for 431 [s26].",
+      "why": "The audit blames the railway administration for not carrying out its role [s26]. The duty had no visible effect on contract practice.",
+      "lesson": "A legal duty and a portal did not create the habit. A check only works if payment of the contractor's bill depends on it, and that is still an untested idea."
+    },
+    {
+      "name": "The twelve-month wait for full withdrawal",
+      "attempted": "The 2026 scheme held back a quarter of savings and lengthened the wait to protect retirement money [s4].",
+      "outcome": "Garment workers protested in Bengaluru and other towns [s6][s7]. The board approved a return to two months in November 2026, still awaiting notification when reported [s5].",
+      "why": "Unions say low-paid workers use the fund for illness, school fees, rent and other urgent needs [s6].",
+      "lesson": "Many workers want the money at exit. A product about perfect records misses them if the rule itself blocks payment."
+    }
+  ],
+  "orders": {
+    "first": [
+      "Claims fail or stall at the moment a worker has lost wages and may be leaving the city.",
+      "EPFO spends staff time on corrections that began in an employer's monthly file [s20]."
+    ],
+    "second": [
+      "Workers may prefer cash to contributions. In a 2016 phone survey of one large contract-labour firm, about 70% chose cash, and 24% of those said the fund was hard to access [s19].",
+      "Agents gain customers, and personal data spreads (inference from EPFO's warning [s11])."
+    ],
+    "third": [
+      "If trust falls, workers may accept jobs that skip provident fund deductions, which weakens pensions and insurance too (inference)."
+    ]
+  },
+  "transfer": {
+    "from": "The refrigerant and shipped-goods entries in this library, where a record made at the start is cheap and rebuilding it later is not",
+    "insight": "Treat the last working day like the return of tools and gate pass. The contractor's final bill is cleared only when the exit date is filed and the worker has seen it. The scheme already makes the employer report leavers within fifteen days of month end [s4]."
+  },
+  "insight": {
+    "obvious": "One in four or five claims is rejected, so build an app that fixes records and takes a share of the money recovered.",
+    "deeper": "The fee does not fit the balance. In 2023-24, 23.7% of non-exempt member accounts with money held ₹1,000 or less (our sum of the published bands) [s1]. These are accounts, not people. They show how scattered the money is and why case-by-case recovery at ₹2,000 or more leaves the poorest out [s14].",
+    "overlooked": "The contractor's monthly statement to the client company carries UAN and wages but not whether a leaver's exit was filed or whether older accounts are linked [s4]. The client company can therefore see money paid and still miss the record that later blocks the worker.",
+    "timing": "Employer dependence is shrinking for verified workers: in 2025-26, 29.34 lakh corrected profiles without the employer or EPFO [s3]. It remains for older or unverified records [s9][s10]. The newest errors may come from EPFO's own July 2026 migration, which no contractor can prevent [s21].",
+    "contrarian": "For many workers in 2026 the wall was the withdrawal rule, not the spelling of a name. The Bengaluru protests were about waiting periods [s6]. If the approved two-month wait is notified [s5], some demand for help may fade without any record being fixed.",
+    "strategic": "Do not charge the worker. Test a low-cost joining-and-leaving desk paid by a client company or a brand's worker-welfare budget and run with a union or labour helpline. If nobody pays, publish the checklist free; that may be the right outcome."
+  },
+  "commercial": {
+    "whoPays": "Most plausibly a factory, hospital, campus or facilities company with several hundred contract workers. It remains responsible for their contributions even when a contractor is used [s4]. A staffing company is second.",
+    "why": "Fewer disputes at exit and evidence that contractors did their filings. This is a weak reason on its own: the law makes the client responsible for contributions, and we found no penalty aimed at a worker's rejected claim.",
+    "how": "Price hypothesis, untested: a one-off ₹50 to ₹100 per worker, against ₹60 a month per extra employee for ordinary payroll software [s27]. The worker pays nothing. A free or ₹20 to ₹25 official helper service has been proposed [s12], so a higher worker fee would be hard to defend.",
+    "firstCustomers": "Garment units around Bengaluru, where unions are already active on the issue [s6][s7], and housekeeping or security contracts that are about to change contractor."
+  },
+  "validation": {
+    "exists": {
+      "answer": "Yes. EPFO's own table shows 21.4 lakh final-settlement claims rejected in 2023-24 [s1]. The low-wage share is not published.",
+      "confidence": "high"
+    },
+    "frequency": {
+      "answer": "In 2023-24: final settlement 30.4%, transfer 26.3%, advances 22.0%, pension withdrawal and scheme certificate 40.3% (our percentages from the published counts) [s1]. These are claims, so one person who files three times can count three times.",
+      "confidence": "high"
+    },
+    "pain": {
+      "answer": "High when it happens, because low-paid workers use the fund for emergencies [s6][s7]. How long rejected workers wait, and how many give up, is not measured.",
+      "confidence": "medium"
+    },
+    "who": {
+      "answer": "Workers with older or unverified records, several employers, a changed phone number, limited literacy or a closed contractor [s2][s10][s20]. That this group is mainly contract and migrant labour is likely but not shown by data.",
+      "confidence": "medium"
+    },
+    "buyer": {
+      "answer": "Unproven. The worker should not be the buyer, and the client company has responsibility but little visible urgency [s26].",
+      "confidence": "low"
+    },
+    "alternatives": {
+      "answer": "Free official services, local agents, specialist firms, unions, helplines and payroll software [s8][s11][s13][s16][s27].",
+      "confidence": "high"
+    },
+    "insufficiency": {
+      "answer": "Each covers a different part: official channels need digital access, firms need larger balances, helplines act after harm. The gap is prevention on site, inferred from published descriptions.",
+      "confidence": "medium"
+    },
+    "barriers": {
+      "answer": "Little technology protection. Trust, local languages, workplace access and careful data handling matter more. EPFO can also change access rules or offer the service itself [s12][s25].",
+      "confidence": "medium"
+    },
+    "buildable": {
+      "answer": "Yes, as a checklist with human help. Automated checking of EPFO records may not be possible for an outside party.",
+      "confidence": "medium"
+    },
+    "reach": {
+      "answer": "Workers can be reached in groups at factories, hostels and labour stands with unions. Direct advertising for a ₹100 service will not pay. Selling to contractors one by one may also be costly.",
+      "confidence": "low"
+    },
+    "size": {
+      "answer": "At least 7.37 crore members contributed in 2023-24 [s1]. The number who are contract workers with a record that will block a claim is unknown, so no market value is given.",
+      "confidence": "low"
+    },
+    "failure": {
+      "answer": "EPFO fixes records automatically, licensed helpers charge ₹20 to ₹25 [s12], or client companies see no reason to pay. Claim delays caused by EPFO's own systems [s22] would also remain outside a private helper's control.",
+      "confidence": "high"
+    }
+  },
+  "risks": [
+    {
+      "risk": "EPFO removes the problem through face checks, automatic transfers and self-correction [s3][s23].",
+      "severity": "high",
+      "mitigation": "Focus on older records and leavers now. Treat this as a time-limited service, not a long software plan."
+    },
+    {
+      "risk": "Helpers misuse logins or Aadhaar data. EPFO warns members against outside parties [s11].",
+      "severity": "high",
+      "mitigation": "The worker logs in personally. Store only a yes or no result for each check, with consent, and seek legal advice on data protection."
+    },
+    {
+      "risk": "The wrong party is blamed. After the July 2026 migration, some dates were changed by the system itself [s21].",
+      "severity": "medium",
+      "mitigation": "Keep a dated copy of what the contractor filed and send system errors to EPFO instead of the contractor."
+    },
+    {
+      "risk": "Contractors use the check to screen out workers with messy records.",
+      "severity": "high",
+      "mitigation": "Run it after hiring, never as a condition of getting the job, and give the result to the worker first."
+    },
+    {
+      "risk": "The record was correct but the contractor never paid in the money. In one Bengaluru dispute, workers sought eight months of provident fund [s29].",
+      "severity": "medium",
+      "mitigation": "Check deposits as well as identity, and pass non-payment cases to unions or labour lawyers."
+    }
+  ],
+  "killCriteria": [
+    "In a sample of 200 current contract workers, fewer than 10% have a problem that would block a claim and that the employer can still fix.",
+    "None of 15 client companies will make contractor payment depend on exit filing, even in a free trial.",
+    "EPFO launches licensed helpers at ₹20 to ₹25 with multilingual workplace desks.",
+    "EPFO sets exit dates automatically from missing contributions and corrects migration errors in bulk."
+  ],
+  "nextTests": [
+    "With a union or helpline, review 100 rejected claims from workers earning under ₹20,000 a month. Record the reason, who could fix it, the balance and any fee paid.",
+    "At one site with 200 contract workers, let each worker check five items on their own phone: UAN active, mobile linked, Aadhaar verified, older accounts joined, past exit dates filed.",
+    "Ask 15 client companies whether they would hold a contractor's final bill until exits are filed, and who would approve ₹50 to ₹100 per worker.",
+    "Ask EPFO, by a right-to-information request, for 2025-26 rejections by reason, wage band and establishment type.",
+    "Compare a free Sunday desk in Hindi, Odia, Bengali and Kannada with a self-help leaflet, and measure completed corrections."
+  ],
+  "purchasingEvidence": [],
+  "openQuestions": [
+    "What share of rejected claimants are contract workers, migrants or earn under ₹15,000 a month?",
+    "How many rejections are repeat filings by the same person, and how many people never file because they cannot log in?",
+    "What does each reason account for? The table read gives counts by form and zone, not by reason [s1].",
+    "Is it lawful for a private helper to charge? EPFO says outside agents are unauthorised and advises members not to pay [s11], but no rule making a fee an offence was found. A lawyer should confirm.",
+    "Did the board ever approve the proposed Suvidha Providers [s12]? No launch was found.",
+    "Have the 10% balance and two-month wait been notified since the November meeting [s5]?"
+  ],
+  "coverage": {
+    "investigated": [
+      "EPFO Annual Report 2023-24, including claim tables by form and account-balance bands",
+      "Gazette text of the EPF Scheme 2026, including employer, contractor and claim duties and Form XI",
+      "Parliament answer coverage, right-to-information reporting and labour ministry releases",
+      "Comptroller and Auditor General report on railway contract labour (2018); the 2026 pension-sector audit was also read but adds only grievance data",
+      "EPFO's 2026 research journal, the Economic Survey 2015-16 and a labour helpline fact sheet",
+      "Joint declaration rules, the free principal-employer view and staffing-industry objections",
+      "Vendor pages, reported consultant fees, cyber cafe prices and payroll software prices",
+      "Reports on the 2026 garment worker protests, the November 2026 board decisions and the database migration"
+    ],
+    "unavailable": [
+      "EPFO Annual Report 2024-25 (guessed file addresses returned 403); its totals are cited from press",
+      "Most PDFs on epfindia.gov.in (connection failed or 404), including circulars, newsletters and committee papers",
+      "Parliament digital library answers on eparlib.sansad.in (timed out)",
+      "YourStory profile of FinRight, NewsClick report on ITI contract workers, and ResearchGate (403)",
+      "The full Mint article on provident fund advisers (paywalled; only the public preview was read)",
+      "Indian Express report on rejection by claim type (not opened)",
+      "Aajeevika Bureau, Jan Sahas and Haqdarshak: no provident fund service or price page was found",
+      "TeamLease, Quess, AmpleTrails and Digiliance: not profiled; no public price was found in search",
+      "Interviews with workers, contractors, unions or EPFO staff: none were done"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Annual Report 2023-24",
+      "publisher": "Employees' Provident Fund Organisation",
+      "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/08/Annual_Report_2023-24.pdf",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Appendix 3 lists received, rejected, settled and pending claims by form and zone. Another table groups non-exempt member accounts by balance.",
+      "establishes": "Rejection counts by claim type for 2023-24, contributing members, and how many accounts hold very small sums.",
+      "doesNotEstablish": "Reasons for rejection, repeat claims by one person, or the wages and contract status of claimants.",
+      "confidence": "high",
+      "anchors": [
+        "1,59,12,843",
+        "21,37,892",
+        "70,33,334",
+        "7,37,39,204",
+        "29209421"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "One in five provident fund claims still rejected",
+      "publisher": "Business Today",
+      "url": "https://www.businesstoday.in/personal-finance/news/story/epfos-instant-pf-withdrawal-promise-has-a-catch-one-in-five-claims-still-gets-rejected-541466-2026-07-07",
+      "kind": "press",
+      "publishedOn": "2026-07-07",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports 2024-25 totals from the annual report, lists common record faults, and says sub-1% figures use a narrower definition.",
+      "establishes": "A second year of high rejection and why two very different rates are both quoted.",
+      "doesNotEstablish": "Rates by claim type for 2024-25, or any split by worker group.",
+      "confidence": "medium",
+      "anchors": [
+        "796 lakh",
+        "174 lakh",
+        "26%",
+        "below 1%"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s3",
+      "title": "EPFO to launch portal for inoperative accounts",
+      "publisher": "Deccan Herald",
+      "url": "https://www.deccanherald.com/amp/story/india/epfo-to-launch-aadhaar-based-portal-to-activate-inoperative-accounts-3985050",
+      "kind": "press",
+      "publishedOn": "2026-04-29",
+      "accessedOn": "2026-12-29",
+      "observation": "Carries ministry figures for 2025-26 settlements, automatic transfers and self-service corrections, and describes the planned E-PRAAPTI portal.",
+      "establishes": "That many members now correct records without an employer.",
+      "doesNotEstablish": "Rejections in 2025-26, or whether low-paid workers share in the self-service gains.",
+      "confidence": "medium",
+      "anchors": [
+        "8.31 crore",
+        "29.34 lakh",
+        "70.55 lakh",
+        "E-PRAAPTI"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "EPF Scheme 2026, gazette text attached to Circular 044/2026",
+      "publisher": "Ministry of Labour and Employment, copy hosted by an employers' association",
+      "url": "https://kea.co.in/wp-content/uploads/2026/07/Circular-No-044-2026-Government-of-India-Notifies-Employees-Provident-Fund-Scheme-2026-under-Code-on-Social-Security-2020.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-06-29",
+      "accessedOn": "2026-12-29",
+      "observation": "Sets duties for employers, client companies and contractors, the 25% minimum balance, the twelve-month wait and the twenty-day claim limit.",
+      "establishes": "Who must file what, when, and the fields in the contractor's monthly statement.",
+      "doesNotEstablish": "How far employers comply, or the final form of later amendments.",
+      "confidence": "high",
+      "anchors": [
+        "FORM-XI",
+        "twenty-five per cent",
+        "leaving the service of the employer",
+        "jointly and severally"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s5",
+      "title": "Explained: overhaul of provident fund withdrawals",
+      "publisher": "Deccan Herald / PTI",
+      "url": "https://www.deccanherald.com/india/explained-major-overhaul-of-pf-withdrawals-4225245",
+      "kind": "press",
+      "publishedOn": "2026-11-20",
+      "accessedOn": "2026-12-29",
+      "observation": "Says the board approved a 10% minimum balance and two-month wait, and that notification is still required.",
+      "establishes": "The approved direction of change and its status in late November 2026.",
+      "doesNotEstablish": "That the changes are now in force.",
+      "confidence": "medium",
+      "anchors": [
+        "10 per cent",
+        "two months from 12",
+        "Not in force yet"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s6",
+      "title": "Garment workers detained at Bengaluru provident fund protest",
+      "publisher": "The News Mill / ANI",
+      "url": "https://thenewsmill.com/2026/10/more-than-50-garment-workers-and-gatwu-president-detained-in-bengaluru-protest-over-pf-withdrawal-rules/",
+      "kind": "press",
+      "publishedOn": "2026-10-01",
+      "accessedOn": "2026-12-29",
+      "observation": "A garment union opposed the new waits and said women workers depend on the fund for urgent household needs.",
+      "establishes": "Organised low-wage opposition to the withdrawal rules.",
+      "doesNotEstablish": "That record mismatches caused the protest; the dispute was about waiting periods.",
+      "confidence": "medium",
+      "anchors": [
+        "GATWU",
+        "5,000 signatures",
+        "36 months",
+        "Peenya"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "Garment workers and Provident Fund",
+      "publisher": "Mainstream Weekly",
+      "url": "https://www.mainstreamweekly.net/article17016.html",
+      "kind": "practitioner",
+      "publishedOn": "2026-11-16",
+      "accessedOn": "2026-12-29",
+      "observation": "Interviews union leaders, a worker, a migrant-support group and a fund official about pay, access, paperwork, language and withdrawal rules.",
+      "establishes": "How documents, language and phone use hinder garment and migrant workers, and typical pay cited by a union.",
+      "doesNotEstablish": "How common these problems are across India.",
+      "confidence": "medium",
+      "anchors": [
+        "Rs 13,000",
+        "Munnade",
+        "Navendu Rai",
+        "Help desks on Sundays"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s8",
+      "title": "India Labour Line key highlights, April 2022 to September 2025",
+      "publisher": "Work Fair and Free Foundation",
+      "url": "https://workfairandfree.org/wp-content/uploads/2026/07/15-07-26-edits.pdf",
+      "kind": "practitioner",
+      "publishedOn": "2026-07",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports nearly 40,000 worker cases. Provident fund complaints include unapproved claims, wrong identity papers and unpaid deposits.",
+      "establishes": "First-line evidence that informal and migrant workers bring these problems to a helpline, and that wages dominate.",
+      "doesNotEstablish": "National frequency; the authors say the register does not show wider trends.",
+      "confidence": "high",
+      "anchors": [
+        "1933",
+        "4.8",
+        "39,872",
+        "36718"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s9",
+      "title": "Simplification of the joint declaration process",
+      "publisher": "TaxGuru, reproducing an EPFO circular",
+      "url": "https://taxguru.in/corporate-law/simplification-epfo-joint-declaration-process.html",
+      "kind": "primary",
+      "publishedOn": "2025-01",
+      "accessedOn": "2026-12-29",
+      "observation": "Sorts members by when their UAN was made and whether Aadhaar is verified, then sets who may approve each correction.",
+      "establishes": "That dependence on an employer varies by type of record.",
+      "doesNotEstablish": "How long corrections take or how many are refused.",
+      "confidence": "high",
+      "anchors": [
+        "1st Oct, 2017",
+        "closed establishments",
+        "SOP Version 3.0"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s10",
+      "title": "Circular on seeding and correcting Aadhaar in UAN",
+      "publisher": "greytHR",
+      "url": "https://www.greythr.com/notifications/circular-on-seeding-correcting-aadhaar-in-uan",
+      "kind": "analysis",
+      "publishedOn": "2025-08",
+      "accessedOn": "2026-12-29",
+      "observation": "Summarises the paper route when an employer is missing, including who may attest and where it is filed.",
+      "establishes": "The extra steps for unverified workers whose employer has closed.",
+      "doesNotEstablish": "How often this route is used or succeeds.",
+      "confidence": "medium",
+      "anchors": [
+        "Employer Not Available/Establishment Closed",
+        "PRO Counter",
+        "Notary Public"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s11",
+      "title": "EPFO urges members to avoid unauthorised agents",
+      "publisher": "Press Information Bureau",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2136592",
+      "kind": "primary",
+      "publishedOn": "2025-06-16",
+      "accessedOn": "2026-12-29",
+      "observation": "Says cyber cafes and fintech firms charge large sums for free services, and that they are not authorised.",
+      "establishes": "EPFO's position on paid help, and the volume of grievances in 2024-25.",
+      "doesNotEstablish": "That charging a fee is illegal, or how many workers pay.",
+      "confidence": "high",
+      "anchors": [
+        "16,01,202",
+        "cybercafe operators",
+        "not authorized by EPFO"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s12",
+      "title": "EPFO may employ third-party agents",
+      "publisher": "Business Standard",
+      "url": "https://www.business-standard.com/industry/news/epfo-likely-to-employ-third-party-facilitators-to-resolve-member-issues-126011601287_1.html",
+      "kind": "press",
+      "publishedOn": "2026-01-16",
+      "accessedOn": "2026-12-29",
+      "observation": "Unnamed officials describe licensed helpers charging a small fixed fee, modelled on tax-filing intermediaries.",
+      "establishes": "That an official low-price assisted channel was being considered.",
+      "doesNotEstablish": "Approval, launch or final price.",
+      "confidence": "medium",
+      "anchors": [
+        "Suvidha Providers",
+        "₹20 or ₹25",
+        "October 13, 2025"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s13",
+      "title": "EPF consultant charges explained",
+      "publisher": "Kustodian",
+      "url": "https://kustodian.life/resources/pf-epf-consultant-charges-price",
+      "kind": "vendor",
+      "publishedOn": "2026-12",
+      "accessedOn": "2026-12-29",
+      "observation": "A recovery firm describes flat, percentage, advice and success fees, and says small balances are often neglected.",
+      "establishes": "How one seller describes prices and poor practice in its market.",
+      "doesNotEstablish": "Independent market rates; the firm benefits from criticising rivals.",
+      "confidence": "low",
+      "anchors": [
+        "₹5,000-₹10,000",
+        "2-3%",
+        "₹10L",
+        "₹1,000-₹3,000"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s14",
+      "title": "Why millions cannot access their provident fund savings",
+      "publisher": "The Core",
+      "url": "https://www.thecore.in/business/why-millions-cant-access-their-epfo-savings-839805",
+      "kind": "press",
+      "publishedOn": "2025-07-23",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports stuck members, serial rejection reasons and specialist firms' fee range.",
+      "establishes": "That paid help exists and its broad reported price.",
+      "doesNotEstablish": "Low-wage experience; the people profiled are mainly salaried staff.",
+      "confidence": "medium",
+      "anchors": [
+        "Rs 2,000 to Rs 25,000",
+        "Rs 2,19,000",
+        "FinRight"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s15",
+      "title": "Is EPF advisory the next fintech goldmine? (public preview)",
+      "publisher": "Mint via Magzter",
+      "url": "https://www.magzter.com/en/stories/newspaper/Mint-Bangalore/IS-EPF-ADVISORY-THE-NEXT-FINTECH-GOLDMINE",
+      "kind": "press",
+      "publishedOn": "2025-05-26",
+      "accessedOn": "2026-12-29",
+      "observation": "One customer with failed transfers says a consulting start-up solved the case in three to four months for a five-figure fee.",
+      "establishes": "A reported price paid by a salaried customer for recovery help.",
+      "doesNotEstablish": "A standard price, or demand from low-paid workers or employers.",
+      "confidence": "medium",
+      "anchors": [
+        "10,000-20,000",
+        "16 million",
+        "Amey Kanekar"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s16",
+      "title": "All provident fund services are free",
+      "publisher": "LoansJagat",
+      "url": "https://www.loansjagat.com/news/pf-news-all-pf-services-are-free-epfo-reminds-members-amid-rising-third-party-frauds",
+      "kind": "press",
+      "publishedOn": "2025-09-15",
+      "accessedOn": "2026-12-29",
+      "observation": "Lists typical cyber cafe charges for common tasks without giving a traceable survey.",
+      "establishes": "A rough indication of street prices.",
+      "doesNotEstablish": "Average prices in any city; the method is not explained.",
+      "confidence": "low",
+      "anchors": [
+        "₹100",
+        "₹150",
+        "₹60 for a basic KYC"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s17",
+      "title": "Inoperative provident fund accounts: right-to-information reply",
+      "publisher": "Business Today",
+      "url": "https://www.businesstoday.in/latest/economy/story/rs9330-crore-unclaimed-in-30-9-lakh-dormant-epf-accounts-enough-to-build-3-iits-rti-540799-2026-07-03",
+      "kind": "press",
+      "publishedOn": "2026-07-03",
+      "accessedOn": "2026-12-29",
+      "observation": "Gives account numbers and balances for March 2025 and March 2026, and lists details EPFO declined to share.",
+      "establishes": "The scale and slow fall of inoperative balances.",
+      "doesNotEstablish": "Whose money it is or why it was not claimed.",
+      "confidence": "medium",
+      "anchors": [
+        "30,91,862",
+        "₹10,181 crore",
+        "Section 8(1)(e)"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s18",
+      "title": "239th meeting of the Central Board of Trustees",
+      "publisher": "Press Information Bureau",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2234502",
+      "kind": "primary",
+      "publishedOn": "2026-03-02",
+      "accessedOn": "2026-12-29",
+      "observation": "The board approved a pilot to pay small inoperative balances without waiting for a claim.",
+      "establishes": "That EPFO can clear tiny verified accounts itself.",
+      "doesNotEstablish": "Results of the pilot or a date for larger balances.",
+      "confidence": "high",
+      "anchors": [
+        "1.33 lakh accounts",
+        "Rs 5.68 crore",
+        "Rs 1,000 or less"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s19",
+      "title": "Economic Survey 2015-16, Volume 1, Chapter 10",
+      "publisher": "Ministry of Finance",
+      "url": "https://www.indiabudget.gov.in/budget2016-2017/es2015-16/echapvol1-10.pdf",
+      "kind": "primary",
+      "publishedOn": "2016-02",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports a January 2016 phone survey by a contract-labour company on whether workers preferred cash or fund contributions.",
+      "establishes": "That difficult access was already a stated reason for preferring cash among contract workers.",
+      "doesNotEstablish": "Current views; the survey is old, comes from one firm and gives no sample size on the page.",
+      "confidence": "medium",
+      "anchors": [
+        "24 per cent",
+        "9.23 crore",
+        "20 different accounts"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s20",
+      "title": "The Indian Journal of Social Security, Volume 1",
+      "publisher": "EPFO's Pandit Deendayal Upadhyaya National Academy of Social Security",
+      "url": "https://pdunass.epfo.gov.in/wp-content/uploads/pdunass-documents/research/journal/indian-journal-of-social-security-vol-1-2026.pdf",
+      "kind": "academic",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "Papers describe late discovery of filing errors and survey 78 people, including 19 mostly beedi-sector workers who brought grievances.",
+      "establishes": "Fund officers' own account of where errors begin and which steps members find hard.",
+      "doesNotEstablish": "National rates; the sample is small and includes people working in EPFO offices.",
+      "confidence": "medium",
+      "anchors": [
+        "78 respondents",
+        "Employer approval requirement for JD",
+        "Akshaya"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s21",
+      "title": "Members report record discrepancies after database migration",
+      "publisher": "Angel One",
+      "url": "https://www.angelone.in/news/economy/epfo-members-report-employment-record-discrepancies-following-centralised-database-migration",
+      "kind": "press",
+      "publishedOn": "2026-12-26",
+      "accessedOn": "2026-12-29",
+      "observation": "Summarises a newspaper report on changed job dates, a regional office's admission and headquarters' advice to file individual corrections.",
+      "establishes": "That some 2026 errors were created by the system and not by employers.",
+      "doesNotEstablish": "How many records were affected.",
+      "confidence": "medium",
+      "anchors": [
+        "July 8, 2026",
+        "November 11, 2026",
+        "Chennai South",
+        "120 regional databases"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s22",
+      "title": "Officers flag glitches in the new claims system",
+      "publisher": "Business Today / PTI",
+      "url": "https://www.businesstoday.in/personal-finance/news/story/pf-claim-delays-epfo-officers-flag-cites-glitches-urge-labour-minister-to-boost-tech-team-547304-2026-08-05",
+      "kind": "press",
+      "publishedOn": "2026-08-05",
+      "accessedOn": "2026-12-29",
+      "observation": "The officers' association says many automatic claims waited over twenty days and points to staff and technical shortages.",
+      "establishes": "That delays in 2026 also had internal causes.",
+      "doesNotEstablish": "An audited backlog; this is an association's claim.",
+      "confidence": "medium",
+      "anchors": [
+        "more than 20 days",
+        "C-DAC",
+        "since 2004"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s23",
+      "title": "Face authentication for new UANs: what it means for HR",
+      "publisher": "People Matters",
+      "url": "https://www.peoplematters.in/news/strategic-hr/epfos-new-facial-authentication-rule-for-uan-what-it-means-for-hr-42421",
+      "kind": "press",
+      "publishedOn": "2025-08-13",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports the switch to face checks and a staffing federation's concerns about contract workers' phones and Aadhaar-linked numbers.",
+      "establishes": "A joining-stage obstacle raised by the industry that employs contract workers.",
+      "doesNotEstablish": "How many workers failed the check.",
+      "confidence": "medium",
+      "anchors": [
+        "1.8 million contract workers",
+        "August 1, 2025",
+        "Indian Staffing Federation"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s24",
+      "title": "Unified portal for principal employers",
+      "publisher": "greytHR",
+      "url": "https://www.greythr.com/notifications/unified-portal-for-principal-employers-to-check-epf-compliances",
+      "kind": "analysis",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Explains that client companies can log in to see contractors' compliance and payments for each UAN.",
+      "establishes": "That an official tool already covers contribution checks.",
+      "doesNotEstablish": "How many companies use it, or its present features.",
+      "confidence": "medium",
+      "anchors": [
+        "UAN wise remittance",
+        "Principal Employers"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s25",
+      "title": "EPFO suspends services through Common Service Centres",
+      "publisher": "Business Standard / PTI",
+      "url": "https://business-standard.com/amp/article/pti-stories/epfo-suspends-services-through-csc-says-no-data-leakage-118050201355_1.html",
+      "kind": "press",
+      "publishedOn": "2018-05-02",
+      "accessedOn": "2026-12-29",
+      "observation": "EPFO stopped the assisted channel over vulnerability warnings while denying a confirmed leak.",
+      "establishes": "A precedent for sudden loss of an intermediary channel.",
+      "doesNotEstablish": "That data was stolen, or that the channel never resumed.",
+      "confidence": "high",
+      "anchors": [
+        "March 22, 2018",
+        "pending vulnerability checks",
+        "Dinesh Tyagi"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s26",
+      "title": "Report 19 of 2018 (Railways), Chapter 3",
+      "publisher": "Comptroller and Auditor General of India",
+      "url": "https://www.cag.gov.in/uploads/download_audit_report/2018/Chapter_3_Compliance_of_Employees%E2%80%99_Provident_Fund_and_Miscellaneous_Provisions_Act_1952_and_Employees_Provident_Fund_Scheme_1952_of_Report_No_19_of_20.pdf",
+      "kind": "primary",
+      "publishedOn": "2018",
+      "accessedOn": "2026-12-29",
+      "observation": "Auditors reviewed 463 contracts and found few with proof of contractor registration, workers' account numbers or full contributions.",
+      "establishes": "That a large public client failed to use its oversight role for contract workers.",
+      "doesNotEstablish": "Current practice, or practice in private firms.",
+      "confidence": "high",
+      "anchors": [
+        "463 contracts",
+        "431 contracts",
+        "2388 contract labour"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s27",
+      "title": "Payroll software pricing",
+      "publisher": "Pocket HRMS",
+      "url": "https://www.pockethrms.com/payroll-software-pricing/",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Publishes a monthly base price for fifty employees and a price for each extra employee.",
+      "establishes": "A public benchmark for per-employee payroll software.",
+      "doesNotEstablish": "That it handles exit-date or old-account problems.",
+      "confidence": "high",
+      "anchors": [
+        "2995",
+        "₹ 60 per additional employee"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s28",
+      "title": "Labour law insights, December 2025",
+      "publisher": "Grant Thornton Bharat",
+      "url": "https://www.grantthornton.in/en/insights/newsletter/labour-law-insights-december-2025/",
+      "kind": "analysis",
+      "publishedOn": "2025-12",
+      "accessedOn": "2026-12-29",
+      "observation": "Says EPFO ended extensions for linking Aadhaar and UAN before the monthly employer return.",
+      "establishes": "That unlinked records can now block an employer's filing.",
+      "doesNotEstablish": "How many contractors were blocked, or whether linking removes other errors.",
+      "confidence": "medium",
+      "anchors": [
+        "no further extension",
+        "ECR filing blockage",
+        "November 2025"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s29",
+      "title": "Bengaluru's ITI lays off workers after unionising efforts",
+      "publisher": "The News Minute",
+      "url": "https://www.thenewsminute.com/article/bengaluru-iti-lays-80-employees-after-unionising-efforts-158582",
+      "kind": "press",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Workers engaged at a public company describe litigation over unpaid wages, provident fund and insurance.",
+      "establishes": "That missing deposits can be the problem where a record check alone would not help.",
+      "doesNotEstablish": "The outcome of the case; these are the workers' claims.",
+      "confidence": "medium",
+      "anchors": [
+        "eight months of Provident Fund",
+        "Karnataka General Labour Union"
+      ],
+      "problemEvidence": true
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-12-29",
+      "entry": "First investigation. The percentage-of-recovery idea was weakened by small balances, free official services and growing self-service. The narrower joining-and-leaving check remains untested, with no purchasing evidence."
+    }
+  ]
+}

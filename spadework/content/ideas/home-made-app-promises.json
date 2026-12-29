@@ -1,0 +1,208 @@
+{
+  "slug": "home-made-app-promises",
+  "title": "Home-made apps that carry their own promises",
+  "oneLine": "People who cannot code now make small apps with AI, then break them with the next request. Put the app, its data and a few examples its owner has approved in one file, and refuse any AI edit that breaks an example.",
+  "field": "Software made by AI",
+  "researchedOn": "2026-12-29",
+  "horizon": "soon",
+  "horizonReason": "The one-file app format is a July 2026 draft [s1], and Google extends its Android installation checks worldwide in 2027 [s5]. You can prototype now, but it is worth waiting to see which file format people settle on before promising compatibility.",
+  "kind": "project",
+  "whatChanged": "A public-domain draft now describes an HTML file that saves itself, with its data inside, on any simple host [s1]. In December 2026 Vibes DIY added support for such pages and lets owners download an app with its records [s2]. Separately, Google will ask for registered developers on certified Android phones worldwide in 2027. Its hobby account covers up to 50 devices [s5], so a plain web file is an attractive way to share a small tool.",
+  "crowded": "App builders that turn a sentence into an app. The better ones already protect against breakage: Lovable writes small tests for rules such as prices and limits, and runs them before it reports a change as done [s3]. Competing with that inside a builder is pointless.",
+  "angle": "Those tests live inside one builder's project and are written by the same AI that writes the code. Put the promises in the file instead, in words the owner approved: \"when I add a 200 rupee sale to Meena's account, her balance goes up by 200\". Any AI tool may edit the file, but the host replays every promise on a copy of the data first and keeps the old version if one fails. The file can then move between tools, hosts and people without losing its safety net.",
+  "hardPart": "Getting a non-programmer to state a useful promise without it feeling like homework. Recording a few real actions and asking \"was this right?\" may work, but we have not seen it tested. When a redesign renames every button, the replay must tell a moved button from a broken rule. And an edit must not be allowed to weaken the promises quietly, so changing one needs the owner's clear approval.",
+  "firstBuild": {
+    "what": "Build a customer credit book, the ledger a small shop keeps of who owes what, as one self-saving HTML file following the draft [s1]. Store five approved examples in the same file. Write a small local host that takes an AI-edited version, replays the five examples in a headless browser on a copy, and accepts or rejects the save. Then ask two different models for 20 ordinary changes, such as adding dates or a new language, and check every result by hand.",
+    "effort": "Estimate: three to four weeks for one experienced developer.",
+    "needs": [
+      "Node.js and a browser automation library such as Playwright",
+      "The HTML File App draft, which is free to copy",
+      "Access to two language models, paid or run locally",
+      "Invented sample data; do not use a real shop's records",
+      "Later, three to five people who do not code, to try it"
+    ],
+    "doneWhen": "For 20 AI edits you can show how many broke a promise, how many the host stopped, and how many good edits it wrongly refused. Target: no broken promise gets through, and at most two good edits are refused."
+  },
+  "whoCares": "People with a job too small for bought software: a shopkeeper, a housing society treasurer, a tutor, a field worker. In a survey with 54 people in each group, non-developers were the only group in which some people said they never check AI code before using it [s6]. A file that works on an ordinary phone browser and needs no subscription matters most to people with little money, in India and elsewhere.",
+  "whoPays": "We found nobody paying for this. The people who need it most should not have to. A host such as Vibes DIY, or a charity that hands out small tools, could adopt it, but we have not asked any.",
+  "alreadyThere": [
+    {
+      "name": "HTML File App draft",
+      "note": "The format to build on. It tells hosts to keep earlier versions [s1]. We found nothing in it about checking that an edit still works."
+    },
+    {
+      "name": "Vibes DIY",
+      "note": "Runs self-saving pages, keeps a version for each save, and exports an app with its data [s2]. Undo helps only after someone notices the damage."
+    },
+    {
+      "name": "FlowCheck",
+      "note": "Columbia University research. Owners state rules by clicking on their app, and the code is checked against them [s4]. Closest in spirit. It needs developer tools and checks code without running it."
+    },
+    {
+      "name": "Lovable",
+      "note": "Writes and runs tests by itself inside its own projects [s3]. A strong rival for anyone who stays there."
+    }
+  ],
+  "kills": [
+    "In the 20-edit trial, current models break almost nothing, so the check has no work to do.",
+    "People who do not code will not record even three examples.",
+    "App builders agree on a shared, portable test format of their own."
+  ],
+  "watch": [
+    "Changes to the HTML File App draft and how many hosts adopt it",
+    "How Google's 2027 Android rules treat small personal apps in India",
+    "Follow-up studies to FlowCheck with real non-programmers"
+  ],
+  "skills": [
+    "JavaScript and browser storage",
+    "Browser automation",
+    "Prompting models to edit code",
+    "Interviewing people who do not code"
+  ],
+  "difficulty": "weeks",
+  "confidence": {
+    "level": "medium",
+    "reason": "Good evidence that AI edits break working behaviour [s4][s7] and that non-developers check less [s6]. The idea that owners will approve examples is untested."
+  },
+  "notChecked": [
+    "No non-programmer was interviewed.",
+    "The survey's largest national groups were South Africa, the United Kingdom and the United States; we did not find India's share, so it may not describe India.",
+    "Replit, Bolt and Claude artifacts were not examined for similar checks.",
+    "htmlclay.com did not load for us.",
+    "Behaviour on low-cost Android phones was not tested."
+  ],
+  "reviewBy": "2027-07-31",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "HTML File App Specification, version 1 draft",
+      "publisher": "htmlfileapp.com",
+      "url": "https://htmlfileapp.com/",
+      "kind": "primary",
+      "publishedOn": "2026-07",
+      "accessedOn": "2026-12-29",
+      "observation": "A public-domain draft for a single HTML file that stores its state in the page and saves itself through one request to a host. Hosts should write safely and keep version history.",
+      "establishes": "An open format exists for an app and its data in one file.",
+      "doesNotEstablish": "That many tools or people use it.",
+      "confidence": "high",
+      "anchors": [
+        "public domain (CC0)",
+        "July 2026",
+        "keep version history"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s2",
+      "title": "Your HTML page runs as an app, and your app downloads with its data",
+      "publisher": "Vibes DIY",
+      "url": "https://good.vibes.diy/blog/html-pages-and-download-with-data.html",
+      "kind": "vendor",
+      "publishedOn": "2026-12-10",
+      "accessedOn": "2026-12-29",
+      "observation": "The company announces hosting for self-saving pages, a version for each save, and a download containing code, records and files.",
+      "establishes": "At least one host supports the format and full export.",
+      "doesNotEstablish": "How many people use it, or that edits are checked before going live.",
+      "confidence": "medium",
+      "anchors": [
+        "Include data",
+        "20,000 records",
+        "clay.js"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "Test and verify your app",
+      "publisher": "Lovable documentation",
+      "url": "https://docs.lovable.dev/features/testing.md",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Says Lovable adds a small test when a rule such as a price or permission changes, keeps it in the project, and runs relevant tests before reporting work as done.",
+      "establishes": "A leading builder already automates part of this protection.",
+      "doesNotEstablish": "How well the tests catch breakage, or that they work outside Lovable.",
+      "confidence": "medium",
+      "anchors": [
+        "Tests Lovable writes on its own",
+        "edge tests"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "FlowCheck: Helping End-Users Specify and Verify Intent in Vibe-Coded Web Apps",
+      "publisher": "arXiv (Columbia University)",
+      "url": "https://arxiv.org/pdf/2608.28880",
+      "kind": "academic",
+      "publishedOn": "2026-08",
+      "accessedOn": "2026-12-29",
+      "observation": "Across four apps and three coding systems the authors saw 23 distinct failures during repeated changes, often with a screen that looked fine. 48% could be fully expressed and checked by their method.",
+      "establishes": "Apps changed repeatedly by AI fail silently, and some failures can be caught from simple rules.",
+      "doesNotEstablish": "Failure rates in everyday use; the study is small and scripted.",
+      "confidence": "high",
+      "anchors": [
+        "23 distinct failures",
+        "48%",
+        "Lovable"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "Android developer verification guides",
+      "publisher": "Android Developers",
+      "url": "https://developer.android.com/developer-verification/guides",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Explains account types, a limited option for up to 50 devices, a slower route for unregistered apps, and expansion to certified devices worldwide in 2027.",
+      "establishes": "Sharing a home-made Android app will involve registration or extra steps in more countries.",
+      "doesNotEstablish": "A date for India specifically, or any limit on web pages.",
+      "confidence": "high",
+      "anchors": [
+        "50 devices",
+        "2027",
+        "advanced flow"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s6",
+      "title": "From Prompting to Verification: How Experience Shapes Vibe Coding Practices",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2605.24521",
+      "kind": "academic",
+      "publishedOn": "2026-05",
+      "accessedOn": "2026-12-29",
+      "observation": "Compares three groups of 54. Less experienced people re-prompt more than they debug and find errors harder to understand; only among non-developers did some report never checking code before use.",
+      "establishes": "People without coding experience are the least protected from faulty AI code.",
+      "doesNotEstablish": "How often their apps actually break; answers are self-reported.",
+      "confidence": "medium",
+      "anchors": [
+        "181 participants",
+        "54 per group",
+        "never check"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "SWE-CI: Evaluating Agent Capabilities in Maintaining Codebases via Continuous Integration",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2603.03823",
+      "kind": "academic",
+      "publishedOn": "2026-03",
+      "accessedOn": "2026-12-29",
+      "observation": "Measures whether coding agents break passing tests over many rounds of changes. Most models avoided any breakage in fewer than a quarter of cases; two models exceeded half.",
+      "establishes": "Repeated AI edits commonly break things that worked.",
+      "doesNotEstablish": "The rate for tiny personal apps; the tasks are larger code projects.",
+      "confidence": "high",
+      "anchors": [
+        "zero-regression rate below 0.25",
+        "12 out of 20 models"
+      ],
+      "problemEvidence": true
+    }
+  ]
+}

@@ -1,0 +1,957 @@
+{
+  "slug": "mtd-income-source-mismatch",
+  "title": "Making Tax Digital: filed, receipted and still overdue",
+  "oneLine": "In the first year of quarterly income tax updates, some people with a valid filing receipt were told they had filed nothing, because HMRC tracks each income source separately. The fault is real and fixable by hand, but the software to see it is free or close to it, so no standalone product survives.",
+  "sectors": [
+    "Tax compliance",
+    "Accounting and bookkeeping practices",
+    "Private landlords and sole traders"
+  ],
+  "regions": [
+    "United Kingdom"
+  ],
+  "status": "investigating",
+  "statusReason": "The mismatch is shown by HMRC's own newsletters, trade press and first-hand posts. Its size is not: no count of affected taxpayers was found, one professional body says few agents were hit [s8], and no evidence of anyone paying to have it fixed was found. The likely answer is a checklist or a feature, not a company.",
+  "confidence": {
+    "level": "low",
+    "reason": "High confidence in the rules, dates and causes. Low confidence that a business exists: a practice dashboard that reads every client's status from HMRC is free until April 2027 and then costs at most £1.50 per client a month [s20], and HMRC is not accepting new quarterly-update products for 2026-27 [s16]."
+  },
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-03-15",
+  "reviewTrigger": "HMRC figures for the 7 February 2027 deadline, its new software-access terms expected in early 2027 [s4], or a published count of overdue letters sent to people who had filed.",
+  "problem": {
+    "summary": "Since April 2026 sole traders and landlords with more than £50,000 of qualifying income must send quarterly updates through software. The duty attaches to each income source, so a person with a trade and a rental sends two [s4]. From October 2026 HMRC wrote to people with an update outstanding [s6][s8]. Some had already filed and held a receipt [s8].",
+    "visibleSymptom": "The software says the update was accepted. The HMRC account says one is open. A letter arrives at the client's address, and the accountant hears about it from the client [s8].",
+    "rootCause": "Two lists of businesses exist and nobody is told to compare them. HMRC's list comes from an older tax return or from sign-up; the software's list is whatever the user set up. When HMRC signs someone up itself, it works from the 2024 to 2025 return, or the 2025 to 2026 return if that is already in [s12]. A source that has stopped, was entered twice or was merged with another leaves an open duty that a successful filing does not close."
+  },
+  "workflow": {
+    "performs": "The bookkeeper or accountant for most of the first group: 75% had an authorised agent in HMRC's figures [s3]. The taxpayer alone for the rest.",
+    "feels": "The taxpayer, who gets the letter, then the practice, which takes the call.",
+    "buys": "The practice owner chooses the software. The taxpayer pays the practice fee.",
+    "steps": [
+      {
+        "step": "Sign up, or be signed up by HMRC, and confirm the listed income sources [s12]",
+        "actor": "Taxpayer or agent",
+        "tool": "HMRC online account or agent services account",
+        "breaks": "The list can hold ceased, duplicated or wrongly added sources [s8]. Several trades can all show under one name [s10]."
+      },
+      {
+        "step": "Set up each business in the software and link it to the matching HMRC source",
+        "actor": "Bookkeeper or taxpayer",
+        "tool": "Accounting or bridging software",
+        "breaks": "Rent and trade income get filed together in one update, leaving the second source open [s8][s9]."
+      },
+      {
+        "step": "Choose standard or calendar periods before the first update of the year [s13]",
+        "actor": "Bookkeeper",
+        "tool": "Software",
+        "breaks": "An update that does not cover the whole period leaves the duty open [s6]. Sending it before the change has reached HMRC's records can also misfile it [s5]."
+      },
+      {
+        "step": "Send the update and keep the receipt",
+        "actor": "Bookkeeper or taxpayer",
+        "tool": "Software",
+        "breaks": "The receipt proves that one update arrived. It does not prove that every source is covered [s8]."
+      },
+      {
+        "step": "Check that each source shows as fulfilled",
+        "actor": "Nobody by default",
+        "tool": "HMRC account or practice dashboard",
+        "breaks": "In June 2026 HMRC also listed a fault where completed submissions still showed as open, and told developers not to prompt a second submission [s7]."
+      },
+      {
+        "step": "Finish all updates, then send the tax return through the software by 31 January 2028 [s11][s14]",
+        "actor": "Main agent or taxpayer",
+        "tool": "Software",
+        "breaks": "The return cannot go until the quarterly updates have been sent [s11]. A forgotten open source is therefore likely to surface in January 2028, the busiest month (our inference)."
+      }
+    ],
+    "cost": "No measured time or cost per case was found. HMRC put the average extra cost of the whole regime at £115 a year for the over-£50,000 group [s17]. In a survey of 142 practitioners, 25% said their fees fully covered their first-quarter time [s2].",
+    "failureConsequence": "Mild for now. No points are given for late quarterly updates in 2026 to 2027. For people who joined in April 2026 the first possible point is for missing 7 August 2027, and four points bring a £200 penalty [s11]. The sharper consequence is a tax return that will not submit.",
+    "whyAlternativesInadequate": "For the most part they are adequate. HMRC's own account shows the open source at no charge [s8], and at least one tool lists every client's status whoever filed it [s20]. What none of the pages read claims to do is decide whether the open source is real, a duplicate, ceased, or an HMRC fault. That takes someone who knows the client."
+  },
+  "inflection": {
+    "changes": [
+      {
+        "when": "6 April 2026",
+        "change": "Quarterly updates became compulsory above £50,000. HMRC's estimate for that group was 864,000 people [s3]."
+      },
+      {
+        "when": "August 2026",
+        "change": "HMRC announced that more than 436,000 people had sent a first update and over 570,000 had signed up [s1]."
+      },
+      {
+        "when": "September to October 2026",
+        "change": "HMRC began signing people up itself [s1] and sent letters about missed first updates [s6][s8]."
+      },
+      {
+        "when": "28 October 2026",
+        "change": "The Budget gave the April 2027 joiners a year without points for late updates, but did not extend that relief for the first group [s15]."
+      },
+      {
+        "when": "7 August 2027",
+        "change": "First quarterly deadline that can earn the April 2026 group a penalty point [s11]."
+      },
+      {
+        "when": "31 January 2028",
+        "change": "First compulsory tax return through the new route [s11]."
+      }
+    ],
+    "buildableNow": "Yes in principle. HMRC's interfaces list a person's businesses and report whether each duty has been met [s13]. The barrier is permission: HMRC's service guide says production requests for new 2026-27 quarterly products are closed [s16], and new applications generally are paused until arrangements expected in early 2027 [s4]."
+  },
+  "competitors": [
+    {
+      "name": "HMRC online account and agent services account",
+      "url": "https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/add-or-cease-income-sources",
+      "product": "Shows the income sources HMRC holds and lets a taxpayer or agent add or cease them [s18]",
+      "targetCustomer": "Every taxpayer in the regime and their agent",
+      "pricing": "Free",
+      "distribution": "Already compulsory",
+      "limitations": "Trade press reports that agents saw returns shown as open with no reason given [s8].",
+      "gap": "An explanation of the cause, and a practice-wide view."
+    },
+    {
+      "name": "aligned.tax",
+      "url": "https://aligned.tax/pricing",
+      "product": "Spreadsheet filing plus a practice list that reads each client's duties from HMRC, including clients who file through other software [s20]",
+      "targetCustomer": "Accountants with spreadsheet clients, landlords, sole traders",
+      "pricing": "Practices: free until April 2027, then £1.50 per active client a month, falling to £1 and £0.75 with volume; first three clients free [s19]",
+      "distribution": "Self-serve web, guides and templates",
+      "limitations": "The pages read describe status and chasing. They do not describe judging whether a listed source should exist.",
+      "gap": "A cause and a fix beside each open item. Small, and easy for them to add."
+    },
+    {
+      "name": "TaxCalc MTD Quarterly Filer",
+      "url": "https://www.taxcalc.com/mtd-quarterly-filer",
+      "product": "Bridging software with a view of submission status across clients [s21]",
+      "targetCustomer": "Practices whose clients keep spreadsheets",
+      "pricing": "From £112 a year for practices, with half off for some existing customers [s21]",
+      "distribution": "Existing tax-return customers",
+      "limitations": "Its help page covers duplicate businesses with a multi-step manual clean-up, and sends users with wrong overdue letters to HMRC's phone line [s22].",
+      "gap": "Guided matching of duplicates."
+    },
+    {
+      "name": "TaxNav",
+      "url": "https://www.taxnav.digital/pricing",
+      "product": "Quarterly updates and year-end return with all income types in one licence [s23]",
+      "targetCustomer": "Sole traders and landlords filing for themselves",
+      "pricing": "£6 a month or £60 a year, plus VAT [s23]",
+      "distribution": "Self-serve web and accountant partners",
+      "limitations": "Single-taxpayer view on the plans read.",
+      "gap": "None that would carry a separate product."
+    },
+    {
+      "name": "Sage Sole Trader and Sage Accounting",
+      "url": "https://communityhub.sage.com/gb/sage-sole-trader/f/announcements/275374/hmrc-letter---you-have-missed-the-first-quarterly-update-deadline-for-making-tax-digital-mtd",
+      "product": "Accounting software with a published walk-through for the overdue letter [s9]",
+      "targetCustomer": "Sole traders, small firms and their accountants",
+      "pricing": "Not confirmed: Sage's own price pages refused our reader",
+      "distribution": "Large installed base and accountant channel",
+      "limitations": "The published remedy is a manual procedure: compare lists, add a second business, move the transactions [s9].",
+      "gap": "Automatic comparison. We could not open Sage's page on its newer practice tool, which may already do this."
+    }
+  ],
+  "failures": [
+    {
+      "name": "HMRC's move of VAT records for Making Tax Digital",
+      "attempted": "Moving 3.2 million VAT records from an old system to a new one while making digital filing compulsory [s24].",
+      "outcome": "The move took 15 months longer than planned. The VAT part had cost about £295 million by March 2023, more than HMRC first expected for three taxes [s24].",
+      "why": "The National Audit Office says HMRC did not foresee the extent of the data problems in the old records [s24].",
+      "lesson": "The weak point last time was also inherited records, not the act of filing. Income tax is harder because one person can hold several sources."
+    },
+    {
+      "name": "HMRC's digital route for people whose income had all stopped",
+      "attempted": "Taxpayers whose qualifying income had all ended before April 2026 could sign up and then mark the sources as ceased [s25].",
+      "outcome": "By 2 April 2026 HMRC was advising against that route and asking for a phone call or webchat instead [s25].",
+      "why": "The page read gives no reason.",
+      "lesson": "The simplest correction to HMRC's list already needed a person at HMRC. Any product that promises to fix records depends on a phone line where agents got a full answer first time in 44% of recorded cases [s26]."
+    }
+  ],
+  "orders": {
+    "first": [
+      "People with more than one income source must file for each, and a missed one brings a letter even after a successful filing [s4][s8]."
+    ],
+    "second": [
+      "Practices field calls about clients they believed were finished [s8].",
+      "Open sources left alone in 2026 to 2027 can start earning points from August 2027 (inference from the penalty rules [s11])."
+    ],
+    "third": [
+      "HMRC may tighten what software must show. It has already told developers to retrieve every business and duty [s27], which would remove the gap without a new product."
+    ]
+  },
+  "transfer": {
+    "from": "Bank and supplier statement reconciliation",
+    "insight": "Bookkeepers never treat a payment receipt as proof that the account balances. They compare both ledgers. The same habit applies here: once a year, before the first deadline, compare HMRC's list of sources with the last return and the software's list."
+  },
+  "insight": {
+    "obvious": "About half of the first group missed the first deadline [s33], so sell catch-up filing, reminders or simpler software before the next million join.",
+    "deeper": "One status, open, has at least four causes, and each needs a different action. A real source was missed: file for it. The source is a duplicate or has ended: cease it [s9]. The update did not cover the full period: send it again with the right dates [s6]. HMRC's status was wrong: do not send again [s7]. Doing the wrong one can make things worse, for example by ceasing the live source.",
+    "overlooked": "There is almost no backlog to sell against. Each update covers the year to date [s14], so a person who missed the first sends one later update that includes it; Sage tells users there is no separate first-quarter update to send [s9]. As we read it, three missed quarters collapse into one filing per source. This removes the obvious catch-up service.",
+    "timing": "Two dates may collide. HMRC's software permission stops renewing after 18 months [s28]. A taxpayer who connected between April and early August 2026 would have to reconnect between October 2027 and early February 2028, around the first compulsory return on 31 January 2028 (our arithmetic). And because a missed return also earns a point, someone who misses 7 August, 7 November, 31 January and 7 February reaches four points in February 2028 (our reading of the rules [s11]).",
+    "contrarian": "The next group should have less of this problem, not more. HMRC counts 141,000 of the 864,000 people above £50,000 with both a trade and rental income, about 16%. Between £30,000 and £50,000 it is 97,000 of 1,077,000, about 9% [s3]. Those counts miss people with two trades. The next group also gets a year without points [s15]. More people, but fewer with two kinds of income and less urgency. One thing cuts the other way: only 63% of them have an agent, against 75% of the first group [s3].",
+    "strategic": "Do not build. If anything is worth doing, it is a source-list check done by the practice alongside the 2025 to 2026 return, with a one-page guide to the four causes. Give the guide away, or offer it to a tool that already has HMRC access. The last useful moment is before 7 August 2027."
+  },
+  "commercial": {
+    "whoPays": "Most plausibly the small practice, as a slightly dearer set-up fee charged to the client. No payer for a separate check was found.",
+    "why": "It avoids a client's letter, an unpaid phone call and a blocked return in January 2028. In the first quarter one in three practitioners surveyed reported problems they put down to HMRC [s2].",
+    "how": "Ceiling, not a forecast: if all 141,000 people with both income types paid £25 once, the total would be about £3.5 million (our arithmetic on [s3]; £25 is an illustration to test scale, not a price anyone quoted). Real take-up would be a small fraction, and it would not repeat. Monthly software is capped by a rival at £1.50 per client or less [s19].",
+    "firstCustomers": "Practices of one to five people with many landlord-and-trade clients. They hold the last return, so they can say which source is real."
+  },
+  "validation": {
+    "exists": {
+      "answer": "Yes. HMRC describes it to developers [s27][s4], trade press reports it [s8], and users describe it first-hand [s29][s30].",
+      "confidence": "high"
+    },
+    "frequency": {
+      "answer": "Unknown. One firm found seven clients affected; the Association of Taxation Technicians spoke of a small number of agents [s8].",
+      "confidence": "low"
+    },
+    "pain": {
+      "answer": "Worry and unpaid time today. Money only from August 2027, and then £200 after four points [s11].",
+      "confidence": "medium"
+    },
+    "who": {
+      "answer": "People with a trade and a rental, two trades, a business that recently stopped, or a duplicate created at sign-up [s8][s10].",
+      "confidence": "high"
+    },
+    "buyer": {
+      "answer": "The practice owner, who already pays for software and is unlikely to add another tool for this. No buyer was heard.",
+      "confidence": "low"
+    },
+    "alternatives": {
+      "answer": "HMRC's free account, a practice dashboard that is free until April 2027, or £112 a year software [s18][s19][s21].",
+      "confidence": "high"
+    },
+    "insufficiency": {
+      "answer": "They show that something is open. The pages read do not claim to say why. This is judged from public pages, not from using the products.",
+      "confidence": "low"
+    },
+    "barriers": {
+      "answer": "High to enter, because HMRC has paused new software access [s4]. Low to copy, because those already inside can add a cause label.",
+      "confidence": "high"
+    },
+    "buildable": {
+      "answer": "Technically yes, using HMRC's published interfaces [s13]. A manual version needs no software at all.",
+      "confidence": "medium"
+    },
+    "reach": {
+      "answer": "Through practice communities and professional bodies. A price this low cannot fund direct sales.",
+      "confidence": "low"
+    },
+    "size": {
+      "answer": "Too small on this evidence. 141,000 people is the countable core of the first group [s3], and only some have a wrong list.",
+      "confidence": "low"
+    },
+    "failure": {
+      "answer": "HMRC cleaning its lists, existing tools adding a cause label, or practices fixing cases as they arise.",
+      "confidence": "high"
+    }
+  },
+  "risks": [
+    {
+      "risk": "An existing tool closes the gap. One already reads every client's status whoever filed [s20].",
+      "severity": "high",
+      "mitigation": "Offer the four-cause guide to such a tool instead of competing with it."
+    },
+    {
+      "risk": "HMRC does not reopen software access, or sets a high bar in 2027 [s4].",
+      "severity": "high",
+      "mitigation": "Work from the agent's own HMRC screens, with no direct connection."
+    },
+    {
+      "risk": "Wrong advice ends a live income source or leaves a real one unreported.",
+      "severity": "high",
+      "mitigation": "Compare with the last filed return and have the client confirm in writing. Leave the decision to a qualified adviser."
+    },
+    {
+      "risk": "The programme changes again. ICAEW asked for the 2027 stage to wait for a review [s33].",
+      "severity": "medium",
+      "mitigation": "Tie the work to the first group, whose duties are already in force."
+    }
+  ],
+  "killCriteria": [
+    "Fewer than 5 in 100 clients with two income types show a mismatch in a sample of real practices.",
+    "A tool with HMRC access publishes a reason beside each open item.",
+    "HMRC automatically closes duplicate and ceased sources, or stops writing to people who have filed for some of theirs.",
+    "Practices say they fix each case in under ten minutes."
+  ],
+  "nextTests": [
+    "Ask five small practices to compare HMRC's list, the last return and the software's list for 20 clients each. Record the mismatch rate and the cause.",
+    "Time ten real repairs from letter to closed status, including calls to HMRC.",
+    "Ask the same practices whether they billed for the last repair, and how much.",
+    "Request from HMRC, under freedom of information, the number of October 2026 letters sent to people with at least one accepted first-quarter update."
+  ],
+  "purchasingEvidence": [],
+  "openQuestions": [
+    "How many of the October 2026 letters went to people who had already filed for one source? No figure was found.",
+    "Who are the people who did not file? On HMRC's August figures about 134,000 had signed up without a first update, and about 294,000 of the estimate had not signed up (our subtraction [s1][s3]; sign-ups may include volunteers). The second number mixes the unaware, the exempt, the ceased and estimate error, because the 864,000 comes from 2023 to 2024 returns [s3].",
+    "Did the second deadline go better? ABAB says over half a million second-quarter updates had arrived by early December [s31]. That counts updates, not people, so it cannot be compared directly with 436,000.",
+    "Does an open duty on a duplicate source technically block the return? HMRC says updates must be sent first [s11] but does not describe this case. The first compulsory returns can be sent only after April 2027.",
+    "HMRC reportedly told one software firm that no technical fault had been found in the cases raised [s29], while its June newsletter listed a status fault [s7]. Was that fault fully cured before the letters went out?",
+    "How often do bank-feed errors, such as double counting [s32], reach a final return? None has yet been filed for the compulsory year."
+  ],
+  "coverage": {
+    "investigated": [
+      "HMRC's software developer newsletters: editions 1 to 9 opened, editions 2 and 4 to 9 read for live issues",
+      "GOV.UK guidance on updates, returns, income sources, penalties and HMRC-led sign-up",
+      "HMRC's developer service guide and authorisation documentation",
+      "HMRC population statistics, impact note, awareness research and VAT evaluation",
+      "Budget 2026 policy costing",
+      "ICAEW articles and Budget submission, and the ABAB annual report 2026",
+      "National Audit Office report of 2023",
+      "First-hand and support posts on QuickFile, Sage, Clear Books, untied and TaxCalc",
+      "Vendor price pages for aligned.tax, TaxCalc and TaxNav"
+    ],
+    "unavailable": [
+      "AccountingWeb, including its article and forum thread on wrongly sent letters (403)",
+      "Sage product and price pages, including its practice tool that reportedly matches clients to HMRC sources (403)",
+      "HMRC's weekly log of live issues, sent to developers only",
+      "The AI Ledger's count of products that cannot file the year-end return (the page returned only a site index, so the figure is not used)",
+      "A count of people, rather than updates, for the 7 November 2026 deadline (none found)",
+      "The untied and Abratax price addresses tried (404)",
+      "Not profiled: Xero, QuickBooks, FreeAgent, Dext, Capium, BTCSoftware, Hammock and other listed tools",
+      "Reddit and landlord forums (not attempted)"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "436,000 sole traders and landlords make their tax digital",
+      "publisher": "HM Revenue & Customs",
+      "url": "https://www.gov.uk/government/news/436000-sole-traders-and-landlords-make-their-tax-digital",
+      "kind": "primary",
+      "publishedOn": "2026-08-12",
+      "accessedOn": "2026-12-29",
+      "observation": "HMRC reports first-update and sign-up totals five days after the deadline and says it will start signing people up from September.",
+      "establishes": "The official first-deadline counts and the start of HMRC-led sign-up.",
+      "doesNotEstablish": "How many people filed for every source they have, or why the others did not file.",
+      "confidence": "high",
+      "anchors": [
+        "436,000",
+        "570,000",
+        "12 August 2026"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s2",
+      "title": "First MTD income tax submission: how did it go?",
+      "publisher": "ICAEW",
+      "url": "https://www.icaew.com/insights/tax-news/2026/aug-2026/first-mtd-income-tax-submission-how-did-it-go",
+      "kind": "practitioner",
+      "publishedOn": "2026-08-27",
+      "accessedOn": "2026-12-29",
+      "observation": "A peer-support group's survey found that late client records were the largest obstacle, with HMRC-side and software problems behind it.",
+      "establishes": "What a small sample of practitioners said went wrong, and that few felt fully paid.",
+      "doesNotEstablish": "Rates across the profession. The 142 respondents chose to answer.",
+      "confidence": "medium",
+      "anchors": [
+        "142 respondents",
+        "67%",
+        "19%",
+        "25%"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s3",
+      "title": "Making Tax Digital for Income Tax business population statistics: commentary",
+      "publisher": "HM Revenue & Customs",
+      "url": "https://www.gov.uk/government/statistics/making-tax-digital-for-income-tax-business-population-statistics/making-tax-digital-for-income-tax-business-population-statistics-commentary",
+      "kind": "primary",
+      "publishedOn": "2025",
+      "accessedOn": "2026-12-29",
+      "observation": "HMRC splits each income band into trade only, rental only and both, and gives agent and software use. It warns that real numbers will depend on later returns.",
+      "establishes": "The size of each joining group, the share with both income types and the share with an agent.",
+      "doesNotEstablish": "How many people have two trades, or how many were truly required to join in 2026.",
+      "confidence": "high",
+      "anchors": [
+        "864,000",
+        "141,000",
+        "97,000",
+        "75%",
+        "1,077,000"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "Software developer newsletter, edition 9",
+      "publisher": "HM Revenue & Customs",
+      "url": "https://www.gov.uk/government/publications/edition-9-making-tax-digital-for-income-tax-software-developer-newsletter/edition-9-making-tax-digital-for-income-tax-software-developer-newsletter",
+      "kind": "primary",
+      "publishedOn": "2026-11-30",
+      "accessedOn": "2026-12-29",
+      "observation": "HMRC reminds developers that one update does not cover a second source, repeats that new access requests are paused, and lists checks for duties that stay open.",
+      "establishes": "The per-source rule, the access pause and the expected date of new terms.",
+      "doesNotEstablish": "How many customers were affected.",
+      "confidence": "high",
+      "anchors": [
+        "more than one qualifying income source",
+        "early 2027",
+        "18 November",
+        "temporarily paused"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "Software developer newsletter, edition 7",
+      "publisher": "HM Revenue & Customs",
+      "url": "https://www.gov.uk/government/publications/edition-7-making-tax-digital-for-income-tax-software-developer-newsletter/edition-7-making-tax-digital-for-income-tax-software-developer-newsletter",
+      "kind": "primary",
+      "publishedOn": "2026-09-30",
+      "accessedOn": "2026-12-29",
+      "observation": "A spotlight section explains that filing too soon after changing period type can put an update against the wrong period.",
+      "establishes": "A second cause of open duties, reported by HMRC itself.",
+      "doesNotEstablish": "Its frequency; HMRC calls the number small.",
+      "confidence": "high",
+      "anchors": [
+        "LSI spotlight",
+        "wrong reporting period",
+        "20 October 2026"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "Software developer newsletter, edition 5",
+      "publisher": "HM Revenue & Customs",
+      "url": "https://www.gov.uk/government/publications/edition-5-making-tax-digital-for-income-tax-software-developer-newsletter/edition-5-making-tax-digital-for-income-tax-software-developer-newsletter",
+      "kind": "primary",
+      "publishedOn": "2026-07-29",
+      "accessedOn": "2026-12-29",
+      "observation": "HMRC says some duties stayed open because the update did not span the full quarter, and that a few customers had no duties created at sign-up.",
+      "establishes": "Period coverage as a cause, known before the first deadline.",
+      "doesNotEstablish": "Whether the cases were cleared.",
+      "confidence": "high",
+      "anchors": [
+        "Missing obligations",
+        "did not cover the entire quarter",
+        "October 2026"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "Software developer newsletter, edition 4",
+      "publisher": "HM Revenue & Customs",
+      "url": "https://www.gov.uk/government/publications/edition-4-making-tax-digital-for-income-tax-software-developer-newsletter/edition-4-making-tax-digital-for-income-tax-software-developer-newsletter",
+      "kind": "primary",
+      "publishedOn": "2026-06-30",
+      "accessedOn": "2026-12-29",
+      "observation": "A table of known behaviours includes finished submissions that still appear open, with advice not to prompt a second one.",
+      "establishes": "HMRC knew of a status fault on its side in June 2026 and was working on it.",
+      "doesNotEstablish": "That the fault caused any October letter.",
+      "confidence": "high",
+      "anchors": [
+        "Obligations not marked complete",
+        "Do not prompt re-submission",
+        "26 June 2026"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s8",
+      "title": "HMRC warns taxpayers to file all qualifying income streams for MTD",
+      "publisher": "Business & Accountancy Daily, republished by All In Accountancy",
+      "url": "https://www.allinaccountancy.co.uk/post/hmrc-warns-taxpayers-to-file-all-qualifying-income-streams-for-mtd",
+      "kind": "press",
+      "publishedOn": "2026-10-27",
+      "accessedOn": "2026-12-29",
+      "observation": "A report on letters sent after accepted filings quotes HMRC, a firm with seven affected clients and a professional body.",
+      "establishes": "The mismatch in practice, HMRC's explanation and its suggested remedy.",
+      "doesNotEstablish": "A national count. The professional body describes few agents.",
+      "confidence": "medium",
+      "anchors": [
+        "James Haywood",
+        "Emma Rawson",
+        "seven of our clients"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s9",
+      "title": "HMRC letter: you have missed the first quarterly update deadline",
+      "publisher": "Sage Community Hub",
+      "url": "https://communityhub.sage.com/gb/sage-sole-trader/f/announcements/275374/hmrc-letter---you-have-missed-the-first-quarterly-update-deadline-for-making-tax-digital-mtd",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Sage explains how to compare sources, cease a duplicate and separate income that was filed together.",
+      "establishes": "The manual repair, and that a later update takes in the missed one.",
+      "doesNotEstablish": "How many Sage users needed it.",
+      "confidence": "high",
+      "anchors": [
+        "cessation date before 6 April 2026",
+        "7 November 2026",
+        "duplicate income source"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s10",
+      "title": "Known issues related to MTD",
+      "publisher": "untied",
+      "url": "https://help.untied.io/article/477-mtd-known-issues-reported-to-hmrc",
+      "kind": "vendor",
+      "publishedOn": "2026-11-17",
+      "accessedOn": "2026-12-29",
+      "observation": "A software firm lists live faults, including several businesses sharing one name and duplicates created during sign-up that remain visible after being ceased.",
+      "establishes": "That matching the two lists can be hard even for the software.",
+      "doesNotEstablish": "Frequency, or HMRC's view of each item.",
+      "confidence": "medium",
+      "anchors": [
+        "Multiple businesses all with the same name",
+        "duplicate trade",
+        "November 17, 2026"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s11",
+      "title": "Penalties for Making Tax Digital for Income Tax",
+      "publisher": "HM Revenue & Customs",
+      "url": "https://www.gov.uk/guidance/penalties-for-making-tax-digital-for-income-tax",
+      "kind": "primary",
+      "publishedOn": "2026-11-19",
+      "accessedOn": "2026-12-29",
+      "observation": "The guidance gives first-year relief, the four-point threshold, the one-point-per-deadline rule and the first date that can earn a point.",
+      "establishes": "When money is first at stake for each group, and that updates must precede the return.",
+      "doesNotEstablish": "How HMRC will treat a duty that should never have existed.",
+      "confidence": "high",
+      "anchors": [
+        "7 August 2027",
+        "£200",
+        "31 January 2028",
+        "one penalty point per deadline"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s12",
+      "title": "Check what to do if HMRC has signed you up",
+      "publisher": "HM Revenue & Customs",
+      "url": "https://www.gov.uk/guidance/check-what-to-do-if-hmrc-has-signed-you-up-for-making-tax-digital-for-income-tax",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "People signed up by HMRC are asked to confirm sources taken from an earlier tax return and to report any that have stopped.",
+      "establishes": "The origin of HMRC's list and the duty to correct it.",
+      "doesNotEstablish": "How many people confirm it correctly.",
+      "confidence": "high",
+      "anchors": [
+        "Check and confirm the records HMRC has",
+        "2024 to 2025 tax return",
+        "September 2026"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s13",
+      "title": "Making updates during the tax year, service guide",
+      "publisher": "HM Revenue & Customs",
+      "url": "https://developer.service.hmrc.gov.uk/guides/income-tax-mtd-end-to-end-service-guide/documentation/make-updates-during-tax-year.html",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The developer guide describes how software lists businesses, reads duties and changes period type.",
+      "establishes": "That the data needed to compare lists is available to approved software.",
+      "doesNotEstablish": "That every product shows it to users.",
+      "confidence": "high",
+      "anchors": [
+        "List All Businesses",
+        "Showing customers their obligations",
+        "at least 10 seconds"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s14",
+      "title": "Send quarterly updates",
+      "publisher": "HM Revenue & Customs",
+      "url": "https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates",
+      "kind": "primary",
+      "publishedOn": "2026-11-18",
+      "accessedOn": "2026-12-29",
+      "observation": "Each update runs from the start of the tax year, so a correction or missed period is picked up by the next one.",
+      "establishes": "The cumulative design, and that updates come before the return.",
+      "doesNotEstablish": "Whether people understand it.",
+      "confidence": "high",
+      "anchors": [
+        "Each update covers the tax year so far",
+        "jointly let properties",
+        "7 February"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s15",
+      "title": "Budget: MTD penalty soft landing and exclusions",
+      "publisher": "ICAEW",
+      "url": "https://www.icaew.com/insights/tax-news/2026/oct-2026/budget-mtd-penalty-soft-landing-and-exclusions",
+      "kind": "practitioner",
+      "publishedOn": "2026-10-28",
+      "accessedOn": "2026-12-29",
+      "observation": "ICAEW explains that the second group gets a year of relief, the first group's relief ends, and four groups are exempt until further notice.",
+      "establishes": "The different penalty position of the two groups after the Budget.",
+      "doesNotEstablish": "Final legislation.",
+      "confidence": "high",
+      "anchors": [
+        "28 Oct 2026",
+        "2027/28",
+        "foster carers"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s16",
+      "title": "Making Tax Digital for Income Tax end-to-end service guide",
+      "publisher": "HM Revenue & Customs",
+      "url": "https://developer.service.hmrc.gov.uk/guides/income-tax-mtd-end-to-end-service-guide/",
+      "kind": "primary",
+      "publishedOn": "2026-12-15",
+      "accessedOn": "2026-12-29",
+      "observation": "A warning at the top says requests for new 2026-27 quarterly products are no longer accepted.",
+      "establishes": "That a new entrant cannot currently connect such a product.",
+      "doesNotEstablish": "The terms that will apply later.",
+      "confidence": "high",
+      "anchors": [
+        "no longer accepting production credential",
+        "15 December 2026",
+        "market window"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s17",
+      "title": "Impact note: MTD for sole traders and landlords",
+      "publisher": "HM Revenue & Customs",
+      "url": "https://www.gov.uk/government/publications/extension-of-making-tax-digital-for-income-tax-self-assessment-to-sole-traders-and-landlords/making-tax-digital-for-income-tax-self-assessment-for-sole-traders-and-landlords",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "HMRC estimates average set-up and yearly costs for each of the first two groups.",
+      "establishes": "HMRC's own expected cost per business.",
+      "doesNotEstablish": "Actual cost, or the cost of repairs.",
+      "confidence": "medium",
+      "anchors": [
+        "£285",
+        "£115",
+        "£350",
+        "£110"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s18",
+      "title": "Add or cease income sources",
+      "publisher": "HM Revenue & Customs",
+      "url": "https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/add-or-cease-income-sources",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Taxpayers and agents can add or end a source in their HMRC account. All UK properties count as one business.",
+      "establishes": "The official free tool for correcting the list.",
+      "doesNotEstablish": "How easily people complete it.",
+      "confidence": "high",
+      "anchors": [
+        "UK property business",
+        "agent services account",
+        "Ceasing a single"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s19",
+      "title": "Pricing",
+      "publisher": "aligned.tax",
+      "url": "https://aligned.tax/pricing",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Practice pricing is free until April 2027 and then falls in bands from £1.50 per active client a month.",
+      "establishes": "The price level a new practice tool would face.",
+      "doesNotEstablish": "Customer numbers, or that the price will last.",
+      "confidence": "high",
+      "anchors": [
+        "£1.50",
+        "£0.75",
+        "Free until April 2027"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s20",
+      "title": "MTD software for accountants",
+      "publisher": "aligned.tax",
+      "url": "https://aligned.tax/mtd-for-accountants",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The vendor says its practice list reads duties from HMRC for every authorised client, whichever product they file with.",
+      "establishes": "That a cross-software status view is already offered.",
+      "doesNotEstablish": "How well it works, or that it explains causes.",
+      "confidence": "medium",
+      "anchors": [
+        "obligations straight from HMRC",
+        "£1.50",
+        "Practice Control Centre"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s21",
+      "title": "MTD Quarterly Filer for accountants",
+      "publisher": "TaxCalc",
+      "url": "https://www.taxcalc.com/mtd-quarterly-filer",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A bridging product for practices with status across clients and a public starting price.",
+      "establishes": "An established alternative and its entry price.",
+      "doesNotEstablish": "The price for a given practice size.",
+      "confidence": "high",
+      "anchors": [
+        "£112",
+        "across all clients",
+        "50%"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s22",
+      "title": "MTD Quarterly Filer: known errors",
+      "publisher": "TaxCalc",
+      "url": "https://kb.taxcalc.com/3425",
+      "kind": "vendor",
+      "publishedOn": "2026-10-29",
+      "accessedOn": "2026-12-29",
+      "observation": "The help page covers duplicate businesses, missing duties and overdue letters received after filing.",
+      "establishes": "That a second vendor's users meet the same faults and are given manual fixes.",
+      "doesNotEstablish": "How often they occur.",
+      "confidence": "medium",
+      "anchors": [
+        "Duplicate businesses appearing",
+        "MTD-24488",
+        "29 Oct, 2026"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s23",
+      "title": "Pricing and plans",
+      "publisher": "TaxNav",
+      "url": "https://www.taxnav.digital/pricing",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "One plan covers all of a person's income types, quarterly updates and the yearly return.",
+      "establishes": "A low consumer price for multi-source filing.",
+      "doesNotEstablish": "Use or satisfaction.",
+      "confidence": "high",
+      "anchors": [
+        "£60",
+        "£6",
+        "All Income Types in One Licence"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s24",
+      "title": "Progress with Making Tax Digital",
+      "publisher": "National Audit Office",
+      "url": "https://www.nao.org.uk/wp-content/uploads/2023/06/progress-with-making-tax-digital.pdf",
+      "kind": "primary",
+      "publishedOn": "2023-06-12",
+      "accessedOn": "2026-12-29",
+      "observation": "The auditor describes an overlong and costlier move of VAT records, and blames unforeseen data problems.",
+      "establishes": "A precedent in the same programme for inherited records causing trouble.",
+      "doesNotEstablish": "That income tax records have the same defects.",
+      "confidence": "high",
+      "anchors": [
+        "15 months longer",
+        "£295 million",
+        "3.2 million"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s25",
+      "title": "HMRC clarifies position on Making Tax Digital and cessations",
+      "publisher": "ICAEW",
+      "url": "https://www.icaew.com/insights/tax-news/2026/apr-2026/hmrc-clarifies-position-on-making-tax-digital-and-cessations",
+      "kind": "practitioner",
+      "publishedOn": "2026-04-02",
+      "accessedOn": "2026-12-29",
+      "observation": "HMRC withdrew its advice to use the online route where all income had stopped, and asked for contact by phone or webchat.",
+      "establishes": "That correcting the list needed a person from the first week.",
+      "doesNotEstablish": "The reason, or the number affected.",
+      "confidence": "high",
+      "anchors": [
+        "02 Apr 2026",
+        "webchat",
+        "Partial cessation"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s26",
+      "title": "Agents continue to report low resolution rates when contacting HMRC",
+      "publisher": "ICAEW",
+      "url": "https://www.icaew.com/insights/tax-news/2026/dec-2026/agents-continue-to-report-low-resolution-rates-when-contacting-hmrc",
+      "kind": "practitioner",
+      "publishedOn": "2026-12-08",
+      "accessedOn": "2026-12-29",
+      "observation": "A four-week study by two professional bodies found faster answers but fewer than half of queries settled at first contact.",
+      "establishes": "The limit on any repair that needs HMRC to act.",
+      "doesNotEstablish": "The rate for this regime alone; the study covers all taxes.",
+      "confidence": "medium",
+      "anchors": [
+        "375 attempts",
+        "44%",
+        "32 firms"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s27",
+      "title": "Software developer newsletter, edition 8",
+      "publisher": "HM Revenue & Customs",
+      "url": "https://www.gov.uk/government/publications/edition-8-making-tax-digital-for-income-tax-software-developer-newsletter/edition-8-making-tax-digital-for-income-tax-software-developer-newsletter",
+      "kind": "primary",
+      "publishedOn": "2026-10-30",
+      "accessedOn": "2026-12-29",
+      "observation": "HMRC tells developers to fetch all of a customer's businesses and duties so that nothing is missed.",
+      "establishes": "That HMRC sees the gap and expects current vendors to close it.",
+      "doesNotEstablish": "Which vendors have done so.",
+      "confidence": "high",
+      "anchors": [
+        "retrieves all associated businesses",
+        "20 October",
+        "7 November 2026"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s28",
+      "title": "User-restricted endpoints: authorisation",
+      "publisher": "HM Revenue & Customs",
+      "url": "https://developer.service.hmrc.gov.uk/api-documentation/docs/authorisation/user-restricted-endpoints",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A permission granted to software cannot be renewed after 18 months; the user must approve it again.",
+      "establishes": "The lifetime of the link between software and HMRC.",
+      "doesNotEstablish": "How many users will be caught in January 2028; that is our arithmetic.",
+      "confidence": "high",
+      "anchors": [
+        "18 months",
+        "4 hours",
+        "invalid_grant"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s29",
+      "title": "MTD quarterly update submitted not received by HMRC",
+      "publisher": "QuickFile community forum",
+      "url": "https://community.quickfile.co.uk/t/mtd-quarterly-update-submitted-not-received-by-hmrc/66512",
+      "kind": "practitioner",
+      "publishedOn": "2026-10-28",
+      "accessedOn": "2026-12-29",
+      "observation": "A person filing for a landlord client describes a letter after a successful update. Staff relay HMRC's reply that no technical fault had been found and that sources should be checked.",
+      "establishes": "A first-hand case and HMRC's reported position.",
+      "doesNotEstablish": "The final cause in that case.",
+      "confidence": "medium",
+      "anchors": [
+        "28 October 2026",
+        "judymeg",
+        "no technical issues"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s30",
+      "title": "Quarter: Making Tax Digital thread",
+      "publisher": "Sage Community Hub",
+      "url": "https://communityhub.sage.com/gb/sage-accounting-and-individual/f/making-tax-digital/276066/quarter/663787",
+      "kind": "practitioner",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A user says both updates show as complete in the software while HMRC's letter says they were not sent.",
+      "establishes": "A second first-hand case in a different product.",
+      "doesNotEstablish": "The cause; the thread has no outcome.",
+      "confidence": "medium",
+      "anchors": [
+        "Shane Bagnall",
+        "letter from HMRC",
+        "complete on sage"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s31",
+      "title": "ABAB annual report 2026",
+      "publisher": "Administrative Burdens Advisory Board",
+      "url": "https://www.gov.uk/government/publications/administrative-burdens-advisory-board-annual-report-2026/administrative-burdens-advisory-board-abab-annual-report-2026-better-tax-for-better-business",
+      "kind": "primary",
+      "publishedOn": "2026-12-18",
+      "accessedOn": "2026-12-29",
+      "observation": "The board gives an early-December total of second-quarter updates, praises the start, and worries about unrepresented taxpayers and poor software.",
+      "establishes": "The only second-deadline figure found, and an independent view that technical faults are being addressed.",
+      "doesNotEstablish": "The number of people behind the updates.",
+      "confidence": "high",
+      "anchors": [
+        "over half a million Quarter 2 updates",
+        "864,000",
+        "early December 2026"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s32",
+      "title": "Representation 75/26: Autumn Budget 2026",
+      "publisher": "ICAEW",
+      "url": "https://www.icaew.com/-/media/corporate/files/technical/icaew-representations/2026/icaew-rep-075-26-autumn-budget-2026-give-business-breathing-space-to-deliver-growth.ashx",
+      "kind": "practitioner",
+      "publishedOn": "2026-10",
+      "accessedOn": "2026-12-29",
+      "observation": "ICAEW passes on members' reports of double counting from bank feeds and wrong categories.",
+      "establishes": "The bookkeeping errors accountants say they see.",
+      "doesNotEstablish": "Frequency. These are member reports in an advocacy paper.",
+      "confidence": "medium",
+      "anchors": [
+        "double counting",
+        "580,000",
+        "drawings as wages"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s33",
+      "title": "Review the roll-out of MTD, says ICAEW",
+      "publisher": "ICAEW",
+      "url": "https://www.icaew.com/insights/tax-news/2026/oct-2026/review-the-roll-out-of-mtd-says-icaew",
+      "kind": "practitioner",
+      "publishedOn": "2026-10-01",
+      "accessedOn": "2026-12-29",
+      "observation": "ICAEW reads HMRC's count as about half the estimated group and asks for a review before the 2027 stage.",
+      "establishes": "The widely repeated half-missed claim and where it comes from.",
+      "doesNotEstablish": "That the other half broke the rules; the base is an estimate.",
+      "confidence": "medium",
+      "anchors": [
+        "436,000",
+        "approximately 50%",
+        "1,077,000"
+      ],
+      "problemEvidence": false
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-12-29",
+      "entry": "First investigation. Started as a repair service for the half that missed the first deadline. Narrowed to mismatched income sources after finding that updates are cumulative and that status dashboards are already free or nearly so."
+    }
+  ]
+}

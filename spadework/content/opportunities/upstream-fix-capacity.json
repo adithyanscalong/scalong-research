@@ -1,0 +1,904 @@
+{
+  "slug": "upstream-fix-capacity",
+  "title": "Shared fix capacity for the open-source parts inside small makers' devices",
+  "oneLine": "Maintain one tested, documented patch set per chip-vendor Linux release and sell it to every small device maker building on that release, instead of selling each maker its own maintenance contract.",
+  "sectors": [
+    "Embedded and IoT devices",
+    "Open-source maintenance",
+    "Product security compliance"
+  ],
+  "regions": [
+    "European Union",
+    "Exporters selling connected products into the EU"
+  ],
+  "status": "corroborated",
+  "statusReason": "The fix bottleneck is confirmed by unrelated maintainers, a bounty operator and two surveys. The claim that small EU makers will pay to relieve it is not confirmed: the best available evidence points the other way, and no small maker was found buying this.",
+  "confidence": {
+    "level": "low",
+    "reason": "High confidence that fixing is the bottleneck, low confidence in the business. The September 2026 reporting duty creates little patch demand, small firms ask for templates and money, and patching is already sold by several vendors [s1][s3][s11][s15]."
+  },
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-06-30",
+  "reviewTrigger": "Review early if ENISA publishes notification counts, a chip vendor starts bundling multi-year security updates, Google gives its promised Q1 2027 update on its open-source programme, or the December 2027 date moves.",
+  "problem": {
+    "summary": "Machine-assisted research now produces plausible flaw reports faster than open-source projects can fix them [s4][s7][s8]. EU law makes the company selling the device responsible for flaws in the components it chose, whether or not the project behind them has a fix [s2]. Half of the manufacturers in one 2026 survey still simply wait for upstream [s10].",
+    "visibleSymptom": "A maker runs a vulnerability scan on its chip vendor's Linux release and gets hundreds of open entries. One STM32 developer counted 632 on the vendor's release against 13 on current Yocto, asked how such a product could legally be sold, and the thread shows no replies [s13].",
+    "rootCause": "The gap is between versions as much as between bugs and fixes. Vendor board packages trail upstream by years [s14], and carrying a fix back gets harder as the old branch drifts; the long-term Yocto branches rely on ad hoc volunteers and promise no security outcome [s12]."
+  },
+  "workflow": {
+    "performs": "One or two firmware engineers at the device maker, usually alongside product work (our inference; no staffing survey was found for this exact group).",
+    "feels": "The firmware engineer first, then whoever signs the EU declaration of conformity, and upstream maintainers who receive the questions and reports.",
+    "buys": "Probably the head of engineering or the owner in a small firm, and a product security lead in a larger one. This is an assumption to test in interviews.",
+    "steps": [
+      {
+        "step": "Build firmware from the chip or module vendor's Linux release",
+        "actor": "Firmware engineer",
+        "tool": "Yocto or Buildroot plus a vendor board package",
+        "breaks": "The starting point can already be years behind upstream [s14]."
+      },
+      {
+        "step": "List components and match them to known vulnerabilities",
+        "actor": "Firmware engineer",
+        "tool": "SBOM generator and scanner",
+        "breaks": "Only 35% of small and mid-sized firms in ENISA's survey keep an SBOM, and names and versions of patched packages match databases poorly [s11][s14]."
+      },
+      {
+        "step": "Decide which entries can really be exploited in this product",
+        "actor": "Firmware engineer",
+        "tool": "Kernel configuration, reachability judgement, spreadsheet",
+        "breaks": "The Commission accepts that a listed flaw may not apply to a given product, but the maker must investigate and confirm that itself [s1]."
+      },
+      {
+        "step": "Get a fix for the exact version shipped",
+        "actor": "Upstream maintainer, vendor or the maker",
+        "tool": "Upstream commits, vendor releases, local patches",
+        "breaks": "Upstream may be overloaded, or may have fixed only a newer version [s7][s12]."
+      },
+      {
+        "step": "Test on real hardware and ship an update",
+        "actor": "Firmware and QA",
+        "tool": "Board farm, update server",
+        "breaks": "Testing is specific to each board, which is why existing services take in the customer's hardware and price by board count [s16][s17]."
+      },
+      {
+        "step": "Share the fix upstream and keep the evidence",
+        "actor": "Maker",
+        "tool": "Pull request, technical file",
+        "breaks": "A maker that writes a fix must share it with the component's maintainer, though the maintainer need not accept it [s1]."
+      }
+    ],
+    "cost": "Two published yardsticks disagree by an order of magnitude. A 2020 vendor deck put do-it-yourself upkeep at $150,000 a year for three boards [s16]; a Linux Foundation survey put private-fork upkeep at firms under 250 staff at only 147 hours, or $7,350, per release cycle [s10].",
+    "failureConsequence": "From 11 December 2027 the maker risks penalties and loss of EU market access for products it cannot keep secure. For the 24-hour early warning alone, micro and small enterprises are exempt from fines for lateness [s3].",
+    "whyAlternativesInadequate": "Scanning and evidence tools identify and document a flaw, while the maintenance services that fix it work customer by customer on each board [s17][s22]. End-of-life specialists publish catalogues centred on web and enterprise frameworks rather than board packages [s19]."
+  },
+  "inflection": {
+    "changes": [
+      {
+        "when": "March 2026",
+        "change": "The Internet Bug Bounty paused new submissions, saying the balance between findings and capacity to fix had shifted [s4]."
+      },
+      {
+        "when": "Spring to October 2026",
+        "change": "At curl, false machine-written reports largely disappeared and were replaced by a high volume of accurate ones, so filtering no longer solves the load [s5]. From 26 October it moved low and medium severity reports into the open to cope [s7]."
+      },
+      {
+        "when": "October 2026",
+        "change": "Google paused product flaw reports in its open-source reward programme, blaming mostly invalid automated submissions, while still paying for patches [s30]. Noise and real volume are therefore separate problems."
+      },
+      {
+        "when": "11 September 2026",
+        "change": "EU reporting of actively exploited vulnerabilities began, including for products already on the market [s1]."
+      },
+      {
+        "when": "11 December 2027",
+        "change": "Vulnerability handling becomes mandatory for products placed on the market from that date, normally for at least five years [s1]."
+      }
+    ],
+    "buildableNow": "Yes. Root, bought by Aikido in 2026, says its agents produce a backported patch in roughly 15 to 40 minutes with a human reviewer signing off [s20]. Hardware testing and exploitability judgement remain manual, and the GitHub pilot needed about two researcher-days per project for checking alone [s8]."
+  },
+  "competitors": [
+    {
+      "name": "Lynx (formerly Timesys)",
+      "url": "https://www.lynx.com/solutions/linux-lts-bsp-maintenance",
+      "product": "Ongoing maintenance of a customer's Yocto, Buildroot or Factory Linux, with monthly vulnerability reports, backports, one to four updates a year and one emergency release [s17].",
+      "targetCustomer": "Embedded device teams with their own custom boards.",
+      "pricing": "Not published today. A 2020 webinar deck quoted $75,000 for three boards [s16].",
+      "distribution": "Direct sales, and in 2020 through chip maker NXP's support arm [s16].",
+      "limitations": "Each customer's board is set up and validated individually, so cost follows customers rather than components [s17].",
+      "gap": "No low-priced shared tier for makers on an unmodified vendor release was found on the page."
+    },
+    {
+      "name": "wolfSSL (curl and TLS)",
+      "url": "https://www.wolfssl.com/products/support-packages/",
+      "product": "Paid support from the company that employs curl's lead developer; the long-term tier covers backported vulnerability fixes and releases up to ten years old [s15].",
+      "targetCustomer": "Embedded companies shipping curl or wolfSSL.",
+      "pricing": "$2,600, $8,500 or $28,500 a year for support tiers; $50,000 a year for the long-term tier that lists backports [s15].",
+      "distribution": "Direct, and through the projects' own websites.",
+      "limitations": "Covers its own component family only. A device contains many others.",
+      "gap": "Shows that expert backporting has a public price, at a level a small maker could not repeat across dozens of components."
+    },
+    {
+      "name": "Canonical Ubuntu Pro for Devices",
+      "url": "https://ubuntu.com/pro/devices",
+      "product": "Security maintenance across the Ubuntu archive for up to 15 years, marketed for the Cyber Resilience Act [s18].",
+      "targetCustomer": "Device makers willing to build on Ubuntu.",
+      "pricing": "One-time fee per device is offered; the amount is not published on the page [s18].",
+      "distribution": "Direct sales and hardware partners.",
+      "limitations": "Requires Ubuntu as the base, so existing Yocto or microcontroller products would have to migrate (our reading).",
+      "gap": "Makers staying on a chip vendor's Yocto release."
+    },
+    {
+      "name": "Aikido Libraries (Root)",
+      "url": "https://www.aikido.dev/",
+      "product": "Machine-generated patches applied to the exact versions of containers and libraries a team already runs [s20].",
+      "targetCustomer": "Software teams using containers, npm, Python and Java.",
+      "pricing": "The price of the patched-library product was not established in this research.",
+      "distribution": "Self-serve platform with more than 100,000 teams claimed [s20].",
+      "limitations": "The acquisition coverage describes container images and application libraries, not board packages or firmware [s20].",
+      "gap": "Firmware built from source for specific hardware, though its patch pipeline could be extended there."
+    },
+    {
+      "name": "HeroDevs",
+      "url": "https://www.herodevs.com/pricing",
+      "product": "Patched drop-in replacements for end-of-life frameworks such as AngularJS, Spring and PHP [s19].",
+      "targetCustomer": "Companies running abandoned web and enterprise software.",
+      "pricing": "Custom pricing, billed annually [s19].",
+      "distribution": "Direct, with heavy marketing around the EU rules.",
+      "limitations": "The catalogue is made of frameworks, runtimes and databases; no kernel or bootloader line was seen [s19].",
+      "gap": "Embedded Linux and vendor code."
+    },
+    {
+      "name": "Finite State",
+      "url": "https://finitestate.io/",
+      "product": "Firmware analysis, component inventory and drafting of the 24-hour, 72-hour and 14-day EU reports, with a managed service [s22].",
+      "targetCustomer": "Connected-product manufacturers with a product security function.",
+      "pricing": "Not published; the site asks for a sales contact.",
+      "distribution": "Direct sales.",
+      "limitations": "Centred on finding, deciding and proving; producing third-party patches is not described as the core offer [s22].",
+      "gap": "Could be a partner or channel for fixes."
+    }
+  ],
+  "failures": [
+    {
+      "name": "Internet Bug Bounty",
+      "attempted": "A pooled fund that split rewards 80 percent to finding flaws and 20 percent to fixing them [s4].",
+      "outcome": "Paused for new submissions from 27 March 2026 [s4].",
+      "why": "Its operator said machine-assisted research had shifted the balance between findings and the capacity to fix them [s4].",
+      "lesson": "Paying per finding buys the part that became cheap. Any new fund or product should be priced on accepted, tested fixes."
+    },
+    {
+      "name": "Slim.AI, later Root",
+      "attempted": "Raised $37.6 million in total, beginning as a tool for shrinking container images [s20].",
+      "outcome": "Pivoted to patching in place, then was bought by Aikido in June 2026 for a reported $70 million [s20][s21].",
+      "why": "The buyer said building an equivalent patch pipeline with service guarantees would have taken too long; Root's chief executive framed joining a platform as better than remaining a point product [s21].",
+      "lesson": "Fix production has acquirer value, but it tends to become a feature of a wider security platform."
+    },
+    {
+      "name": "Tidelift",
+      "attempted": "Sold enterprises a subscription and paid maintainers to meet security standards; it had raised $73.5 million and worked with more than 400 maintainers [s23].",
+      "outcome": "Sonar agreed to buy it in December 2024. Its old web address now forwards to a Sonar code-scanning page whose visible text does not mention paying maintainers [s23][s24].",
+      "why": "No public explanation or sale price was found. The redirect alone does not prove that payments to maintainers stopped.",
+      "lesson": "Even with large customers and seven years, assurance paid for through maintainers ended up inside a scanning vendor. Do not assume goodwill towards upstream is a budget line."
+    }
+  ],
+  "orders": {
+    "first": [
+      "Projects ration attention: fixed months off, public handling of lesser flaws, and stricter refusal of trivial reports [s6][s7].",
+      "Makers discover that waiting for upstream is a decision they are answerable for [s2]."
+    ],
+    "second": [
+      "More security fixes appear publicly before a release exists, which rewards anyone who can carry a commit to an old version quickly (our inference from curl's policy [s7]).",
+      "Makers that write private patches must offer them upstream, adding review work to the same overloaded people [s1]."
+    ],
+    "third": [
+      "Chip and module vendors may start competing on years of security updates, because every small customer inherits the same gap. This is a forecast, not an observation.",
+      "Long-lived branches may lose favour to regular upgrades, as at least one Yocto developer already argues they should [s12]."
+    ]
+  },
+  "transfer": {
+    "from": "Super-long-term kernels for industrial infrastructure",
+    "insight": "The Civil Infrastructure Platform lets industrial companies share the upkeep of kernels for ten years [s25]. Small makers have the same need without the staff to join a consortium, so the transferable idea is the shared branch, sold as a subscription for one vendor release at a time."
+  },
+  "insight": {
+    "obvious": "Finding flaws has become cheap, fixing them has not, and EU law now puts a deadline on manufacturers.",
+    "deeper": "The two events collide far less in 2026 than the headlines suggest. The 24-hour duty covers only flaws actually exploited in the maker's own product [s1], and one analyst found just 2 of 442 flaws credited to Anthropic's programme exploited in the wild [s9]. Units sold before 11 December 2027 carry no duty to handle vulnerabilities at all [s1], and small firms cannot be fined for a late early warning [s3].",
+    "overlooked": "The unit of sale may be wrong. Makers on the same chip vendor release inherit the same backlog [s13][s14], yet the maintenance service examined here onboards each customer's board separately [s17]. A shared patch set, plus a record of why each remaining entry does not apply, spreads the costly judgement across many buyers.",
+    "timing": "The buying window opens with products being designed now for sale after December 2027, because the maker must state a support end date at purchase, normally at least five years out [s1]. Anyone selling on the September 2026 deadline is selling to the wrong date.",
+    "contrarian": "There has already been a natural experiment. curl stopped taking vulnerability reports for all of July 2026 while promising paying customers continued service, and its lead developer says not one new support customer signed up [s6]. In ENISA's survey, small firms most often wanted documentation templates (73%), and the agency concluded help should be free and not depend on outside consultants [s11].",
+    "strategic": "Sell first to the chip, module or board vendor whose release creates the backlog, and let it bundle the updates. NXP offered Timesys maintenance this way in 2020 [s16], and Ezurio already charges for security releases beyond its two standard ones [s26]. That replaces hundreds of small sales with a few, and it tests whether anyone upstream of the maker values the fix."
+  },
+  "commercial": {
+    "whoPays": "First choice: module and board vendors that need a security-update promise to sell. Second: mid-sized device makers with several products on one vendor release. Micro firms are unlikely buyers on present evidence [s11].",
+    "why": "From December 2027 a maker must handle component flaws throughout the declared support period, and may write its own fix or mitigate another way when upstream does not suit it [s1][s2]. A vendor that takes this on removes a reason to choose a rival.",
+    "how": "Price hypothesis (ours, untested): €40,000-80,000 a year per maintained release for a vendor, or €5,000-10,000 a year per maker for the shared set. The bounds come from $75,000 for three custom boards in 2020 [s16], $50,000 a year for one component family's long-term tier [s15], and the $7,350 per cycle that small firms report spending themselves [s10].",
+    "firstCustomers": "Small European system-on-module and single-board computer makers with a Yocto release more than two years old, and their customers who post vulnerability-count questions in chip vendor forums, as one did for STM32 [s13]."
+  },
+  "validation": {
+    "exists": {
+      "answer": "Yes. A curl maintainer, a Netty maintainer quoted by GitHub, and the Internet Bug Bounty independently describe fixing as the constraint [s4][s7][s8].",
+      "confidence": "high"
+    },
+    "frequency": {
+      "answer": "Continuous for popular projects: curl reports hundreds of submissions within a few months [s5]. How often a given device maker needs a fix that upstream has not supplied is unknown.",
+      "confidence": "medium"
+    },
+    "pain": {
+      "answer": "Severe for maintainers, who describe being at the edge of what they can manage [s7]. For small makers it looks moderate so far: roughly a third in ENISA's survey expected trouble with vulnerability handling, against 66% for documentation [s11].",
+      "confidence": "medium"
+    },
+    "who": {
+      "answer": "Maintainers now; makers of Linux-based devices with old vendor releases from late 2027 [s1][s14].",
+      "confidence": "medium"
+    },
+    "buyer": {
+      "answer": "Unproven for small makers. Larger embedded teams already have maintenance services aimed at them [s17].",
+      "confidence": "low"
+    },
+    "alternatives": {
+      "answer": "Lynx, Canonical, wolfSSL, HeroDevs, Aikido, module vendors' own releases, upgrading regularly, or patching in-house, which 23% of surveyed manufacturers do [s10][s15][s17][s18][s19][s20][s26].",
+      "confidence": "high"
+    },
+    "insufficiency": {
+      "answer": "Each covers a different base, component or price level. Whether a small maker experiences this as a gap or simply upgrades is not established.",
+      "confidence": "low"
+    },
+    "barriers": {
+      "answer": "Trust, hardware for testing, and liability terms. Patch generation is not a lasting barrier, since Root already automates much of it [s20].",
+      "confidence": "medium"
+    },
+    "buildable": {
+      "answer": "Yes for one vendor release, using existing build systems, public fixes and human review. Coverage across many boards is limited by hardware testing [s16][s20].",
+      "confidence": "medium"
+    },
+    "reach": {
+      "answer": "Vendors can be listed by hand and chip forums reveal makers with the problem [s13], but half of surveyed small European firms were unfamiliar with the law, so direct selling means educating first [s10].",
+      "confidence": "low"
+    },
+    "size": {
+      "answer": "Unknown. No count of EU makers per chip vendor release was found, and no reliable figure for spending on embedded patch maintenance.",
+      "confidence": "low"
+    },
+    "failure": {
+      "answer": "Chip vendors bundle updates for free, makers choose regular upgrades, or enforcement after 2027 is light enough that a paper file suffices.",
+      "confidence": "medium"
+    }
+  },
+  "risks": [
+    {
+      "risk": "Small makers do not buy. curl's month-long pause brought no new paying customers, although these were existing users of a well-run project [s6].",
+      "severity": "high",
+      "mitigation": "Sell to vendors first and require a signed pilot before building."
+    },
+    {
+      "risk": "Upgrading beats backporting. A Yocto developer calls regular migration the only real answer to the limits of old branches [s12].",
+      "severity": "high",
+      "mitigation": "Offer tested upgrades as well as backports, and track which one pilots choose."
+    },
+    {
+      "risk": "The patch becomes a commodity. Aikido has promised to give away backports for critical, actively exploited flaws in the ecosystems it supports [s27].",
+      "severity": "high",
+      "mitigation": "Charge for hardware testing, exploitability records and update commitments rather than the code change."
+    },
+    {
+      "risk": "The flood subsides. curl's lead developer sees a possible early sign that the age of newly found flaws is starting to fall [s28].",
+      "severity": "medium",
+      "mitigation": "Base the offer on multi-year support periods, not on 2026 report volume."
+    },
+    {
+      "risk": "A bad patch breaks or exposes devices in the field, and the maker remains legally responsible.",
+      "severity": "high",
+      "mitigation": "Limit scope to named releases and boards, publish test evidence, and carry professional liability insurance."
+    }
+  ],
+  "killCriteria": [
+    "None of 10 module or board vendors contacted will pay for a pilot covering one release.",
+    "In 15 maker interviews, fewer than 4 plan to stay on a vendor release for more than two years after December 2027.",
+    "A major chip vendor offers five or more years of free security updates on its Linux releases.",
+    "On one real vendor release, more than 80% of open entries are cleared by configuration review or a routine minor upgrade, leaving too little backport work to sell."
+  ],
+  "nextTests": [
+    "Take one public vendor release, such as the STM32 one in the forum post, and measure how many open entries vanish through configuration, minor upgrade and true backport. Record hours for each.",
+    "Interview 10 module vendors about who asks for security-update commitments and what they answer today.",
+    "Interview 15 EU device makers with 10-250 staff about what they will do when upstream has no fix, asking for past spending rather than intentions.",
+    "Ask current maintenance vendors for quotes on one unmodified board to learn the real 2026 floor price."
+  ],
+  "purchasingEvidence": [],
+  "openQuestions": [
+    "How many notifications has ENISA's platform received, and how many concern third-party components? No counts were found.",
+    "Did Sonar keep paying Tidelift's maintainers after the acquisition?",
+    "How many EU makers share each chip vendor's Linux release?",
+    "Will market surveillance authorities accept a documented 'not exploitable here' decision without a patch?",
+    "Microcontroller products may be the larger gap: one common SDK is supported for 30 months per release while devices may run for ten years [s29]. Would the same model work there?"
+  ],
+  "coverage": {
+    "investigated": [
+      "Commission guidance in the Official Journal (PDF from the Commission's own server) and the Commission's reporting page",
+      "ENISA small-business survey and reporting-platform pages",
+      "curl maintainer's 2026 posts, Node.js announcement, HackerOne policy history, GitHub maintainer blog",
+      "Google programme pause through press coverage; the lead's 1 October date is correct, but only product reports were paused",
+      "OpenEmbedded mailing list, STMicroelectronics forum, FOSDEM 2026 slides",
+      "Hacker News search API (one thin result on backports and the EU law)",
+      "Product and pricing pages of the vendors listed, plus TuxCare and ONEKEY (no published prices found)",
+      "Cloud Security Alliance notes of October and December 2026, read for leads only and not cited as evidence"
+    ],
+    "unavailable": [
+      "EUR-Lex returned an empty challenge page, so Articles 13 and 64 were read on a third-party copy",
+      "Reddit was not searched because it is recorded as refusing automated access",
+      "Google's Bug Hunters rules page loads by script and could not be read",
+      "Orrick's legal summary returned no readable text",
+      "An Endor Labs patches page address returned 404, so that product was not assessed",
+      "Chainguard's product and pricing pages were not opened, so it is not assessed here",
+      "No customer interviews were carried out"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Commission guidance on the application of Regulation (EU) 2024/2847",
+      "publisher": "European Commission, Official Journal C/2026/6013",
+      "url": "https://ec.europa.eu/newsroom/dae/redirection/document/131455",
+      "kind": "primary",
+      "publishedOn": "2026-11-17",
+      "accessedOn": "2026-12-29",
+      "observation": "Paragraphs 210 and 218 limit the duties: reporting covers flaws exploited in the maker's own product, and products placed on the market before 11 December 2027 are outside the vulnerability-handling duty. Paragraphs 222-228 cover telling upstream and sharing fixes.",
+      "establishes": "How the Commission reads the reporting, component and support-period rules.",
+      "doesNotEstablish": "How courts or national authorities will enforce them; the guidance is not binding law.",
+      "confidence": "high",
+      "anchors": [
+        "C/2026/6013",
+        "11 December 2027",
+        "11 September 2026",
+        "sharing upstream"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s2",
+      "title": "Cyber Resilience Act, Article 13 (reproduced text)",
+      "publisher": "Cyber Risk GmbH",
+      "url": "https://www.european-cyber-resilience-act.com/Cyber_Resilience_Act_Article_13.html",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Paragraphs 5, 6 and 8 require care when choosing components, remediation of flaws found in them, and handling of component flaws throughout the support period.",
+      "establishes": "The manufacturer carries the duty for open-source components it integrates.",
+      "doesNotEstablish": "That a patch is always the required remedy. This is a third-party copy of the law, used because EUR-Lex was not readable.",
+      "confidence": "high",
+      "anchors": [
+        "due diligence",
+        "Annex I",
+        "minimum of 10 years"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "Cyber Resilience Act, Article 64 (reproduced text)",
+      "publisher": "Cyber Risk GmbH",
+      "url": "https://www.european-cyber-resilience-act.com/Cyber_Resilience_Act_Article_64.html",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Paragraph 10 removes administrative fines for micro and small manufacturers that miss the first reporting deadline.",
+      "establishes": "Small firms face no fine for a late 24-hour warning.",
+      "doesNotEstablish": "Any exemption from the later notifications, from remediation, or for medium-sized firms.",
+      "confidence": "high",
+      "anchors": [
+        "microenterprises or small enterprises",
+        "Article 14(2), point (a)"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "Internet Bug Bounty policy versions",
+      "publisher": "HackerOne",
+      "url": "https://hackerone.com/ibb/policy_versions.json",
+      "kind": "primary",
+      "publishedOn": "2026-03-28",
+      "accessedOn": "2026-12-29",
+      "observation": "The policy text announces the pause, gives the 80/20 reward split, and blames a changed balance between findings and remediation capacity.",
+      "establishes": "The operator's own stated reason for pausing.",
+      "doesNotEstablish": "Whether sponsor funding also played a part.",
+      "confidence": "high",
+      "anchors": [
+        "Effective March 27",
+        "80 percent",
+        "20 percent"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "\"Ignore the slop\"",
+      "publisher": "Daniel Stenberg",
+      "url": "https://daniel.haxx.se/blog/2026/10/22/ignore-the-slop/",
+      "kind": "practitioner",
+      "publishedOn": "2026-10-22",
+      "accessedOn": "2026-12-29",
+      "observation": "Says invented reports have practically vanished since spring and that the remaining load is numerous, mostly accurate, machine-assisted reports.",
+      "establishes": "For curl, the problem moved from noise to volume of real work.",
+      "doesNotEstablish": "That other projects saw the same change; Google still described most of its automated submissions as invalid in October.",
+      "confidence": "high",
+      "anchors": [
+        "spring 2026",
+        "high volume, high quality"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "What the bliss taught us",
+      "publisher": "Daniel Stenberg",
+      "url": "https://daniel.haxx.se/blog/2026/08/03/what-the-bliss-taught-us/",
+      "kind": "practitioner",
+      "publishedOn": "2026-08-03",
+      "accessedOn": "2026-12-29",
+      "observation": "After a month without accepting vulnerability reports, he reports relief for the team, no disruption for paying customers and no new support customers.",
+      "establishes": "A visible loss of upstream response did not, by itself, produce buyers for this project.",
+      "doesNotEstablish": "That buyers will not appear once handling duties apply in December 2027, or for less well-run components.",
+      "confidence": "high",
+      "anchors": [
+        "summer of bliss",
+        "New customers?",
+        "72 hours"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "Do minor curl vulnerabilities in the open",
+      "publisher": "Daniel Stenberg",
+      "url": "https://daniel.haxx.se/blog/2026/10/20/do-minor-curl-vulnerabilities-in-the-open/",
+      "kind": "practitioner",
+      "publishedOn": "2026-10-20",
+      "accessedOn": "2026-12-29",
+      "observation": "Moves lesser flaws to public issues because key maintainers are overloaded, while noting that over 90% of submissions rate below high severity.",
+      "establishes": "A leading project changed its disclosure process for capacity reasons.",
+      "doesNotEstablish": "That downstream users were harmed.",
+      "confidence": "high",
+      "anchors": [
+        "October 26 2026",
+        "over 90%",
+        "Avalanche survival tricks"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s8",
+      "title": "Maintainers don't need more AI bug reports. They need fixes.",
+      "publisher": "GitHub",
+      "url": "https://github.blog/open-source/maintainers/maintainers-dont-need-more-ai-bug-reports-they-need-fixes/",
+      "kind": "practitioner",
+      "publishedOn": "2026-11-17",
+      "accessedOn": "2026-12-29",
+      "observation": "Six projects received 99 hand-checked reports, each with a suggested fix; 55 were fixed by mid-November and 14 of those were in a release.",
+      "establishes": "Checked reports with fixes attached can be absorbed quickly in a small pilot.",
+      "doesNotEstablish": "That the approach scales, or which ingredient mattered most. GitHub and Microsoft sell related tools.",
+      "confidence": "medium",
+      "anchors": [
+        "FORGE Lab",
+        "99 private reports",
+        "no longer our bottleneck"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s9",
+      "title": "After 7 months, Glasswing ledger review",
+      "publisher": "VulnCheck",
+      "url": "https://www.vulncheck.com/blog/anthropic-glasswing-november-update",
+      "kind": "vendor",
+      "publishedOn": "2026-11-09",
+      "accessedOn": "2026-12-29",
+      "observation": "Counts 37,966 listed findings, 217 marked fixed, and 442 credited CVEs of which 2 were seen exploited.",
+      "establishes": "A wide gap between listed findings and recorded fixes, and very little observed exploitation so far.",
+      "doesNotEstablish": "The true number of fixes, since the ledger may lag, or future exploitation. The author sells vulnerability intelligence.",
+      "confidence": "medium",
+      "anchors": [
+        "37,966",
+        "217",
+        "442",
+        "0.45%"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s10",
+      "title": "2026 CRA Awareness and Readiness",
+      "publisher": "Linux Foundation Research",
+      "url": "https://www.linuxfoundation.org/hubfs/Research%20Reports/lfr_2026_cra_awareness_report_060826.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-06",
+      "accessedOn": "2026-12-29",
+      "observation": "51% of manufacturers wait for upstream fixes and a further 23% patch components themselves. Firms with under 250 staff keep about 7 private forks at $7,350 per release cycle.",
+      "establishes": "Passive reliance is common, and self-reported fork costs at small firms are low.",
+      "doesNotEstablish": "Willingness to buy. Manufacturer questions had 194-219 answers, fork costs come from a separate 2025 survey of all kinds of organisations, and the publisher favours upstream funding.",
+      "confidence": "medium",
+      "anchors": [
+        "51%",
+        "$7,350",
+        "147"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s11",
+      "title": "SME CRA Survey Report",
+      "publisher": "ENISA",
+      "url": "https://www.enisa.europa.eu/sites/default/files/2026-06/SME%20CRA%20survey%20report.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-06",
+      "accessedOn": "2026-12-29",
+      "observation": "Of 194 small and mid-sized respondents, 73% wanted documentation templates, 142 named financial support and 35% keep an SBOM. Documentation outranked patching as an expected difficulty.",
+      "establishes": "What engaged small firms said they wanted from public bodies.",
+      "doesNotEstablish": "What they would buy, or the views of typical firms: ENISA says the sample is not representative. The annex table is misaligned, so the patching share is given only as roughly a third.",
+      "confidence": "medium",
+      "anchors": [
+        "194 responses",
+        "142",
+        "software bill of materials"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s12",
+      "title": "Re: Stable version upgrades on OE stable branches",
+      "publisher": "OpenEmbedded architecture mailing list",
+      "url": "https://www.mail-archive.com/openembedded-architecture@lists.openembedded.org/msg01484.html",
+      "kind": "practitioner",
+      "publishedOn": "2026-06-04",
+      "accessedOn": "2026-12-29",
+      "observation": "A developer states that the four-year Yocto branches carry no security promise, that backports are volunteer work, and that products should move to newer versions.",
+      "establishes": "Embedded developers disagree on whether long backporting is workable.",
+      "doesNotEstablish": "An official project position; it is one participant's view.",
+      "confidence": "medium",
+      "anchors": [
+        "Alexander Kanavin",
+        "Yocto LTS carries no promises of security"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s13",
+      "title": "CRA compliance and known CVEs in the ST ecosystem",
+      "publisher": "STMicroelectronics Community",
+      "url": "https://community.st.com/stm32-mpus-software-development-tools-138/cra-compliance-and-known-cve-s-in-st-eco-system-165409",
+      "kind": "practitioner",
+      "publishedOn": "2026-05-06",
+      "accessedOn": "2026-12-29",
+      "observation": "A developer compares 632 known entries in the vendor's Yocto release with 13 upstream and asks how products can be sold. The page showed no replies.",
+      "establishes": "At least one developer met this problem at the vendor-release level.",
+      "doesNotEstablish": "How many entries are exploitable, or that the count is right. The poster also overstates the law, which concerns exploitable flaws.",
+      "confidence": "medium",
+      "anchors": [
+        "632",
+        "0 replies",
+        "STM32MP15"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s14",
+      "title": "CRA Compliance for Embedded Systems: a view from the Yocto Project",
+      "publisher": "Marta Rybczynska, FOSDEM 2026",
+      "url": "https://fosdem.org/2026/events/attachments/SDVGYB-cra-for-embedded/slides/267039/fosdem202_giwputb.pdf",
+      "kind": "practitioner",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "A Yocto security team member lists vendors running years behind upstream and patched packages that are hard to match to vulnerability databases.",
+      "establishes": "A practitioner's account of where embedded compliance breaks.",
+      "doesNotEstablish": "How widespread each problem is. The speaker also runs a consultancy.",
+      "confidence": "medium",
+      "anchors": [
+        "Vendors not up to date",
+        "Ygreky"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s15",
+      "title": "Support packages",
+      "publisher": "wolfSSL",
+      "url": "https://www.wolfssl.com/products/support-packages/",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Lists four yearly prices; backported vulnerability fixes and ten-year-old releases appear under the $50,000 tier, for both curl and wolfSSL.",
+      "establishes": "A public price for component-level backporting.",
+      "doesNotEstablish": "How many customers buy it or at what discount.",
+      "confidence": "high",
+      "anchors": [
+        "$2,600",
+        "$28,500",
+        "$50,000",
+        "Back porting"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s16",
+      "title": "Full Life Cycle Security Maintenance of Embedded Linux BSPs",
+      "publisher": "Timesys and NXP",
+      "url": "https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/ossecmaib%40tkb/5/1/Full%20Life%20Cycle%20Security%20Maintenance%20of%20Embedded%20Linux%20BSPs.pdf",
+      "kind": "vendor",
+      "publishedOn": "2020-06-02",
+      "accessedOn": "2026-12-29",
+      "observation": "Compares $150,000 a year of in-house work with $75,000 for the service on three boards, sold through NXP's support team.",
+      "establishes": "An offered price and a chip-vendor sales channel in 2020.",
+      "doesNotEstablish": "Current prices, real sales, or the true in-house cost, which is the seller's estimate.",
+      "confidence": "medium",
+      "anchors": [
+        "$150,000",
+        "$75,000",
+        "June 2, 2020"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s17",
+      "title": "Linux OS/BSP Maintenance",
+      "publisher": "Lynx",
+      "url": "https://www.lynx.com/solutions/linux-lts-bsp-maintenance",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Offers one to four updates a year with backports, monthly reports and validation of the customer's own board in a board farm.",
+      "establishes": "The core service in this hypothesis is already sold.",
+      "doesNotEstablish": "Price, customer numbers or minimum contract.",
+      "confidence": "high",
+      "anchors": [
+        "Embedded Board Farm",
+        "Buildroot",
+        "1-4"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s18",
+      "title": "Ubuntu Pro for Devices",
+      "publisher": "Canonical",
+      "url": "https://ubuntu.com/pro/devices",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Sells device makers up to 15 years of security maintenance, with a one-time per-device fee as an option.",
+      "establishes": "A large vendor targets the same regulation and buyer.",
+      "doesNotEstablish": "The fee, or adoption among small makers.",
+      "confidence": "high",
+      "anchors": [
+        "15 years",
+        "one-time fee per device"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s19",
+      "title": "Never-Ending Support pricing",
+      "publisher": "HeroDevs",
+      "url": "https://www.herodevs.com/pricing",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Lists end-of-life frameworks, runtimes and databases, each with custom pricing billed annually.",
+      "establishes": "The product range and the absence of public prices.",
+      "doesNotEstablish": "That embedded work is refused on request.",
+      "confidence": "high",
+      "anchors": [
+        "Custom Pricing",
+        "Billed annually",
+        "AngularJS"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s20",
+      "title": "Aikido acquires Root to patch open-source software without forced upgrades",
+      "publisher": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/06/30/aikido-acquires-root-patch-open-source-without-forced-upgrades/",
+      "kind": "press",
+      "publishedOn": "2026-06-30",
+      "accessedOn": "2026-12-29",
+      "observation": "Describes Root's move from shrinking containers to patching them, its claimed 15-40 minute patch time, and $37.6 million raised before the sale.",
+      "establishes": "The pivot, the funding and the vendor's technical claims.",
+      "doesNotEstablish": "Independent proof of patch quality or speed.",
+      "confidence": "medium",
+      "anchors": [
+        "$37.6 million",
+        "15 to 40 minutes",
+        "Slim.AI"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s21",
+      "title": "Aikido Buys Root for $70M to Automate Open-Source Patching",
+      "publisher": "BankInfoSecurity",
+      "url": "https://www.bankinfosecurity.com/aikido-buys-root-for-70m-to-automate-open-source-patching-a-32118",
+      "kind": "press",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "Interviews both companies about why the buyer preferred acquiring the patch pipeline to building it.",
+      "establishes": "The reported price and both sides' stated reasons.",
+      "doesNotEstablish": "Root's revenue or whether it needed to sell.",
+      "confidence": "medium",
+      "anchors": [
+        "$70 million",
+        "Riopel",
+        "Delrue"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s22",
+      "title": "Finite State product site",
+      "publisher": "Finite State",
+      "url": "https://finitestate.io/",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Presents inventory, exploitability decisions and drafted EU reports, plus a managed compliance service.",
+      "establishes": "Reporting and evidence tooling for device makers is already on sale.",
+      "doesNotEstablish": "That it never supplies patches; the site was read for its main offer.",
+      "confidence": "medium",
+      "anchors": [
+        "CRA Managed Services",
+        "PSIRT"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s23",
+      "title": "Sonar Expands to Third-Party Code Security with Tidelift Buy",
+      "publisher": "BankInfoSecurity",
+      "url": "https://www.bankinfosecurity.com/sonar-expands-to-third-party-code-security-tidelift-buy-a-27086",
+      "kind": "press",
+      "publishedOn": "2024-12",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports Tidelift's 64 staff, $73.5 million raised and more than 400 maintainers at the time of sale.",
+      "establishes": "The scale Tidelift reached before being bought.",
+      "doesNotEstablish": "The sale price or the reason for selling.",
+      "confidence": "medium",
+      "anchors": [
+        "$73.5 million",
+        "64 people",
+        "400 maintainers"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s24",
+      "title": "Former Tidelift address, now a Sonar security page",
+      "publisher": "Sonar",
+      "url": "https://tidelift.com/",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The address forwards to a page selling code and dependency scanning.",
+      "establishes": "Tidelift is no longer presented as a separate product at its old address.",
+      "doesNotEstablish": "Whether maintainers are still paid.",
+      "confidence": "medium",
+      "anchors": [
+        "SonarQube Advanced Security",
+        "SAST"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s25",
+      "title": "Civil Infrastructure Platform",
+      "publisher": "Linux Foundation",
+      "url": "https://cip-project.org/",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Describes member-supported kernels maintained for ten years for infrastructure systems.",
+      "establishes": "Shared long-term maintenance is an established model.",
+      "doesNotEstablish": "That it works for small firms or as a commercial product.",
+      "confidence": "high",
+      "anchors": [
+        "Super-Long-Term Stable",
+        "ten years"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s26",
+      "title": "Security BSP Releases",
+      "publisher": "Ezurio",
+      "url": "https://www.ezurio.com/software/ez-bsp/security-bsp-releases",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A module vendor includes two standard releases per yearly board package and sells further security releases by commercial agreement.",
+      "establishes": "At least one module vendor already charges for extra security updates.",
+      "doesNotEstablish": "Price, uptake, or whether it would outsource the work.",
+      "confidence": "high",
+      "anchors": [
+        "2 standard releases",
+        "commercial agreement"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s27",
+      "title": "Aikido Security acquires Root to expand backported fixes for open source vulnerabilities",
+      "publisher": "Help Net Security",
+      "url": "https://www.helpnetsecurity.com/2026/06/30/aikido-security-root-acquisition/",
+      "kind": "press",
+      "publishedOn": "2026-06-30",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports a promise to give backports for critical, actively exploited flaws to the community at no charge.",
+      "establishes": "A funded competitor is making the most urgent patches free.",
+      "doesNotEstablish": "How many have been delivered, or any coverage of firmware. It relays the company announcement.",
+      "confidence": "medium",
+      "anchors": [
+        "actively exploited",
+        "backported fixes"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s28",
+      "title": "curl 2026 unwrapped with graphs",
+      "publisher": "Daniel Stenberg",
+      "url": "https://daniel.haxx.se/blog/2026/12/21/curl-2026-unwrapped-with-graphs/",
+      "kind": "practitioner",
+      "publishedOn": "2026-12-21",
+      "accessedOn": "2026-12-29",
+      "observation": "Says vulnerability work crowded out features this year, and that the age curve of reported flaws may be starting to turn down.",
+      "establishes": "The cost to one project, and a tentative sign the wave may pass.",
+      "doesNotEstablish": "That the decline is real; the author himself questions it.",
+      "confidence": "medium",
+      "anchors": [
+        "We took July off",
+        "median age of curl vulnerabilities"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s29",
+      "title": "The Cyber Resilience Act Is Right. Can Small Teams Keep Up With It?",
+      "publisher": "Elektor",
+      "url": "https://www.elektormagazine.com/articles/the-test-of-cyber-resilience-act/",
+      "kind": "press",
+      "publishedOn": "2026-12-02",
+      "accessedOn": "2026-12-29",
+      "observation": "An opinion piece contrasts 30-month support for ESP-IDF releases with devices that may run for ten years.",
+      "establishes": "The support mismatch also exists in microcontroller products.",
+      "doesNotEstablish": "Demand for a paid service; its workload example is labelled illustrative.",
+      "confidence": "medium",
+      "anchors": [
+        "30 months",
+        "ESP-IDF",
+        "Saad Imtiaz"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s30",
+      "title": "Google halts open-source bug bounty program amid AI spam surge",
+      "publisher": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/google/google-halts-open-source-bug-bounty-program-amid-ai-spam-surge/",
+      "kind": "press",
+      "publishedOn": "2026-10-05",
+      "accessedOn": "2026-12-29",
+      "observation": "Google stopped taking product flaw reports in its open-source programme, saying most automated submissions were invalid; supply-chain reports and paid patches continued.",
+      "establishes": "The noise problem had not ended everywhere, and Google still pays for fixes.",
+      "doesNotEstablish": "Submission counts, or how many valid reports went unfixed.",
+      "confidence": "medium",
+      "anchors": [
+        "Q1 2027",
+        "Patch Rewards Program",
+        "October 1, 2026"
+      ],
+      "problemEvidence": true
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-12-29",
+      "entry": "First investigation. The starting hypothesis was partly rejected: fixing is the bottleneck, but the September 2026 duty does not create the demand and small makers are not shown to be buyers. Reframed around shared maintenance per vendor release, sold through vendors."
+    }
+  ]
+}

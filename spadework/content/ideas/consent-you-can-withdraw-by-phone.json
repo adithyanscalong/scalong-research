@@ -1,0 +1,258 @@
+{
+  "slug": "consent-you-can-withdraw-by-phone",
+  "title": "Withdrawing data consent without owning a smartphone",
+  "oneLine": "From May 2027, Indians get a legal right to withdraw consent about as easily as they gave it. Much consent is given on someone else's phone or through a helper. Build a paper slip and phone-call route that works for one person on a shared number.",
+  "field": "India's digital rails",
+  "researchedOn": "2026-12-29",
+  "horizon": "soon",
+  "horizonReason": "The duties on organisations that hold personal data start on 13 May 2027. Registration of consent managers, the companies that will handle consent for people, opened on 13 November 2026 [s1]. The prototype can be built now, but nobody will know what the regulator accepts until after that.",
+  "kind": "project",
+  "whatChanged": "India's data protection rules now have dates. The Act says withdrawing consent must be comparable in ease to giving it, and lets people read the request in English or any of the listed Indian languages [s3]. The Rules repeat the ease test for the notice itself [s2]. The government opened a registration portal for consent managers in November 2026 [s1].",
+  "crowded": "Consent dashboards for companies are crowded. The government's own contest was won by IDfy's commercial product in July 2026 [s8]. A free, open system called TSI DPDP CMS already covers the basic functions and was updated this week [s5]. A registered consent manager must be an Indian company worth at least Rs 2 crore, so that is not a solo project [s2].",
+  "angle": "Design for the person who does not control the phone. In a survey of 10,342 Indian microfinance borrowers, 26.3% had only a feature phone and 12.2% had no phone at all [s4]. The open system's guide for phone helplines identifies a caller by a coded form of the phone number [s6]. By that design, three relatives sharing one number would look like one person. A printed slip with a random code for each person and purpose could separate them, and would let the holder withdraw from any phone.",
+  "hardPart": "The slip must prove enough to stop a stranger cancelling someone's consent, without telling the family what the consent was about. It gets lost, photographed or kept by the agent. Interviews with 50 new internet users found that relatives and shopkeepers often make these choices for them [s7], so the helper may be the person someone needs privacy from. Law is open too: the notice must describe other ways to withdraw 'if any', so a phone route is not plainly required [s2].",
+  "firstBuild": {
+    "what": "Run TSI DPDP CMS on a laptop with invented people only. Add a slip printer that issues one random code per person and purpose, and a simulated keypad call that accepts the code, reads back a neutral description, and records the withdrawal. Test with one phone number shared by three people. Store a copy of the consent in the format of ISO/IEC TS 27560, a published layout for consent records with a free W3C community guide [s9].",
+    "effort": "Three to five weeks for one experienced developer (estimate). Real phone lines and legal review are extra.",
+    "needs": [
+      "A computer that can run Docker",
+      "TSI DPDP CMS (Apache 2.0) and the W3C community guide to consent receipts",
+      "Made-up test people; no real personal data",
+      "Later: advice from an Indian data protection lawyer and a non-profit partner that already meets such users"
+    ],
+    "doneWhen": "In 30 scripted cases with three people on one number, each withdrawal changes only the right person's record, five wrong or reused codes are refused, no spoken or printed text names the lender or clinic, and withdrawing never takes more steps than consenting did."
+  },
+  "whoCares": "Borrowers, patients and benefit applicants whose details are entered by an agent, and the non-profits and lenders that must answer for it. People on basic phones and women who share a phone gain most. A salaried app user already has a settings page.",
+  "whoPays": "Nobody was found paying for this. The person withdrawing should pay nothing. Lenders, hospitals and non-profits carry the legal duty, so they are the likely funders. One health non-profit, Intelehealth, already maintains its own version of the open system, which shows real use but not payment [s5].",
+  "alreadyThere": [
+    {
+      "name": "TSI DPDP CMS",
+      "note": "Open source, active, with a guide for consent and withdrawal by phone call. Build on it or contribute to it rather than starting again [s5][s6]."
+    },
+    {
+      "name": "TRAI and RBI digital consent pilot",
+      "note": "Lets selected customers of eleven banks see and revoke consents for marketing messages through an SMS link. It covers promotions only and the link opens a web page [s10]."
+    },
+    {
+      "name": "Privy by IDfy",
+      "note": "Winner of the government contest; a commercial suite for large organisations [s8]."
+    }
+  ],
+  "kills": [
+    "The Data Protection Board or ministry says a web link alone is enough, and organisations do only that.",
+    "TSI adds separate codes for people sharing a number, which is a small change for them. That would be a good result, but it ends the separate project.",
+    "Trials show people lose the slip or hand it to the agent who took the consent."
+  ],
+  "watch": [
+    "The Data Protection Board's list of registered consent managers and any technical standard",
+    "The start of the main duties on 13 May 2027",
+    "Results of the TRAI and RBI pilot",
+    "New releases of TSI DPDP CMS"
+  ],
+  "skills": [
+    "Web back ends",
+    "Phone menu design",
+    "Privacy and threat modelling",
+    "Field testing with people who read little"
+  ],
+  "difficulty": "weeks",
+  "confidence": {
+    "level": "medium",
+    "reason": "The legal text, dates and phone-ownership figures come from primary sources. The shared-number weakness is read from a guide, not tested, and no organisation has said it wants this."
+  },
+  "notChecked": [
+    "We did not run TSI DPDP CMS. The shared-number problem is inferred from its documentation.",
+    "We found no public confirmation that members of the Data Protection Board have been appointed, or that any consent manager is registered.",
+    "No official ruling was found on what counts as comparable ease for someone who consented through an agent.",
+    "No results of the TRAI and RBI pilot were found.",
+    "Indian phone-line providers, their identity checks and prices were not examined. A live phone line would need one."
+  ],
+  "reviewBy": "2027-06-15",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Consent Manager Registration Framework Comes into Effect",
+      "publisher": "Press Information Bureau, Government of India",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336151",
+      "kind": "primary",
+      "publishedOn": "2026-11-14",
+      "accessedOn": "2026-12-29",
+      "observation": "The consent manager framework took effect on 13 November 2026 with an online portal. Rights of individuals and duties of data holders are scheduled for 13 May 2027.",
+      "establishes": "The dates and the net-worth condition.",
+      "doesNotEstablish": "That any company has been registered, or that the regulator is fully staffed.",
+      "confidence": "high",
+      "anchors": [
+        "13 November 2026",
+        "13 May 2027",
+        "2 crore"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s2",
+      "title": "Digital Personal Data Protection Rules, 2025",
+      "publisher": "Ministry of Electronics and Information Technology, Gazette of India",
+      "url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+      "kind": "primary",
+      "publishedOn": "2025-11-13",
+      "accessedOn": "2026-12-29",
+      "observation": "Rule 3 requires the notice to give a link, and describe other means if there are any, for withdrawing with comparable ease. The First Schedule sets the conditions for consent managers.",
+      "establishes": "The exact duty, and who may register.",
+      "doesNotEstablish": "That a phone or paper route is compulsory.",
+      "confidence": "high",
+      "anchors": [
+        "comparable to that with which",
+        "two crore rupees",
+        "eighteen months after"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "Digital Personal Data Protection Act, 2023",
+      "publisher": "Ministry of Electronics and Information Technology, Gazette of India",
+      "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+      "kind": "primary",
+      "publishedOn": "2023-08",
+      "accessedOn": "2026-12-29",
+      "observation": "Section 6 gives the right to withdraw at any time with comparable ease, and requires requests to be available in English or a listed Indian language.",
+      "establishes": "The right itself and the language duty.",
+      "doesNotEstablish": "How the ease test applies when an agent took the consent.",
+      "confidence": "high",
+      "anchors": [
+        "right to withdraw her consent",
+        "Eighth Schedule"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "Assessing the Effectiveness of Regulated Small Borrowing in India",
+      "publisher": "NCAER, study with the industry body MFIN",
+      "url": "https://ncaer.org/wp-content/uploads/2026/04/MFIN-NCAER_Study_2026.pdf",
+      "kind": "academic",
+      "publishedOn": "2026-04",
+      "accessedOn": "2026-12-29",
+      "observation": "Survey of 10,342 microfinance borrowers. 61.1% had a smartphone, 26.3% a feature phone, and 12.2% no mobile device.",
+      "establishes": "A large share of one group of low-income borrowers cannot use an app-only route.",
+      "doesNotEstablish": "How many share a number, or want to withdraw consent. It covers borrowers only.",
+      "confidence": "high",
+      "anchors": [
+        "10,342",
+        "26.3",
+        "12.2"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "TSI DPDP Consent Management System",
+      "publisher": "TSI Coop on GitHub",
+      "url": "https://github.com/tsi-coop/tsi-dpdp-cms",
+      "kind": "primary",
+      "publishedOn": "2026-12",
+      "accessedOn": "2026-12-29",
+      "observation": "Apache-licensed consent system for data holders. States that it is not a registered consent manager. Intelehealth maintains a Python version.",
+      "establishes": "A free, current base exists, with at least one non-profit working on it.",
+      "doesNotEstablish": "That it has been certified or legally reviewed.",
+      "confidence": "high",
+      "anchors": [
+        "Apache-2.0 license",
+        "Intelehealth",
+        "not a registered Consent Manager"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s6",
+      "title": "Chatbot and Voice Helpline Integration Guide",
+      "publisher": "TSI Coop on GitHub",
+      "url": "https://raw.githubusercontent.com/tsi-coop/tsi-dpdp-cms/main/docs/guides/chatbot-and-voice-integration-guide.md",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Recommends using a protected hash of the caller's phone number as the single identifier across the phone menu, consent system and case records.",
+      "establishes": "The documented design treats a phone number as a person.",
+      "doesNotEstablish": "That the software cannot be configured otherwise.",
+      "confidence": "high",
+      "anchors": [
+        "One ID for the caller",
+        "HMAC-SHA256",
+        "ivr_dtmf"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "I Just Press Allow: Understanding Privacy Practices of New Internet Users in Urban India",
+      "publisher": "Proceedings on Privacy Enhancing Technologies",
+      "url": "https://www.petsymposium.org/popets/2026/popets-2026-0043.pdf",
+      "kind": "academic",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "Interviews with 50 new internet users. Relatives and local shopkeepers often installed apps and granted permissions for them.",
+      "establishes": "Consent is often given through a helper.",
+      "doesNotEstablish": "How common this is nationally. It is a small interview study in and around cities.",
+      "confidence": "high",
+      "anchors": [
+        "50 new Internet users",
+        "local intermediaries"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s8",
+      "title": "IDfy wins privacy challenge as India operationalizes DPDP Act",
+      "publisher": "Biometric Update",
+      "url": "https://www.biometricupdate.com/202607/idfy-wins-privacy-challenge-as-india-operationalizes-dpdp-act",
+      "kind": "press",
+      "publishedOn": "2026-07-10",
+      "accessedOn": "2026-12-29",
+      "observation": "IDfy won the government-backed consent system contest with its commercial product, Privy.",
+      "establishes": "Well-funded companies already serve large organisations.",
+      "doesNotEstablish": "How the product handles people without smartphones.",
+      "confidence": "medium",
+      "anchors": [
+        "Code for Consent",
+        "Privy by IDfy"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s9",
+      "title": "Consent Records and Receipts as per ISO/IEC TS 27560:2023 using DPV",
+      "publisher": "W3C Data Privacy Vocabularies and Controls Community Group",
+      "url": "https://w3id.org/dpv/guides/consent-27560",
+      "kind": "primary",
+      "publishedOn": "2026-02-15",
+      "accessedOn": "2026-12-29",
+      "observation": "Free guide to machine-readable consent records and the receipts given to a person.",
+      "establishes": "A public format exists to copy.",
+      "doesNotEstablish": "That Indian law or regulators require this format.",
+      "confidence": "high",
+      "anchors": [
+        "15 February 2026",
+        "Consent Receipts"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s10",
+      "title": "SMS notifications under the Digital Consent Acquisition pilot",
+      "publisher": "Press Information Bureau, Government of India",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2201612",
+      "kind": "primary",
+      "publishedOn": "2025-12-10",
+      "accessedOn": "2026-12-29",
+      "observation": "Nine telecom companies and eleven banks are testing a way to view and revoke consents for promotional messages, using an SMS with a secure link.",
+      "establishes": "An official revocation route exists for marketing consent.",
+      "doesNotEstablish": "Results, or access for people without internet.",
+      "confidence": "high",
+      "anchors": [
+        "eleven major banks",
+        "127000"
+      ],
+      "problemEvidence": false
+    }
+  ]
+}

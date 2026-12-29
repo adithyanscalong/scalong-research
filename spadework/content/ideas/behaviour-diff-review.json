@@ -1,0 +1,206 @@
+{
+  "slug": "behaviour-diff-review",
+  "title": "Review what a code change does, not only what it says",
+  "oneLine": "Run the old and new code on the same inputs and hand the reviewer a short list of results that changed. Then measure whether that helps people catch bugs, which we found nobody testing.",
+  "field": "Software made by AI",
+  "researchedOn": "2026-12-29",
+  "horizon": "now",
+  "horizonReason": "The parts are public today: two research tools with open code [s1][s2] and a maintained Python tool that compares two functions [s5]. The missing part is an experiment and a usable report, not new science.",
+  "kind": "project",
+  "whatChanged": "Finding a changed behaviour automatically became cheap and fairly reliable. DiffTestGen, a July 2026 research tool, exposed a difference in 78.2% of 463 Python pull requests (proposed code changes) [s2]. Meta said in October 2026 that its own version now runs in production, with 60% of its findings judged real by engineers [s3]. That is Meta reporting on itself.",
+  "crowded": "Bots that read a diff and leave written comments. In a controlled experiment with 29 experts, starting from an automated review gave more low-severity finds but no more high-severity ones, and saved no time [s4]. Across 300 open-source projects, 16.6% of AI suggestions were adopted against 56.5% of human ones [s6].",
+  "angle": "The research tools end with a model guessing whether a change was intended. That guess is weak: the default setup in the Testora paper had 55% precision, so nearly half its alarms were wrong [s1]. Do not guess. Show at most five concrete cases, such as \"this input gave 10.00, now gives 9.99\", and make the author mark each one intended or not. Our inference is that this suits code nobody wrote, because the answer needs knowledge of the product and not of the code.",
+  "hardPart": "Choosing the few differences worth a person's attention. Most changes are meant to change something, so a raw list is noise [s1]. Code that touches databases, clocks or networks needs a repeatable setup before old and new can be compared at all. Proving the benefit is also hard: you need real reviewers, planted bugs and a fair comparison.",
+  "firstBuild": {
+    "what": "Take 20 small Python pull requests from the data published with DiffTestGen [s2]. Pick ones that change pure functions, meaning functions whose result depends only on their inputs. Run CrossHair's diffbehavior command on the old and new versions [s5], add generated tests where it finds nothing, and print one page per change with at most five before-and-after cases. Then plant a bug in half of them and ask a few developers to review with and without the page.",
+    "effort": "Estimate: two to three weeks for one experienced developer, including the small trial.",
+    "needs": [
+      "A laptop with Python and Docker",
+      "The DiffTestGen repository and its data, MIT licence",
+      "CrossHair, installed with pip",
+      "A small language-model budget; the DiffTestGen paper reports about $0.041 per pull request",
+      "Six to ten developers willing to review for an hour"
+    ],
+    "doneWhen": "All 20 changes have a one-page report that anyone can regenerate with one command, and you have a table of planted bugs caught and minutes spent, with and without the page. A result showing no benefit still counts as done."
+  },
+  "whoCares": "Maintainers and small teams who receive more code than they can read. Reviewers exchanged 11.8% more rounds on AI-written code than on human-written code in one large study [s6]. Kubernetes now requires contributors to disclose AI help and to explain the change themselves [s7]; a page of before-and-after cases gives that talk something concrete. It also suits small software shops, in India or elsewhere, that must show a client what an update changed.",
+  "whoPays": "We found nobody paying for this exact report. Meta built its own [s3]. Treat it as an open-source tool or a study first; teams that already pay for review bots are the likely buyers to ask, which is a guess.",
+  "alreadyThere": [
+    {
+      "name": "Testora",
+      "note": "Research tool that compares old and new behaviour and asks a model whether the change was intended. 11 of 13 reported regressions were confirmed by developers [s1]. Code is public; last push March 2026."
+    },
+    {
+      "name": "DiffTestGen",
+      "note": "Built on Testora, better at finding differences [s2]. Its repository had no stars when checked and was last pushed in November 2026. It is a research setup, not a review tool."
+    },
+    {
+      "name": "CrossHair diffbehavior",
+      "note": "Finds an input on which two Python functions disagree [s5]. Active, with a push the day before we checked. It works on functions, not on whole pull requests."
+    },
+    {
+      "name": "Meta's catching tests",
+      "note": "The largest known use, inside one company. It picks risky changes and filters results before contacting an engineer [s3]. We found no public release."
+    }
+  ],
+  "kills": [
+    "The trial shows reviewers catch no more bugs, or take longer, with the page than without it.",
+    "Fewer than a third of ordinary changes in your own code can be run repeatably in isolation.",
+    "GitHub or a large review bot ships before-and-after cases as a free default."
+  ],
+  "watch": [
+    "Releases or forks of DiffTestGen that support languages other than Python",
+    "Any controlled study that gives reviewers behaviour examples instead of comments",
+    "Whether Meta publishes its code"
+  ],
+  "skills": [
+    "Python",
+    "Test generation and property-based testing",
+    "Docker",
+    "Designing a small, fair experiment"
+  ],
+  "difficulty": "weeks",
+  "confidence": {
+    "level": "medium",
+    "reason": "High confidence that the differences can be found, from two papers and one production report [s1][s2][s3]. Low confidence that showing them improves review, because we found no study of it."
+  },
+  "notChecked": [
+    "Commercial review products that may already show runtime differences were not examined.",
+    "AppMap's runtime code review appeared in search results but was not opened.",
+    "We did not run Testora, DiffTestGen or CrossHair.",
+    "Languages other than Python."
+  ],
+  "reviewBy": "2027-06-30",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Testora: Using Natural Language Intent to Detect Behavioral Regressions",
+      "publisher": "arXiv (ICSE 2026)",
+      "url": "https://arxiv.org/html/2503.18597v3",
+      "kind": "academic",
+      "publishedOn": "2025-11",
+      "accessedOn": "2026-12-29",
+      "observation": "Generates tests for a pull request, runs them on old and new code, and has a model judge whether each difference was intended. Finds 19 regressions; 11 of 13 reported were confirmed. The default classifier had 55% precision and 67% recall.",
+      "establishes": "Behaviour differences reveal real bugs that other checks missed, and judging intent automatically is error-prone.",
+      "doesNotEstablish": "That showing differences to a human reviewer improves the review.",
+      "confidence": "high",
+      "anchors": [
+        "55%",
+        "67%",
+        "$0.003"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "DiffTestGen: Change-Directed LLM-Based Testing for Exposing Behavioral Differences",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2607.16024",
+      "kind": "academic",
+      "publishedOn": "2026-07-17",
+      "accessedOn": "2026-12-29",
+      "observation": "Tests 463 Python pull requests and exposes a behaviour difference in 78.2% of them at about $0.041 each. The authors publish code and data.",
+      "establishes": "Finding differences is cheap and works on many real Python changes.",
+      "doesNotEstablish": "That it works outside Python, or on changes needing databases and networks.",
+      "confidence": "high",
+      "anchors": [
+        "463 PRs",
+        "78.2%",
+        "$0.041"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "Catching Bugs Before They Land: JiTTesting's Human-on-the-Loop Approach at Full Scale",
+      "publisher": "Engineering at Meta",
+      "url": "https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/",
+      "kind": "primary",
+      "publishedOn": "2026-10-29",
+      "accessedOn": "2026-12-29",
+      "observation": "Meta says tests generated per change are now in production. 589 engineers engaged, 60% of findings were true positives, and 74 serious privacy bugs were caught in the first half of 2026.",
+      "establishes": "A very large company found the approach worth running in production.",
+      "doesNotEstablish": "Independent confirmation, or that it works for small teams.",
+      "confidence": "medium",
+      "anchors": [
+        "589 engineers",
+        "60%",
+        "74 serious"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "Deep Learning-based Code Reviews: A Paradigm Shift or a Double-Edged Sword?",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2411.11401v3",
+      "kind": "academic",
+      "publishedOn": "2024-11-29",
+      "accessedOn": "2026-12-29",
+      "observation": "In a controlled experiment with 29 experts, those given an automated review looked mainly where it pointed, found more minor issues but no more serious ones, and saved no time.",
+      "establishes": "Written AI comments did not make review faster or better at serious bugs in this trial.",
+      "doesNotEstablish": "How 2026 models would perform; the study is from 2024.",
+      "confidence": "high",
+      "anchors": [
+        "29 experts",
+        "high-severity issues"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "The Details: diffbehavior",
+      "publisher": "CrossHair documentation",
+      "url": "https://crosshair.readthedocs.io/en/latest/diff_behavior.html",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Documents a command that takes two Python functions and prints an input for which they behave differently, with both results.",
+      "establishes": "A free, installable tool already does the core comparison for single functions.",
+      "doesNotEstablish": "That it handles large functions or code with side effects.",
+      "confidence": "high",
+      "anchors": [
+        "diffbehavior",
+        "pip install crosshair-tool"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s6",
+      "title": "Human-AI Synergy in Agentic Code Review",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2603.15911v1",
+      "kind": "academic",
+      "publishedOn": "2026-03",
+      "accessedOn": "2026-12-29",
+      "observation": "Studies 278,790 review conversations in 300 projects. Humans exchange 11.8% more rounds on AI-written code, and suggestions from AI agents are adopted far less often than human ones.",
+      "establishes": "AI-written code takes somewhat more back-and-forth, and AI comments are often not used.",
+      "doesNotEstablish": "Cause: it observes projects and is not an experiment.",
+      "confidence": "high",
+      "anchors": [
+        "278,790",
+        "11.8%",
+        "16.6%"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "Open source maintainership in the age of AI",
+      "publisher": "Kubernetes blog",
+      "url": "https://kubernetes.io/blog/2026/06/26/open-source-maintainership-in-the-age-of-ai/",
+      "kind": "practitioner",
+      "publishedOn": "2026-06-26",
+      "accessedOn": "2026-12-29",
+      "observation": "Sets out the project's rules: disclose AI help, and be able to explain the change to a human reviewer without relying on AI to answer.",
+      "establishes": "A major project now asks contributors to account for what AI-assisted changes do.",
+      "doesNotEstablish": "That maintainers want behaviour reports, which they do not mention.",
+      "confidence": "high",
+      "anchors": [
+        "Transparency first",
+        "Human engagement required"
+      ],
+      "problemEvidence": true
+    }
+  ]
+}

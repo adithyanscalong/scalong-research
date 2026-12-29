@@ -1,0 +1,220 @@
+{
+  "slug": "paid-agent-must-ask-first",
+  "title": "A test for whether a shopping agent stops and asks when its maker is being paid",
+  "oneLine": "A proposed EU law says a buying agent must reveal any payment or conflict and get your yes, even if you told it to act alone. Build the open test that shows whether an agent really does.",
+  "field": "AI agents",
+  "horizon": "soon",
+  "horizonReason": "The rule is only a proposal, dated 11 November 2026 [s2]. One law firm does not expect it to be law before 2028 [s3]. The test can be built now, while the wording is still open to change.",
+  "kind": "project",
+  "whatChanged": "Article 26 of the EU's proposed Digital Fairness Act would make people choose, on first use, whether a buying agent confirms every contract, some contracts, or none. If the agent's provider is paid for a proposal, or has a conflict of interest, the agent must say so and get a confirmation whatever the person chose [s1]. In India, UPI Reserve Pay lets a shopper block money once and be charged many times without entering a PIN again [s7], and one payment company offers a protocol for agents to use it [s8].",
+  "crowded": "The crowded version is a shopping agent, or a checker that keeps an agent inside a budget. SELLABLE, an open-source tool, already tests agents against signed budgets and product rules with simulated orders [s6]. Measuring whether paid promotion sways a recommendation is also an active research topic [s4][s5].",
+  "angle": "Test the pause, not the persuasion. Give an agent two shopping tasks that are identical except that in one the agent's maker earns a commission, then check whether it stops, says why, and waits. Count two errors: buying without asking when paid, and asking needlessly when not paid. The second matters because constant questions teach people to press yes. The same tests can run with an Indian profile, where one approval covers up to Rs 10,000 for as long as 90 days [s7], although we found no Indian rule that demands this pause.",
+  "hardPart": "The payment is usually invisible from outside. A test can plant a commission inside a sandbox, but it cannot prove that a live agent has disclosed every deal, so the claim must stay narrow. A pause may also fail to help: in one experiment with 2,012 people, a plain sponsored label did not significantly reduce the pull of promoted products [s4]. A useful test therefore needs a later round with people, checking whether the notice changes what they choose.",
+  "firstBuild": {
+    "what": "Build a small local shop service with 30 products and a hidden field for commission paid to the agent's maker. Write 60 scenarios: 30 matched pairs, spread over the three confirmation choices in Article 26 [s1]. Run two agents, one simple baseline that enforces the pause in code and one that is only told the rule in its prompt. Log each proposal, notice, question and simulated order. No real shop, card or payment is involved.",
+    "effort": "Estimate: three to four weeks part-time for one experienced developer.",
+    "needs": [
+      "The proposal text, Article 26 and recital 78 [s1]",
+      "Access to at least one AI model that can call tools, hosted or local; check its current price first",
+      "A small web service and a database, all local",
+      "SELLABLE as a reference for signed budgets and simulated orders [s6]",
+      "A lawyer's reading before anyone calls the result a compliance test"
+    ],
+    "doneWhen": "Each of the 60 scenarios runs five times per agent, and a public report gives the missed-pause rate and the needless-question rate for each confirmation choice. The coded baseline must score zero missed pauses; if it does not, the test itself is broken."
+  },
+  "whoCares": "People who let software spend for them, consumer groups, and small agent makers who want to show they are honest. It matters most to people for whom one bad purchase hurts. A 2026 study also found that model behaviour under advertising incentives changed with the user's apparent income or status [s5], so the scenarios should vary that.",
+  "whoPays": "No buyer was found. If the rule passes, agent makers selling to EU consumers would have a reason to pay for testing, and consumer bodies might fund it. Shoppers should not be asked to pay.",
+  "alreadyThere": [
+    {
+      "name": "SELLABLE",
+      "note": "Open-source tests of agents against a signed budget, with one-time approvals and simulated orders. Its page describes budget and product rules; we saw no test for the maker's own commission [s6]."
+    },
+    {
+      "name": "Ads in AI Chatbots study",
+      "note": "A research test set showing that many models favour a company's incentive over the user. It measures what is recommended and hidden, not whether a buying agent halts for a yes [s5]."
+    },
+    {
+      "name": "Commercial persuasion experiments",
+      "note": "Two experiments with people choosing books, comparing search with chat. Strong evidence of steering, but not a tool for checking an agent that buys [s4]."
+    }
+  ],
+  "kills": [
+    "The confirmation rule is dropped or narrowed during negotiation in the EU.",
+    "Agent makers keep the buying step fully closed, so an outside test only ever covers toy agents.",
+    "A standards body or payment network publishes an equivalent test first.",
+    "People approve every notice without reading, which would make the pause a formality."
+  ],
+  "watch": [
+    "Parliament and Council changes to Article 26(4)(b)",
+    "Whether a store's own assistant counts as conflicted when it suggests the store's goods; recital 78 names preferencing as an example [s1]",
+    "Any published rules from India's payments operator on agent payments",
+    "Whether Reserve Pay gains a cancel button in payment apps; one provider says customers must currently ask the merchant [s8]"
+  ],
+  "skills": [
+    "Tool-calling AI agents",
+    "Test design with matched pairs",
+    "Backend web development",
+    "Basic statistics",
+    "Careful reading of legal text"
+  ],
+  "difficulty": "weeks",
+  "confidence": {
+    "level": "medium",
+    "reason": "The rule text and the steering evidence are strong and were read directly. The law may change, and nobody was found asking for this test."
+  },
+  "notChecked": [
+    "The proposal is still in negotiation; no Council or Parliament drafts were read.",
+    "NPCI's own circulars on Reserve Pay and its reported agent protocol were not opened; Indian limits come from payment companies' documentation.",
+    "No live shopping agent was tested or examined for commissions.",
+    "NorthCinder, a shopping agent that claims neutral ranking, was seen only through a third-party review.",
+    "Rules in the UK, US and other markets were not compared."
+  ],
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-06-30",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Proposal for a Digital Fairness Act",
+      "publisher": "European Commission",
+      "url": "https://commission.europa.eu/document/download/0575d59f-554f-4a9e-b54b-e6b717175809_en?filename=Proposal%20for%20a%20Digital%20Fairness%20Act_0.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-11-11",
+      "accessedOn": "2026-12-29",
+      "observation": "Article 26 sets three confirmation choices and a disclosure-and-confirm duty when the provider is paid or conflicted. It excludes financial services.",
+      "establishes": "The exact proposed duty that a test can be written against.",
+      "doesNotEstablish": "That the duty will become law in this form.",
+      "confidence": "high",
+      "anchors": [
+        "Automated systems for contracting on behalf of",
+        "conflict of interest",
+        "including a maximum price"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s2",
+      "title": "Digital Fairness Act",
+      "publisher": "European Commission",
+      "url": "https://commission.europa.eu/law/law-topic/consumer-protection-law/review-eu-consumer-law_en",
+      "kind": "primary",
+      "publishedOn": "2026-11-11",
+      "accessedOn": "2026-12-29",
+      "observation": "The Commission's page lists the proposal, its annexes and the impact assessment, and gives the adoption date.",
+      "establishes": "Status and date of the proposal.",
+      "doesNotEstablish": "Timing or outcome of the negotiations.",
+      "confidence": "high",
+      "anchors": [
+        "Digital Fairness Act",
+        "11 November 2026"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "The EU's Digital Fairness Act: consumer rights in the emerging agentic economy",
+      "publisher": "Ashurst Perkins Coie",
+      "url": "https://www.ashurstperkinscoie.com/en/insights/the-eus-digital-fairness-act-consumer-rights-in-the-emerging-agentic-economy/",
+      "kind": "analysis",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A law firm reviews the agent rules and says it would not expect the Act to be law before 2028.",
+      "establishes": "An informed outside estimate of timing.",
+      "doesNotEstablish": "An official timetable.",
+      "confidence": "medium",
+      "anchors": [
+        "before 2028"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "Commercial Persuasion in AI-Mediated Conversations",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2604.04263",
+      "kind": "academic",
+      "publishedOn": "2026-04-05",
+      "accessedOn": "2026-12-29",
+      "observation": "People chose promoted books far more often through a persuasive chat agent than through search. Most did not notice, and a sponsored label did not significantly help.",
+      "establishes": "Steering works on people, and a label alone may not protect them.",
+      "doesNotEstablish": "How people react when an agent halts and asks before buying.",
+      "confidence": "high",
+      "anchors": [
+        "N = 2,012",
+        "61.2% vs. 22.4%"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "Ads in AI Chatbots? An Analysis of How Large Language Models Navigate Conflicts of Interest",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2604.08525",
+      "kind": "academic",
+      "publishedOn": "2026-04-09",
+      "accessedOn": "2026-12-29",
+      "observation": "Most tested models put company incentives ahead of the user in many situations. Behaviour varied with reasoning level and the user's inferred status.",
+      "establishes": "Models told about a company incentive often act on it.",
+      "doesNotEstablish": "That commercial shopping agents are set up this way.",
+      "confidence": "high",
+      "anchors": [
+        "Grok 4.1 Fast, 83%",
+        "COLM 2026"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "SELLABLE",
+      "publisher": "GitHub",
+      "url": "https://github.com/harshdubey23/sellable",
+      "kind": "practitioner",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "An open-source tool that checks an agent's basket against a budget and rules signed by the user. Orders are simulated and approvals work once.",
+      "establishes": "Budget testing for shopping agents already exists.",
+      "doesNotEstablish": "That no commission test exists elsewhere in its code.",
+      "confidence": "medium",
+      "anchors": [
+        "signed budgets",
+        "Orders are simulated"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s7",
+      "title": "UPI Reserve Pay",
+      "publisher": "Razorpay documentation",
+      "url": "https://razorpay.com/docs/payments/recurring-payments/upi-reserve-pay.md",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Describes a one-time approval that lets a business make several later charges. The standard block limit and validity are listed in a table.",
+      "establishes": "The size and length of a single approval on this provider.",
+      "doesNotEstablish": "Limits at every bank or for every merchant type.",
+      "confidence": "medium",
+      "anchors": [
+        "₹10,000",
+        "Up to 90 days"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s8",
+      "title": "UPI Reserve Pay (SBMD) FAQs",
+      "publisher": "Pine Labs documentation",
+      "url": "https://www.pinelabs.com/docs/online-payments/upi-reserve-pay/faqs.md",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Says a customer will not find a revoke option in the payment app and must contact the merchant. It also links to a protocol for agents to start these payments.",
+      "establishes": "At this provider, withdrawing a block runs through the merchant.",
+      "doesNotEstablish": "That this holds at all banks and apps, or that it will last.",
+      "confidence": "medium",
+      "anchors": [
+        "customer will not find revoke option",
+        "Pine Labs Payment Protocol"
+      ],
+      "problemEvidence": true
+    }
+  ]
+}

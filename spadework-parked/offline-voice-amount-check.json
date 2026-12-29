@@ -1,0 +1,63 @@
+{
+  "slug": "offline-voice-amount-check",
+  "title": "Offline Hindi voice entry that never gets a rupee amount wrong without saying so",
+  "oneLine": "Tiny Hindi and Hinglish speech models now run offline on a 2021 phone. Nobody measures how often they mishear the one thing a shop ledger cannot get wrong: the amount. Build the test and a read-back rule first.",
+  "field": "On-device AI",
+  "horizon": "now",
+  "horizonReason": "The models, the test data and an evaluation tool that counts number errors separately are all public and free today [s1][s2][s3][s8]. One person can run the first measurement on a laptop in weeks.",
+  "kind": "project",
+  "whatChanged": "In October 2026 two Apache-2.0 speech models for Hindi, English and Hinglish appeared at 29.5 MB and 20.4 MB. One was timed on a 2021 Samsung Galaxy F62, transcribing a minute of audio in 9.5 seconds with 80 MB of memory and no network [s1][s2]. In mid-2026 an Interspeech paper released SCRIBE, a tool that splits Indic speech errors into word, number, punctuation and domain-term rates instead of one word error rate (WER) [s3][s8].",
+  "crowded": "Voice ledger apps and chat bots for shops are already common; one charges Rs 400 per user per month for Hindi, Punjabi or English entries made inside a chat app [s7]. The general race to lower Hindi WER on leaderboards is also crowded. Both treat the amount as just another word.",
+  "angle": "WER hides the error that costs money. On a multi-accent Hindi test, a large cloud model scored 63.2% WER on a task of speaking numbers, dates and names, and 40.8% on digital-payment requests, against 18.6% on read sentences; an open research model did far better, at 24.4% and 12.7% [s4]. SCRIBE found number errors tracked expert ratings far better than WER [s3]. The two small offline models write numbers as words and were not tested in noise [s1][s2]. So the angle is an exact-amount benchmark for offline models, a strict words-to-digits parser, and a rule that reads the amount back whenever the model is unsure.",
+  "hardPart": "Spoken amounts in India mix Hindi and English, lakh and hazaar, and fractions like dhai sau, and people repeat digits. A study of spoken number strings in Hindi and Tamil found most errors came from background noise, two people talking and repeated numbers [s5]. In real farm advice recordings background talk was the most common problem in every language [s6]. There is no public, verbatim set of spoken rupee amounts recorded in shop noise, so part of the test set has to be recorded.",
+  "firstBuild": {
+    "what": "Assemble at least 500 spoken-amount clips: the number items from the LAHAJA test set (gated on Hugging Face, accept its terms) [s4] plus phrases recorded by a few native speakers, each mixed with noise from the MUSAN corpus (openslr.org/17) at three levels. Run Shruti [s1] and AksharSTT Lite [s2] on a CPU, write a Hindi and Hinglish number-words-to-digits parser, and score exact amount match and SCRIBE's number error rate [s8]. Then test a read-back rule that uses the per-word probabilities AksharSTT can return [s2].",
+    "effort": "About 2 to 3 weeks for one experienced developer (estimate).",
+    "needs": [
+      "A laptop; an Android phone with 4 to 6 GB of RAM for timing",
+      "Python, the cactus or needle speech engine, scribe-eval",
+      "A Hugging Face account to accept the LAHAJA terms",
+      "Two or three Hindi speakers willing to record amount phrases"
+    ],
+    "doneWhen": "A published table of exact-amount accuracy for both models on at least 500 clips at three noise levels, and a read-back rule measured on the same clips, reporting what share of wrong amounts it catches and how often it asks on correct ones."
+  },
+  "whoCares": "Shopkeepers and street vendors who keep a credit book, often on low-cost Android phones with patchy data, and people who find speaking easier than typing in a script. App makers building for them care because a wrong amount destroys trust in one entry.",
+  "whoPays": "We found one seller charging Rs 400 per user per month for a cloud voice ledger [s7], but no evidence of how many shops pay or that anyone pays for offline accuracy. The poorest users should not pay for this. The likely payer, unverified, is an app maker or lender that already serves them; the benchmark itself is best given away.",
+  "alreadyThere": [
+    { "name": "SunoMunshi", "note": "Paid voice and text ledger inside a chat app, Hindi, Punjabi and English; cloud, not offline [s7]." },
+    { "name": "Shruti and AksharSTT", "note": "Small offline Hindi and Hinglish speech models; they report WER, not amount accuracy, and numbers come out as words [s1][s2]." },
+    { "name": "SCRIBE", "note": "Open evaluation tool with a separate number error rate, built for legal and medical dictation [s3][s8]." },
+    { "name": "LAHAJA", "note": "AI4Bharat's multi-accent Hindi test set, including a numbers and names task [s4]." }
+  ],
+  "kills": [
+    "The small models already get amounts right almost every time in noise, so the benchmark is a footnote.",
+    "A large ledger app ships reliable offline voice entry first.",
+    "Shopkeepers prefer tapping the amount on a keypad, so voice only helps with names and notes."
+  ],
+  "watch": [
+    "New AI4Bharat and Cactus model releases",
+    "Whether Android's own offline speech recognition improves for Hindi numbers"
+  ],
+  "skills": ["Python", "Speech recognition evaluation", "Hindi or another Indian language", "Android later, for a demo"],
+  "difficulty": "weeks",
+  "confidence": { "level": "medium", "reason": "The models, tools and the WER-versus-numbers gap are documented [s1][s3][s4]. The size of the amount problem on these small models is not measured anywhere, which is the point of the build. Demand is thin: one paid cloud rival [s7]." },
+  "notChecked": [
+    "Voice features of Khatabook, OkCredit and Vyapar",
+    "Quality of Android's built-in offline Hindi speech recognition",
+    "Whether the HCNR number dataset is downloadable",
+    "Sarvam Edge on-device speech models",
+    "Any study of how often shopkeepers use voice entry"
+  ],
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-06-30",
+  "sources": [
+    { "id": "s1", "title": "Shruti model card", "publisher": "Udgam Labs on Hugging Face", "url": "https://huggingface.co/udgamlabs/shruti", "kind": "primary", "publishedOn": "2026-10", "accessedOn": "2026-12-29", "observation": "A 55M-parameter Hindi, English and Hinglish model, 29.5 MB at 4-bit, timed on a Galaxy F62 with 80 MB peak memory. It writes numbers as words; noise and music were not tested.", "establishes": "Offline Hindi speech runs on an older mid-range phone in a tiny footprint.", "doesNotEstablish": "Accuracy on spoken amounts or in noisy shops; the WER figures are self-measured.", "confidence": "medium", "anchors": ["29.5 MB", "80 MB", "Galaxy F62", "Noise and music were not tested"], "problemEvidence": false },
+    { "id": "s2", "title": "AksharSTT Lite v4 model card", "publisher": "Byteknot Labs on Hugging Face", "url": "https://huggingface.co/byteknotlabs/AksharSTT-Lite-V4", "kind": "primary", "publishedOn": "2026", "accessedOn": "2026-12-29", "observation": "A 20.4 MB variant with mean WER 21.71 over six sets, optional word timings and probabilities, numbers written as words. Phone speed and memory not yet measured.", "establishes": "A second open model exists and exposes per-word confidence a read-back rule could use.", "doesNotEstablish": "On-phone performance or amount accuracy.", "confidence": "medium", "anchors": ["20.4 MB", "21.71"], "problemEvidence": false },
+    { "id": "s3", "title": "SCRIBE: Diagnostic Evaluation and Rich Transcription Models for Indic ASR", "publisher": "arXiv (Interspeech 2026)", "url": "https://arxiv.org/pdf/2605.20712", "kind": "academic", "publishedOn": "2026-06-29", "accessedOn": "2026-12-29", "observation": "Splits errors into word, number, punctuation and domain-term rates for Hindi, Kannada and Malayalam, including a legal set with amounts and dates. Number error rates correlated strongly with expert ratings where WER often did not.", "establishes": "Number errors need their own measure in Indian languages.", "doesNotEstablish": "Anything about small offline models or shop speech.", "confidence": "high", "anchors": ["ERnum", "IN22-Legal", "0.92"], "problemEvidence": true },
+    { "id": "s4", "title": "LAHAJA: A Robust Multi-accent Benchmark for Evaluating Hindi ASR Systems", "publisher": "arXiv (AI4Bharat)", "url": "https://arxiv.org/pdf/2408.11440", "kind": "academic", "publishedOn": "2024-08-21", "accessedOn": "2026-12-29", "observation": "12.5 hours from 132 speakers. A cloud model scored 63.2% WER on the numbers, dates and names task and 40.8% on digital-payment requests, far worse than on read sentences.", "establishes": "Numbers and payment talk are where Hindi speech recognition breaks.", "doesNotEstablish": "Current 2026 model performance on the same task.", "confidence": "high", "anchors": ["Task of five", "63.2", "40.8", "132 speakers"], "problemEvidence": true },
+    { "id": "s5", "title": "HCNR: Hindi and Tamil connected number recognition dataset", "publisher": "DravidianLangTech 2023, ACL Anthology", "url": "https://aclanthology.org/2023.dravidianlangtech-1.15.pdf", "kind": "academic", "publishedOn": "2023", "accessedOn": "2026-12-29", "observation": "A dataset of spoken number strings with noise, dual talk and repetitions. Errors concentrated in noisy, overlapping and repeated-number samples.", "establishes": "Spoken numbers fail in predictable, testable conditions.", "doesNotEstablish": "That the dataset is downloadable, or results for 2026 models.", "confidence": "medium", "anchors": ["Repeated Numbers", "LT-Kaldi", "Dual Talk"], "problemEvidence": true },
+    { "id": "s6", "title": "Benchmarking Automatic Speech Recognition for Indian Languages in Agricultural Contexts", "publisher": "arXiv", "url": "https://arxiv.org/pdf/2602.03868", "kind": "academic", "publishedOn": "2026-02", "accessedOn": "2026-12-29", "observation": "10,934 real farmer and extension-worker phone recordings in Hindi, Telugu and Odia; background talk is the dominant audio problem; proposes a weighted WER for domain terms including numerals.", "establishes": "Real Indian voice input is noisy and domain words matter more than WER shows.", "doesNotEstablish": "Shop or payment speech specifically.", "confidence": "high", "anchors": ["AWWER", "10,934", "Background talk"], "problemEvidence": true },
+    { "id": "s7", "title": "SunoMunshi reviews and pricing", "publisher": "SoftwareSuggest", "url": "https://www.softwaresuggest.com/sunomunshi", "kind": "vendor", "publishedOn": null, "accessedOn": "2026-12-29", "observation": "A credit ledger where one spoken or typed sentence in Hindi, Punjabi or English becomes an entry, priced from Rs 400 per user per month.", "establishes": "Someone sells voice ledger entry to Indian shops.", "doesNotEstablish": "How many shops pay, or its accuracy on amounts.", "confidence": "medium", "anchors": ["Ramesh ko das hazaar ka maal diya", "Punjabi"], "problemEvidence": false },
+    { "id": "s8", "title": "scribe-eval repository", "publisher": "GitHub (adalat-ai-tech)", "url": "https://github.com/adalat-ai-tech/scribe-eval", "kind": "primary", "publishedOn": "2026", "accessedOn": "2026-12-29", "observation": "Apache-2.0 Python package with a batch command that reports a separate number error rate per dataset.", "establishes": "The number-error measurement is installable today.", "doesNotEstablish": "That its default settings suit spoken rupee amounts.", "confidence": "high", "anchors": ["scribe-batch", "ER_NUM"], "problemEvidence": false }
+  ]
+}

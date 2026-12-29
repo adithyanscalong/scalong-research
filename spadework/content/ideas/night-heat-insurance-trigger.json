@@ -1,0 +1,233 @@
+{
+  "slug": "night-heat-insurance-trigger",
+  "title": "A heat-payout trigger based on how hot homes stay at night, not only how hot the day gets",
+  "oneLine": "Heat insurance for low-paid women in India mostly pays when the outdoor afternoon temperature crosses a line. Many of their homes stay very warm all night on days that never cross it. Test better triggers against real indoor readings, in the open.",
+  "field": "Energy and climate",
+  "horizon": "soon",
+  "horizonReason": "The comparison can be built now from public data [s1]. Using it for real money cannot be rushed: it needs new indoor readings from the 2027 hot season, an insurer's agreement and a policy cycle. That makes 2028 a realistic first use, which is our estimate.",
+  "kind": "project",
+  "whatChanged": "Heat insurance has moved from pilot to scale. One product run with the women's union SEWA covered 225,000 workers in 34 districts, yet the ILO case study reports a loss ratio of about 2.27%, meaning little of the premium came back as payouts [s2]. That study says daily maximum temperature alone may miss real heat stress, and names night-time temperature as a better signal to add [s2]. In May 2026 a study of 50 Chennai homes found indoor temperature peaking around 8 to 9 pm and still near 34°C before dawn [s4].",
+  "crowded": "The crowded version is a heat-alert app, or a city heat map from satellite pictures of roofs. SEEDS and Microsoft already produced building-level heat risk scores for about 125,000 people in Delhi and Nagpur [s7]. New weather models are another busy field, and a better afternoon forecast does not fix a trigger that measures the wrong thing.",
+  "angle": "Use indoor readings to grade insurance triggers. A public dataset holds 10-minute indoor temperatures from low-income homes at five South Asian sites, with weather stations and roof types [s1]. We ran a first check on its Delhi files for April to July 2016. On 39 nights the middle home averaged 32°C or more between midnight and 6 am; before 36 of those nights, the day's outdoor peak had stayed below 43°C. The gap is smaller elsewhere: in the Yavatmal files it was 37 of 71 such nights. A 2026 study describes a SEWA product that needs 43°C on two days running [s5]. The useful output is a table: for each possible trigger, how many bad nights it catches and what it would have cost.",
+  "hardPart": "Homes differ more than days do. In the same Delhi check, the warmest and coolest homes were on average 9°C apart on the same night, so no single number fits a district. A trigger must also use data nobody can tamper with, be explainable in one sentence, and not pay so often that the premium becomes too high. Hot nights also have to be tied to lost income or health, which this dataset does not record.",
+  "firstBuild": {
+    "what": "Write an open notebook that loads the indoor, weather-station and housing files [s1] and scores at least five triggers: the 43°C two-day rule [s5], a warm-night rule, a temperature-plus-humidity rule, a several-day average, and a simple indoor estimate using roof type. For each one, count hot indoor nights caught, missed and falsely flagged. Then replay each trigger on past weather from Open-Meteo, whose archive reaches back to 1940 [s6], to see how often it would have paid. Test on a site that was not used to set the numbers.",
+    "effort": "Estimate: two to three weeks for one experienced developer. A later field step with 20 small temperature loggers would take one hot season and a local partner.",
+    "needs": [
+      "Python or similar, and basic statistics",
+      "The South Asia indoor heat files on Figshare, linked from the paper [s1]",
+      "The Open-Meteo history service [s6]; check its terms before any commercial use",
+      "No hardware for the first step",
+      "For the next step: loggers, written consent and a community group"
+    ],
+    "doneWhen": "Anyone can rerun one command and get a table of caught, missed and false nights for five triggers at two or more sites, plus the number of payout days per year since 1990 for each. The result counts even if the plain warm-night rule wins."
+  },
+  "whoCares": "Women who work from home or outdoors by day and sleep under metal or concrete roofs with only a fan. In the Chennai study every low-income home had only a ceiling fan, while every high-income home had air conditioning [s4]. Community groups that buy cover on their behalf, insurers, and city heat officers would use the table.",
+  "whoPays": "The women should not pay for this. In the 225,000-member product each member paid Rs 300 of a Rs 705 premium and grants covered the rest [s2]. The likely payers are the grant makers, insurers and reinsurers behind such products, or a public health body. We found no one buying trigger design from outside, so begin it as open research.",
+  "alreadyThere": [
+    {
+      "name": "SEWA's heat products",
+      "note": "Tested several designs since 2023; the first did not pay out in a hot year because thresholds were too high [s2]. SEWA wanted night-time heat included. We did not find a published test against indoor readings."
+    },
+    {
+      "name": "Mahila Housing Trust heat cover",
+      "note": "In 2026 it covered nearly 8,500 women in Delhi and Faridabad, paying Rs 100 to Rs 500 at three outdoor levels from 45.27°C to 47°C [s3]."
+    },
+    {
+      "name": "Sunny Lives (SEEDS, Microsoft, Gramener)",
+      "note": "Scores buildings by roof type and surroundings to target warnings [s7]. It answers which house is risky, not when money should be paid."
+    },
+    {
+      "name": "Temp-AI-Estimator extension",
+      "note": "A 2025 paper predicts indoor temperature in African schools and homes, with an average error of 0.65°C for Gambian homes [s8]. A method to borrow; it was not tested in South Asia."
+    }
+  ],
+  "kills": [
+    "A plain outdoor night-temperature rule does nearly as well as any indoor estimate. This is quite likely: in our check, outdoor and indoor night temperatures moved closely together (correlation 0.88 in Delhi, 0.94 in Yavatmal). Then the lasting result is the evidence, not a model.",
+    "Night triggers fire so often that cover becomes unaffordable.",
+    "Hot nights turn out not to predict lost work or illness in the trials now under way.",
+    "Funders move from insurance to cooler roofs or direct cash, which may help more."
+  ],
+  "watch": [
+    "Results from the SEWA trial of about 1,000 members, whose registry entry we read [s5].",
+    "Whether any 2027 product adds a night or humidity trigger.",
+    "New indoor datasets, including whether the Chennai readings are published [s4].",
+    "Payout figures for the 2026 season."
+  ],
+  "skills": [
+    "Data cleaning",
+    "Statistics and fair testing",
+    "Weather data",
+    "Working with community groups",
+    "Plain writing"
+  ],
+  "difficulty": "weeks",
+  "confidence": {
+    "level": "medium",
+    "reason": "The mismatch is stated by the programme's own case study [s2] and shows up in real indoor readings [s1]. Our check used one Delhi summer and one weather station, the readings are ten years old, and nothing yet ties the better trigger to lost income."
+  },
+  "notChecked": [
+    "Our own check is a quick calculation, not a reviewed study. It compared the previous day's station peak with the average from midnight to 6 am, for nights with at least five working loggers.",
+    "Which of the Delhi homes had coolers or air conditioning during those nights.",
+    "The licence shown on the Figshare record: the paper is CC BY 4.0, but the record we queried listed no licence. Ask the authors before republishing files.",
+    "The full Chennai report; we read a news account.",
+    "Private trigger designs held by reinsurers.",
+    "Medical thresholds. This idea makes no health claim about any temperature."
+  ],
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-06-30",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Indoor heat measurement data from low-income households in rural and urban South Asia",
+      "publisher": "Scientific Data (via PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9184534/",
+      "kind": "academic",
+      "publishedOn": "2022",
+      "accessedOn": "2026-12-29",
+      "observation": "Describes 206 indoor loggers recording every 10 minutes at five sites in India, Bangladesh and Pakistan, with five weather stations and housing details. 169 loggers gave long enough records. Files are on Figshare.",
+      "establishes": "That open indoor readings with roof types exist for the kind of homes insured.",
+      "doesNotEstablish": "Lost income or illness, or conditions after 2018.",
+      "confidence": "high",
+      "anchors": [
+        "206 indoor temperature data loggers",
+        "figshare.12546368",
+        "169 remained in operation"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "SEWA's journey towards climate resilience: ILO case study",
+      "publisher": "International Labour Organization, Global Coalition for Social Justice",
+      "url": "https://social-justice-coalition.ilo.org/sites/default/files/2026-06/SEWAs%20journey%20towards%20climate%20resilience%20final%20-%20ILO%20Case%20Study%20.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-06",
+      "accessedOn": "2026-12-29",
+      "observation": "Sets out each product since 2023. The first never paid although the year was hot. The 2025 heat and cyclone product covered 225,000 women and paid out about 2.27% of premium. It calls for triggers that include humidity and night temperature.",
+      "establishes": "Scale, price, payouts and the programme's own view of what the trigger misses.",
+      "doesNotEstablish": "That a night trigger would work better or cost less.",
+      "confidence": "high",
+      "anchors": [
+        "225,000",
+        "2.27 per cent",
+        "nighttime temperatures",
+        "₹705"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s3",
+      "title": "Can parametric insurance really put a price on extreme heat?",
+      "publisher": "Down To Earth",
+      "url": "https://www.downtoearth.org.in/amp/story/climate-change/can-parametric-insurance-really-put-a-price-on-extreme-heat-and-protect-indias-informal-workers-from-its-growing-economic-toll",
+      "kind": "press",
+      "publishedOn": "2026-05-22",
+      "accessedOn": "2026-12-29",
+      "observation": "Reports a 2026 scheme for nearly 8,500 women in Delhi and Faridabad with payouts at 45.27°C, 46.53°C and 47°C. Experts say temperature-only triggers miss humidity, work type and health.",
+      "establishes": "Current trigger levels and payout sizes for a second organisation.",
+      "doesNotEstablish": "How often those triggers fired in 2026.",
+      "confidence": "medium",
+      "anchors": [
+        "45.27",
+        "8,500",
+        "46.53"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s4",
+      "title": "New study sheds light on indoor, nighttime heat retention in Indian homes",
+      "publisher": "Down To Earth",
+      "url": "https://www.downtoearth.org.in/climate-change/new-study-sheds-light-on-indoor-nighttime-heat-retention-in-indian-homes",
+      "kind": "press",
+      "publishedOn": "2026-05-13",
+      "accessedOn": "2026-12-29",
+      "observation": "A Climate Trends study logged 50 Chennai homes from October 2025 to April 2026. Heat peaked at 8 to 9 pm near 34.7°C and stayed around 33.8 to 34°C in the early morning. Low-income homes had only fans.",
+      "establishes": "Recent evidence that concrete homes hold heat through the night.",
+      "doesNotEstablish": "The same pattern in dry cities or under metal roofs.",
+      "confidence": "medium",
+      "anchors": [
+        "34.7°C",
+        "33.8°C",
+        "50 low-and middle-income homes"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "Insuring Against Extreme Heat: Experiential Learning and the Demand for Heat Insurance (trial 17810)",
+      "publisher": "AEA RCT Registry",
+      "url": "https://www.socialscienceregistry.org/trials/17810",
+      "kind": "academic",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "Registers a study with about 1,000 SEWA members in Anand, Gujarat. The product pays Rs 300 when the district reaches 43°C on two days running. The authors' weather check found triggers in only one year from 2020 to 2025.",
+      "establishes": "The exact rule a current product uses and how rarely it fires in one district.",
+      "doesNotEstablish": "The trial's results.",
+      "confidence": "high",
+      "anchors": [
+        "43°C",
+        "1,000 SEWA members",
+        "2,100 rupees"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "Historical Weather API",
+      "publisher": "Open-Meteo",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Offers hourly past weather for any place, from ERA5 since 1940 and finer models for later years.",
+      "establishes": "A practical way to replay triggers over decades.",
+      "doesNotEstablish": "Accuracy inside a dense settlement; grid squares are several kilometres wide or more.",
+      "confidence": "high",
+      "anchors": [
+        "ERA5-Land",
+        "1940"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s7",
+      "title": "AI is helping vulnerable communities in India better understand heat wave dangers",
+      "publisher": "Microsoft Source Asia",
+      "url": "https://news.microsoft.com/source/asia/features/ai-is-helping-vulnerable-communities-in-india-better-understand-heat-wave-dangers/",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Describes the Sunny Lives model, which scores buildings using roof type, density and vegetation and has covered about 125,000 people in Delhi and Nagpur.",
+      "establishes": "That building-level heat scoring exists and is backed by a large firm.",
+      "doesNotEstablish": "Its accuracy, or that it is still running.",
+      "confidence": "medium",
+      "anchors": [
+        "Sunny Lives",
+        "125,000",
+        "Gramener"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s8",
+      "title": "Generalizable AI Model for Indoor Temperature Forecasting Across Sub-Saharan Africa",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2508.20260",
+      "kind": "academic",
+      "publishedOn": "2025-08-27",
+      "accessedOn": "2026-12-29",
+      "observation": "A light model predicts indoor temperature from few inputs. It reports average errors of 1.45°C for Nigerian schools and 0.65°C for Gambian homes.",
+      "establishes": "That simple indoor estimates can carry over between countries.",
+      "doesNotEstablish": "Performance in Indian homes; it is a preprint.",
+      "confidence": "medium",
+      "anchors": [
+        "0.65",
+        "1.45",
+        "Gambian homes"
+      ],
+      "problemEvidence": false
+    }
+  ]
+}

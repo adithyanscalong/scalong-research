@@ -1,0 +1,981 @@
+{
+  "slug": "india-construction-worker-benefits",
+  "title": "Unanswered objections that stop Indian construction workers' welfare claims",
+  "oneLine": "The obvious fix is another registration app. State audits point later: applications stall when an official raises an objection and nobody helps the worker answer it. Workers should pay nothing, and no proven buyer has been found.",
+  "sectors": [
+    "Construction labour",
+    "Social protection",
+    "Public service delivery"
+  ],
+  "regions": [
+    "India"
+  ],
+  "status": "corroborated",
+  "statusReason": "Audits of eight boards, press reports and field accounts agree on the failure. The specific remedy is our inference: no audit measured how many claims a prompt reply would have saved, and no one was found paying for that task.",
+  "confidence": {
+    "level": "low",
+    "reason": "High confidence that applications stall and are refused in very large numbers [s1][s2][s4]. Low confidence in a business: forged papers sit in the same queue [s2], the state may switch the queue off entirely [s13], and the nearest paid contract buys walk-in centres, not resolved claims [s21]."
+  },
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-04-30",
+  "reviewTrigger": "Award of the Bihar help-centre contract, Haryana reopening its worker portal, or a state notifying its own building-worker registration rules under the Social Security Code.",
+  "problem": {
+    "summary": "Builders pay a cess of about 1% of construction cost into state welfare boards. The boards should turn it into maternity, death, accident, pension and school benefits. A worker must prove 90 days of building work in the past year, renew, and then prove it again when claiming [s27]. A parliamentary committee found about 58% of the money collected had been used [s11].",
+    "visibleSymptom": "Rajasthan rejected 41% of scheme applications over five years and left 30% open [s4]. Maharashtra rejected 2,31,864 of 5,94,313 claims [s2]. Telangana had 45,047 of 1,38,908 claims pending [s5].",
+    "rootCause": "Nobody owns the step after an official says a paper is wrong. In Haryana 89,804 of 94,642 open registrations had an objection against them [s1]. Maharashtra's system closed claims within seven days if the worker did not reply [s2]. Telangana's board said its counters do not check that an application is complete [s5]. Beneath this lies a proof problem: many employers keep no record that could settle the objection [s9]."
+  },
+  "workflow": {
+    "performs": "The worker, or a union office, service-centre operator, charity or paid agent acting for them. In Delhi's audit survey 53% said they went to union offices [s7].",
+    "feels": "The worker's household, often a widow or a new mother. Going back to an office can cost a day's pay, about Rs 400 at some Delhi hiring points [s28].",
+    "buys": "Today: corporate social responsibility budgets and philanthropy [s24][s26], some boards [s21], and workers themselves through small fees or illegal payments [s22][s29]. The worker is the wrong payer.",
+    "steps": [
+      {
+        "step": "Prove 90 days of building work in twelve months",
+        "actor": "Employer, contractor, union, local official or the worker, depending on the state [s27]",
+        "tool": "Signed certificate or self-declaration",
+        "breaks": "Daily-hire workers have many employers and no signer [s27]. Karnataka's employers kept no registers, so officers could not check what they were given [s9]."
+      },
+      {
+        "step": "Register with the state board",
+        "actor": "Worker, usually through a service counter or union",
+        "tool": "State portal, Aadhaar, bank details, photographs",
+        "breaks": "Tamil Nadu's village officers accounted for 61,625 of 1,35,728 refusals; another 19,995 had no recorded reason [s6]."
+      },
+      {
+        "step": "Answer any objection",
+        "actor": "Worker, who may not know it exists",
+        "tool": "Portal message or office visit",
+        "breaks": "The main leak we found. Haryana had 89,804 registrations sitting at this point [s1]. How each worker was told is not recorded in the audits."
+      },
+      {
+        "step": "Renew and keep paying the subscription",
+        "actor": "Worker",
+        "tool": "Portal or service centre",
+        "breaks": "Delhi renewed 7.3% against 74% nationally [s7]. In Karnataka 20 of 57 pension refusals examined turned on gaps of one to ten months [s9]."
+      },
+      {
+        "step": "Claim after a birth, death, marriage or injury",
+        "actor": "Worker or family",
+        "tool": "A fresh set of papers",
+        "breaks": "Rajasthan refused some claims for papers already in its own file [s4]."
+      },
+      {
+        "step": "Verify, approve and pay",
+        "actor": "Labour officer, then the board",
+        "tool": "Portal and direct bank transfer",
+        "breaks": "Only 2,740 of 73,873 analysed Telangana payments met the 14-day limit [s5]. Kerala left applications waiting for lack of money [s10]."
+      },
+      {
+        "step": "Move to another state",
+        "actor": "Since May 2026 the employer or contractor must update the record [s16]",
+        "tool": "Destination state's portal",
+        "breaks": "Tamil Nadu had no inter-State migrant registered in March 2023 [s6], and Kerala excluded them [s10]. No evidence of the new duty working was found."
+      }
+    ],
+    "cost": "For the family, the benefit itself. Telangana's paid natural-death claims averaged about Rs 1.24 lakh and maternity claims about Rs 30,000 (our division of the audit's totals) [s5]. A lost pension in Karnataka was Rs 3,000 a month for life [s9].",
+    "failureConsequence": "Money stays in deposits. Delhi's board held Rs 5,040 crore in March 2025 and earned over four times as much interest that year as it spent on schemes (our arithmetic) [s8].",
+    "whyAlternativesInadequate": "Camps and apps count registrations. Service centres are paid per transaction, not for a claim paid. Charities do follow cases, but no published figures were found for objections answered or refusals reversed. Agents may promise results and have been accused of using false papers and taking bribes [s29]."
+  },
+  "inflection": {
+    "changes": [
+      {
+        "when": "2020 to 2026",
+        "change": "Digital filing spread but did not fix proof. Maharashtra's new smart card dropped the field for days worked [s3]."
+      },
+      {
+        "when": "2025 to 2026",
+        "change": "Haryana checked 21.8 lakh work slips and called 19.1 lakh false [s13]. A year earlier it admitted that nearly 50,000 workers had been struck off without a valid reason [s14]."
+      },
+      {
+        "when": "21 November 2025",
+        "change": "The Social Security Code replaced the 1996 Act. The new definition leaves out jobs with fewer than ten workers and own-home work up to Rs 50 lakh [s17]. The old Act's hearing before refusal and 30-day appeal [s18] are not repeated in the section on registration."
+      },
+      {
+        "when": "8 May 2026",
+        "change": "Central rules made the employer or contractor responsible for registering eligible workers on the muster roll within 30 days and for updating movers [s16]."
+      }
+    ],
+    "buildableNow": "Yes. The work is case tracking, phone calls in the worker's language, and collecting a missing paper. The tools are ordinary, and Indus Action has published a free platform design with notices and rejection tracking [s31]. Lawful access to board portals, not code, is the constraint."
+  },
+  "competitors": [
+    {
+      "name": "Government service centres (Assam example)",
+      "url": "https://sewasetu.assam.gov.in/site/service-apply/subscription-fees-payment-bocw",
+      "product": "Counter that files, renews and prints",
+      "targetCustomer": "Any worker",
+      "pricing": "Rs 30 centre charge, Rs 10 convenience fee, Rs 10 per printed page and Rs 5 per scan, on top of Rs 20 monthly subscription [s22]",
+      "distribution": "Local kiosks",
+      "limitations": "Paid when a form is filed. Telangana's board said its operators do not check completeness [s5].",
+      "gap": "No one is responsible for the outcome."
+    },
+    {
+      "name": "Haqdarshak",
+      "url": "https://haqdarshak.com/",
+      "product": "App and trained field agents who find schemes and apply",
+      "targetCustomer": "Companies, foundations and governments, serving poor citizens",
+      "pricing": "Eligibility check free; citizen may pay a small fee, or a sponsor pays [s23]. Amount not published on the pages opened",
+      "distribution": "Sponsored projects and local, mostly women, agents",
+      "limitations": "Reports Rs 40.1 crore revenue and a small loss [s25]. It says it wants more income directly from citizens [s24].",
+      "gap": "No published count of objections resolved or benefits actually paid to construction workers was found."
+    },
+    {
+      "name": "Jan Sahas, Migrants Resilience Collaborative",
+      "url": "https://audaciousproject.org/grantees/jan-sahas",
+      "product": "Registration, benefit help and worker protection",
+      "targetCustomer": "Migrant households",
+      "pricing": "Not published; funded by philanthropy",
+      "distribution": "Community workers in 13 states [s26]",
+      "limitations": "Headline results are self-reported and cover many schemes [s26].",
+      "gap": "Building-board claims, refusals and cost per paid claim are not separated."
+    },
+    {
+      "name": "Bihar Shramik Sewa Kendra",
+      "url": "https://betastate.bihar.gov.in/file_2/FileUpload/2026/Aug/06-Aug-2026/35/DyPage/e8e2e4c1-bd10-4c7a-bf6e-356ef6ec5118.PDF",
+      "product": "Board-funded help centres for migrants in 12 cities",
+      "targetCustomer": "Bihari migrants, not only building workers",
+      "pricing": "Contract price not known. Pay ceilings add up to about Rs 3.75 lakh a month per centre before rent and equipment (our arithmetic) [s21]",
+      "distribution": "Walk-in offices near transport hubs, and a helpline",
+      "limitations": "The tender's payment evidence is registrations and attendance, not money received [s21].",
+      "gap": "A paid outcome measure, and closing objections by phone."
+    },
+    {
+      "name": "Unions and worker collectives",
+      "url": "https://aicctu.org/index.php/workers-resistance/v1/workers-resistance-november-2021/implication-labour-codes-construction-workers",
+      "product": "Certificates, filing, protest and representation",
+      "targetCustomer": "Members",
+      "pricing": "Not published on the pages opened",
+      "distribution": "Local offices, already used by many workers [s7]",
+      "limitations": "Some have issued false certificates: Kerala refused 532 applications on that ground in 2023 [s10].",
+      "gap": "Shared case tracking and an auditable proof trail. Best treated as the channel, not a rival."
+    },
+    {
+      "name": "Compliance firms such as Corpseed",
+      "url": "https://www.corpseed.com/service/bocw-registration",
+      "product": "Registers the contractor's establishment",
+      "targetCustomer": "Contractors",
+      "pricing": "Not published [s32]",
+      "distribution": "Web leads and sales calls",
+      "limitations": "Serves the employer's filing, not the worker's claim.",
+      "gap": "Continuing registration of workers under rule 45."
+    }
+  ],
+  "failures": [
+    {
+      "name": "The work-record identity card in the 1996 Act",
+      "attempted": "Section 13 required a card in which employers entered and signed each worker's days [s18].",
+      "outcome": "Maharashtra's smart card has no place for it [s3]. Karnataka's cards and registers lacked employment details [s9].",
+      "why": "Officers had no working way to make employers fill it in. That is our reading of the audits.",
+      "lesson": "The digital passbook proposed in 2025 [s12] is the same idea on a phone. Without a reason for the employer to confirm a day, it is likely to fail the same way."
+    },
+    {
+      "name": "Haryana's local-official sign-off",
+      "attempted": "Where a registered employer's certificate was missing, other officials could sign [s1].",
+      "outcome": "One village secretary approved 84,741 receipts in three months [s15]. A later check judged most slips false [s13].",
+      "why": "The signer had power, no site record and little chance of audit (our inference).",
+      "lesson": "More people allowed to certify does not create proof. It creates a market for signatures, and the clean-up then blocks genuine workers [s14]."
+    },
+    {
+      "name": "Clean-up by mass rejection",
+      "attempted": "Karnataka cracked down on false cards [s30].",
+      "outcome": "Scholarship applications fell from 11.13 lakh to 1.6 lakh [s30].",
+      "why": "Some applicants were false. The union side says genuine members were lost too [s30].",
+      "lesson": "A falling count is not proof of accuracy. A clean-up needs a fast route back for the wrongly refused."
+    }
+  ],
+  "orders": {
+    "first": [
+      "Benefits are refused or left open in large numbers in several states [s2][s4][s5]."
+    ],
+    "second": [
+      "Families turn to agents who offer to fix papers, and some use false ones [s29].",
+      "False papers make boards tighten checks, which raises more objections for genuine workers [s13][s30]."
+    ],
+    "third": [
+      "A builder's duty to pay cess does not depend on workers being registered [s20], so the industry has little reason to complain when benefits do not arrive (inference).",
+      "A 5% cap ties administrative money to total spending [s17]. A board that pays few claims may therefore have little lawful room to staff claims work (inference)."
+    ]
+  },
+  "transfer": {
+    "from": "Claims-denial work in health billing, where value lies in answering a refusal before its deadline",
+    "insight": "Sort refusals by reason, deadline and amount, and fix the few that a missing paper can cure. The payer must differ: a share of the benefit is normal in commercial claims work and should be ruled out here."
+  },
+  "insight": {
+    "obvious": "Workers are unregistered while about Rs 50,000 crore looks unspent (our subtraction from the committee's totals) [s11]. Build a multilingual registration app.",
+    "deeper": "Registration is not the finish line. In Haryana about 95% of the open registrations had already met an objection (our arithmetic) [s1], and Maharashtra's system closed claims after seven days of silence [s2]. The scarce service is a prompt, honest answer to a specific query.",
+    "overlooked": "The Code may shrink who counts. Small sites and own-home jobs up to Rs 50 lakh are now outside the definition of building work itself [s17]; the old Rs 10 lakh limit sat only in the definition of an establishment [s18]. A mason who works on small houses could find those days challenged. A union centre raised the same worry [s19]. We found no case or official guidance.",
+    "timing": "The employer's 30-day duty since May 2026 [s16] is the first clear reason for a contractor to spend money on worker records. It reaches people on a muster roll. It does little for a worker hired by the day at a street corner.",
+    "contrarian": "Fraud control and access are the same job. In Kolhapur district, asking 14 contractors showed they had signed for 251 people, not 7,389 [s3]. The same question, asked early, would clear a genuine worker and stop a forged one. Also, unspent cess is not universal: Kerala's board ran short of money [s10].",
+    "strategic": "Do not build a portal; boards have them and a free design exists [s31]. Test a small objection desk run with a union or charity, limited to death and maternity claims, publishing money received and refusals upheld. If a board will not share objection data, stop."
+  },
+  "commercial": {
+    "whoPays": "Not the worker, and never a share of the benefit. Someone hired at Rs 400 a day [s28] should not fund a public body's paperwork, and paid fixers are already a source of harm [s29]. First money should be philanthropic or corporate social responsibility funds, as for existing providers [s24][s26]. The lasting payer should be the board. Large contractors could pay separately for the registration duty in rule 45 [s16].",
+    "why": "A board could defend each decision to auditors and pay valid claims sooner. A contractor could show it met the 30-day duty. Neither motive has been tested with a buyer.",
+    "how": "Hypothesis only. At Bihar's pay ceilings, two counsellors and one records manager cost Rs 1.35 lakh a month [s21]. If they closed 500 objections a month, an assumed figure, staff cost would be Rs 270 each before overheads. Charge the board or donor per case closed, whether the answer helps or hurts the claim, so that nobody gains from a false paper.",
+    "firstCustomers": "A foundation already funding migrant support, with one willing district labour office. A new firm could not bid directly for a contract like Bihar's: it asks for five years of operation, two similar projects and Rs 10 crore average turnover [s21]. It would have to work under an established organisation."
+  },
+  "validation": {
+    "exists": {
+      "answer": "Yes. Eight boards' audits describe refusals, delays, missing workers or weak proof, in different forms [s1][s2][s4][s5][s6][s7][s9][s10].",
+      "confidence": "high"
+    },
+    "frequency": {
+      "answer": "At every registration, renewal and claim. Volumes run to lakhs in the larger states [s2][s4]. The share caused by an unanswered query is known only for Haryana's open registrations [s1].",
+      "confidence": "medium"
+    },
+    "pain": {
+      "answer": "Severe when it follows a death or birth: roughly Rs 1.24 lakh and Rs 30,000 on average in Telangana (our arithmetic) [s5].",
+      "confidence": "high"
+    },
+    "who": {
+      "answer": "Daily-hire workers, migrants, and widows or mothers claiming. Workers on a large contractor's muster roll are better placed under the new rule [s16].",
+      "confidence": "high"
+    },
+    "buyer": {
+      "answer": "The board has the duty and the money, but no board was found buying this result. Bihar's tender is the closest sign [s21].",
+      "confidence": "low"
+    },
+    "alternatives": {
+      "answer": "Service centres, unions, Haqdarshak, Jan Sahas, board help centres and informal agents [s22][s23][s26][s29].",
+      "confidence": "high"
+    },
+    "insufficiency": {
+      "answer": "They mostly report registrations or estimated benefits. We found no published reversal rate, though such casework may happen unreported.",
+      "confidence": "low"
+    },
+    "barriers": {
+      "answer": "Portal access, data consent, tender rules, trust and local-language staff. The software is no barrier.",
+      "confidence": "medium"
+    },
+    "buildable": {
+      "answer": "Yes for tracking, reminders and document checks. Proof of 90 days for someone with many informal employers remains unsolved.",
+      "confidence": "medium"
+    },
+    "reach": {
+      "answer": "Workers can be reached through unions and hiring points, not adverts. Delhi's survey found more people using union offices than labour offices [s7].",
+      "confidence": "medium"
+    },
+    "size": {
+      "answer": "About 5.73 crore registered workers are cited [s12], but registers contain false and lapsed entries. The number of curable refusals is unknown, so no market value is given.",
+      "confidence": "low"
+    },
+    "failure": {
+      "answer": "Boards refuse data access, most refusals prove correct, or the helper becomes another paid fixer.",
+      "confidence": "high"
+    }
+  },
+  "risks": [
+    {
+      "risk": "Helping false claims through. More than half of one Maharashtra sample of education claims carried repeated certificate numbers [s2].",
+      "severity": "high",
+      "mitigation": "Confirm days with the named employer, keep the evidence, report failures and pay staff nothing for approvals."
+    },
+    {
+      "risk": "Becoming the middleman. Agents have been accused of taking money and using false papers [s29].",
+      "severity": "high",
+      "mitigation": "Written no-fee promise in the worker's language, a complaint number run by someone else, and no handling of benefit money or passwords."
+    },
+    {
+      "risk": "A freeze. Haryana workers were waiting for their accounts to be reactivated in April 2026 [s13].",
+      "severity": "high",
+      "mitigation": "Do not depend on one state; agree in writing how data and hearings work before starting."
+    },
+    {
+      "risk": "Boards cannot or will not pay. Administrative costs are capped at 5% of spending [s17]; Delhi's were about 6.7% in 2024-25 on our arithmetic [s8].",
+      "severity": "high",
+      "mitigation": "Get a written view on whether outsourced claims help falls under the cap before proposing a contract."
+    },
+    {
+      "risk": "Exposure of Aadhaar, bank, health and family data.",
+      "severity": "high",
+      "mitigation": "Collect only the missing item, take recorded consent, and delete it after the decision."
+    }
+  ],
+  "killCriteria": [
+    "In 200 refused or stalled cases from one district, fewer than 20% can be cured by an honest reply or an existing document.",
+    "No board or labour office will share objection reasons and dates, even with the worker's consent.",
+    "After a sponsor-funded trial, no board, contractor or continuing donor will pay the full cost, so only charging workers would keep it alive.",
+    "Boards begin fetching records themselves and calling workers before refusal."
+  ],
+  "nextTests": [
+    "With a union in Haryana or Maharashtra, review 200 refused or stalled files. Record the objection, whether the worker knew, the days allowed, and whether an honest reply existed.",
+    "Ask 10 labour officers which objections they raise most and what evidence would settle each one.",
+    "Ask 10 contractors to show how they have met rule 45 since May 2026, and what they pay for it.",
+    "Ask two state boards in writing how they count days worked on small sites and own-home jobs up to Rs 50 lakh.",
+    "Run a free phone desk for 100 death and maternity cases for 90 days. Publish money received, refusals upheld and full cost per case."
+  ],
+  "purchasingEvidence": [],
+  "openQuestions": [
+    "Does Maharashtra's seven-day closure still operate? The audit describes it, and the government later told officers not to reject for trivial reasons [s2].",
+    "Does rule 45 bind private builders directly? Section 106 leaves the manner to central rules [s17], but states are the authority for most private sites. A labour lawyer should confirm.",
+    "How much is really unspent? The committee's totals imply about Rs 49,900 crore [s11], while a government institute's paper says about Rs 63,000 crore [s12]. Interest may explain part of the gap.",
+    "How many of Haryana's rejected slips belonged to real workers with a bad certificate?",
+    "Who pays for a migrant's benefit after a move? The government promises portability [s33] and the rule gives rights in the destination state [s16], but we found no transfer of funds between boards.",
+    "Was the Bihar contract awarded, and at what price?"
+  ],
+  "coverage": {
+    "investigated": [
+      "State audits for Haryana, Maharashtra, Rajasthan, Telangana, Tamil Nadu, Delhi, Karnataka and Kerala, some by relevant chapter",
+      "The 1996 Act, the 2020 Code and the 2026 central rules",
+      "Press reports on card crackdowns in Haryana, Maharashtra and Karnataka",
+      "Bihar board tender of 2026",
+      "Assam's published service charges",
+      "Papers and product design from Indus Action and the V.V. Giri institute",
+      "Funding and results pages for Haqdarshak and Jan Sahas",
+      "Supreme Court cess ruling through a legal news report"
+    ],
+    "unavailable": [
+      "Rajya Sabha reply of 25 July 2024 with state-wise cess figures (download failed), and any later reply",
+      "The parliamentary committee's report itself (only a truncated newspaper preview was read)",
+      "Haqdarshak's 2023 impact report and offerings page (server error, redirect or missing page), so its construction-worker results and fee are not given",
+      "ThePrint on Haryana (bot check, not bypassed) and Legality Simplified on the Haryana benefits hold (403)",
+      "The Wire on the Delhi registration freeze (page body did not load)",
+      "Indus Action's 2024 white paper and Chhattisgarh half-yearly report (404)",
+      "Tata Trusts page on its on-site worker help programme (404)",
+      "Jharkhand's audit was found but not read; Punjab, Uttar Pradesh, West Bengal and Gujarat were not studied",
+      "Aajeevika Bureau, SEWA and YUVA: no page with construction-claim results or charges was found, so they are not profiled",
+      "Price pages for Indian site-attendance apps (not found)",
+      "No worker, officer, contractor or union was interviewed; Hindi and other Indian-language sources were not searched"
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Performance audit chapter on building workers, Haryana (composite report to March 2022)",
+      "publisher": "Comptroller and Auditor General of India",
+      "url": "https://cag.gov.in/uploads/download_audit_report/2025/Chapter-4-Performance-Audit-on-Welfare-of-Building-and-Other-Construction-Workers-068b56e06573372.28850776.pdf",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Of 94,642 worker registrations still open in July 2023, 89,804 had an objection raised by the department. In one case sixteen applications filed by an employer sat for months and were then queried over their work slips. The same chapter found 577 of 1,267 sampled benefits had gone to ineligible people.",
+      "establishes": "Where Haryana registrations stalled, and that the same board was both blocking applicants and paying ineligible ones.",
+      "doesNotEstablish": "Whether the queried applicants were genuine, or whether they ever saw the query.",
+      "confidence": "high",
+      "anchors": [
+        "94,642",
+        "89,804",
+        "577 benefits"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s2",
+      "title": "Maharashtra building workers audit, Report 4, Chapter 6: finances and schemes",
+      "publisher": "Comptroller and Auditor General of India",
+      "url": "https://cag.gov.in/uploads/download_audit_report/2025/11-Chapter-6-0693e9ae0c87cf9.20896136.pdf",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Of 5,94,313 claims received up to March 2022, 2,31,864 were rejected. The system closed claims within seven days when the worker did not answer a query. The government said it later told officers not to reject on trivial grounds. In a sample of 50 education claims, 26 carried exam certificates with the same seat and serial number.",
+      "establishes": "Rejection volume, the automatic seven-day closure during the audit period, slow approvals, and forged papers in the same queue.",
+      "doesNotEstablish": "How many rejections were for unanswered queries, how many were correct, or whether the seven-day rule still runs.",
+      "confidence": "high",
+      "anchors": [
+        "5,94,313",
+        "2,31,864",
+        "within seven days",
+        "1,39,159"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s3",
+      "title": "Maharashtra building workers audit, Report 4, Chapter 3: registration",
+      "publisher": "Comptroller and Auditor General of India",
+      "url": "https://cag.gov.in/uploads/download_audit_report/2025/8-Chapter-3-0693e9ae0b537b6.57830736.pdf",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Fourteen Kolhapur-district contractors appeared as signers for 7,389 workers but told the labour office they had signed for 251. None was registered as an establishment. The board's smart card, used from July 2020, has no space for days worked.",
+      "establishes": "That a contractor's name can be used without the contractor's knowledge, that asking the contractor exposes it, and that the statutory work record was dropped.",
+      "doesNotEstablish": "That the affected workers were not construction workers. The audit calls the certificates doubtful.",
+      "confidence": "high",
+      "anchors": [
+        "6,178",
+        "133 workers",
+        "7,138",
+        "smart cards"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s4",
+      "title": "Rajasthan building workers performance audit",
+      "publisher": "Comptroller and Auditor General of India",
+      "url": "https://cag.gov.in/uploads/download_audit_report/2025/AR-BOCW-GoR-English-0699591721b9cc5.05195640.pdf",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Of 25.89 lakh scheme applications in 2017-22, 41% were rejected and 30% were still open. In a sample of 240 rejections, 107 were for missing papers, and in 16 of those the paper was already in the file or came later. Only 27 of 447 workers met on sites were registered.",
+      "establishes": "High rejection and pendency, examples of wrong rejection, and very low registration at actual sites.",
+      "doesNotEstablish": "A statewide wrong-rejection rate. The sample was not presented as one.",
+      "confidence": "high",
+      "anchors": [
+        "25.89 lakh",
+        "10.61 lakh",
+        "7.79 lakh",
+        "447 workers"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "Telangana building workers audit, Chapter 6: welfare schemes",
+      "publisher": "Comptroller and Auditor General of India",
+      "url": "https://cag.gov.in/uploads/download_audit_report/2024/7.-Chapter-VI-069ca26cb692c07.09473421.pdf",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The board received 1,38,908 claims in 2018-22 and 45,047 were pending at December 2022. Only 2,740 of 73,873 analysed payments met the 14-day limit. The board said counter operators do not check whether an application is complete. No reasons for rejection were given to the auditor.",
+      "establishes": "This is the board behind the often-quoted claims figure; it also shows the counter does not catch missing papers.",
+      "doesNotEstablish": "What share of pending claims lacked papers, or the position after 2022.",
+      "confidence": "high",
+      "anchors": [
+        "1,38,908",
+        "45,047",
+        "2,740",
+        "176.95"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "Tamil Nadu building workers audit, Chapter 4: registration of workers",
+      "publisher": "Comptroller and Auditor General of India",
+      "url": "https://cag.gov.in/uploads/download_audit_report/2024/9-Chapter-IV-066826f74727cd5.43764685.pdf",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Of 1,35,728 rejected registrations, 61,625 were turned down by the village administrative officer and 19,995 carried no reason. Officers used tests that are not in the rules, such as owning land. No inter-State migrant was registered with the board as of March 2023.",
+      "establishes": "That a local official can be the point of failure, and that migrants were absent from the register.",
+      "doesNotEstablish": "How many of the officer's refusals were wrong.",
+      "confidence": "high",
+      "anchors": [
+        "1,35,728",
+        "61,625",
+        "19,995",
+        "not a single inter-State migrant"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "Delhi building workers audit, Report 2 of 2025, Chapter 2: registration",
+      "publisher": "Comptroller and Auditor General of India",
+      "url": "https://cag.gov.in/uploads/download_audit_report/2025/06_Chapter-2-06890a34150e479.83131634.pdf",
+      "kind": "primary",
+      "publishedOn": "2025-08-04",
+      "accessedOn": "2026-12-29",
+      "observation": "Delhi renewed 7.3% of registrations against a national 74%. In a survey of 300 workers, 28% knew of the board and how to join, 53% said they went to union offices for help and none had been to an awareness camp.",
+      "establishes": "The renewal collapse in Delhi and whom workers actually turn to.",
+      "doesNotEstablish": "That the same holds in other states.",
+      "confidence": "high",
+      "anchors": [
+        "7.3 per cent",
+        "74 per cent",
+        "53 per cent",
+        "300 beneficiaries"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s8",
+      "title": "Delhi State Finances report 2024-25, Chapter III",
+      "publisher": "Comptroller and Auditor General of India",
+      "url": "https://cag.gov.in/uploads/download_audit_report/2025/7.-Chapter-III-06a7ae63ac76da0.59702255.pdf",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The Delhi board held Rs 5,040.26 crore at March 2025. In that year it collected Rs 421.92 crore of cess, earned Rs 363.49 crore of interest, spent about Rs 81 crore on schemes and Rs 5.83 crore on administration.",
+      "establishes": "The most recent audited balance found for one board, and that interest alone was several times scheme spending.",
+      "doesNotEstablish": "Why spending was low.",
+      "confidence": "high",
+      "anchors": [
+        "5,040.26",
+        "363.49",
+        "86.83",
+        "5.83"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s9",
+      "title": "Karnataka building workers audit, Report 2 of 2025",
+      "publisher": "Comptroller and Auditor General of India",
+      "url": "https://cag.gov.in/webroot/uploads/download_audit_report/2025/PA-on-Welfare-of-Building-and-Other-Construction-workers-in-Karnataka-English-068a5aa5c9a9f80.37316414.pdf",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Employers did not keep the registers officers need to check a certificate, so incomplete certificates were accepted. Tailors, clerks and weavers were registered. Of 57 pension refusals examined, 20 were for gaps of one to ten months in the subscription.",
+      "establishes": "Why the certificate fails as proof, and that short payment gaps cost some workers a lifetime pension.",
+      "doesNotEstablish": "The number of ineligible cardholders statewide.",
+      "confidence": "high",
+      "anchors": [
+        "42,50,122",
+        "399 applications",
+        "57 superannuation pension",
+        "Rule 20-A"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s10",
+      "title": "Kerala building workers audit, Report 7 of 2024",
+      "publisher": "Comptroller and Auditor General of India",
+      "url": "https://cag.gov.in/uploads/download_audit_report/2024/Welfare-Cess---English-067e2520aa8af98.51757823.pdf",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Kerala's board had benefit applications waiting because it was short of money. It did not register migrant workers. In 2023 it rejected 532 applications backed by union certificates after finding the applicants were not building workers.",
+      "establishes": "That unspent cess is not universal, and that unions have also issued false certificates.",
+      "doesNotEstablish": "That most union certificates are false.",
+      "confidence": "high",
+      "anchors": [
+        "532 applications",
+        "20.67 lakh",
+        "insufficient funds",
+        "1.69 crore"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s11",
+      "title": "Welfare funds for women workers poorly utilised: panel",
+      "publisher": "Hindustan Times, via Magzter",
+      "url": "https://www.magzter.com/en/stories/newspaper/Hindustan-Times-Delhi/WELFARE-FUNDS-FOR-WOMEN-WORKERS-POORLY-UTILISED-PANEL",
+      "kind": "press",
+      "publishedOn": "2025-12-18",
+      "accessedOn": "2026-12-29",
+      "observation": "A parliamentary committee reported Rs 68,166.72 crore used out of Rs 1,18,060.89 crore collected, about 58%. The free preview cuts off before the full reference date.",
+      "establishes": "The latest national collected-and-used pair found.",
+      "doesNotEstablish": "The exact cut-off date, spending by state, or whether interest is included.",
+      "confidence": "medium",
+      "anchors": [
+        "68,166.72",
+        "1,18,060.89",
+        "58%"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s12",
+      "title": "Policy paper on using the construction workers' cess",
+      "publisher": "V.V. Giri National Labour Institute and Indus Action",
+      "url": "https://indusaction.org/wp-content/uploads/2026/06/Final-Paper-VVGNLI-and-IA.docx.pdf",
+      "kind": "analysis",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A paper from a June 2025 workshop puts collections near Rs 1.13 lakh crore and unused money near Rs 63,000 crore. It estimates that under a third of cess due is collected, and proposes a digital work passbook in which employers confirm days by code.",
+      "establishes": "The scale quoted by a government institute, and that the passbook is already a public proposal.",
+      "doesNotEstablish": "That its totals reconcile. Spending plus the unused sum exceed collections.",
+      "confidence": "medium",
+      "anchors": [
+        "63,000 crore",
+        "5.73 crore",
+        "53,096.87",
+        "digital passbook"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s13",
+      "title": "Portal to be opened for workers whose work slips were found valid",
+      "publisher": "The Tribune",
+      "url": "https://www.tribuneindia.com/news/haryana/portal-to-be-opened-for-workers-whose-work-slips-found-valid-labour-minister-vij/",
+      "kind": "press",
+      "publishedOn": "2026-04-04",
+      "accessedOn": "2026-12-29",
+      "observation": "Haryana's labour minister said 21,78,523 work slips were examined and 19,07,578 were judged false. Reactivation of valid workers' accounts still awaited a committee, and rejected workers were to be heard afterwards.",
+      "establishes": "The size of the crackdown and that genuine workers were waiting for reactivation.",
+      "doesNotEstablish": "That each rejected slip belonged to a person who is not a building worker. This is a minister's account.",
+      "confidence": "medium",
+      "anchors": [
+        "21,78,523",
+        "19,07,578",
+        "2,70,945"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s14",
+      "title": "Vij directs action over cancelled worker registrations",
+      "publisher": "The Tribune",
+      "url": "https://www.tribuneindia.com/news/haryana/cancellation-of-workers-registration-vij-directs-action-against-officials",
+      "kind": "press",
+      "publishedOn": "2025-03-05",
+      "accessedOn": "2026-12-29",
+      "observation": "A review found nearly 50,000 Haryana workers had been struck off without a valid reason. The minister ordered the blocked names to be rechecked.",
+      "establishes": "That a clean-up removes genuine workers as well as false ones.",
+      "doesNotEstablish": "How many were later restored.",
+      "confidence": "medium",
+      "anchors": [
+        "50,000",
+        "2,000 construction workers"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s15",
+      "title": "Vij orders probe into work receipts",
+      "publisher": "The Tribune",
+      "url": "https://www.tribuneindia.com/news/haryana/sensing-scam-worth-crores-vij-orders-probe-into-work-receipts",
+      "kind": "press",
+      "publishedOn": "2025-07-06",
+      "accessedOn": "2026-12-29",
+      "observation": "One village secretary approved 84,741 work receipts in three months, including 2,646 in a day. Nearly 12 lakh receipts were approved across the state between August 2023 and March 2025.",
+      "establishes": "How an unpaid, unaudited signing power turns into mass approval.",
+      "doesNotEstablish": "Who organised it or who was paid. Allegations were still being investigated.",
+      "confidence": "medium",
+      "anchors": [
+        "84,741",
+        "2,646",
+        "11,96,759"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s16",
+      "title": "Social Security (Central) Rules, 2026, G.S.R. 344(E)",
+      "publisher": "Government of India, copy hosted by StaffNews",
+      "url": "https://www.staffnews.in/wp-content/uploads/2026/05/Social-Security-Central-Rules-2026.pdf",
+      "kind": "primary",
+      "publishedOn": "2026-05-08",
+      "accessedOn": "2026-12-29",
+      "observation": "Rule 45 makes the employer or contractor register eligible workers on the muster roll within 30 days, and update the record within 30 days when a worker arrives from another state. A worker on the roll cannot lose benefits because the employer failed to do so. Boards may use service centres and other agencies.",
+      "establishes": "The new duty, the portability rule, the 90-day test and the bodies allowed to help.",
+      "doesNotEstablish": "That employers are complying, that states have built the portals, or how state rules treat private sites.",
+      "confidence": "high",
+      "anchors": [
+        "45. Registration of building worker",
+        "destination State",
+        "muster roll"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s17",
+      "title": "Code on Social Security, 2020",
+      "publisher": "Gazette of India, copy hosted by PRS",
+      "url": "https://PRSINDIA.org/files/bills_acts/acts_parliament/2020/Code%20On%20Social%20Security,%202020.pdf",
+      "kind": "primary",
+      "publishedOn": "2020-09-29",
+      "accessedOn": "2026-12-29",
+      "observation": "The definition of building work leaves out jobs with fewer than ten workers and own-home work costing up to Rs 50 lakh. Section 106 keeps the 90-day test. Section 108 caps a board's staff and administrative costs at 5% of its spending. No right to be heard or to appeal is attached to section 106.",
+      "establishes": "The current statutory test, the narrower definition and the administrative cap.",
+      "doesNotEstablish": "How boards count days on excluded sites. That is our reading, and no ruling was found.",
+      "confidence": "high",
+      "anchors": [
+        "fifty lakhs",
+        "not less than ninety days",
+        "five per cent",
+        "106. Every building worker"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s18",
+      "title": "Building and Other Construction Workers Act, 1996",
+      "publisher": "Government of India, copy hosted by Government of Bihar",
+      "url": "https://betastate.bihar.gov.in/file_1/FileUpload/2024/Feb/27-Feb-2024/35/DyPage/12129097-144a-493c-8023-2d11ea3dd370.pdf",
+      "kind": "primary",
+      "publishedOn": "1996-08-19",
+      "accessedOn": "2026-12-29",
+      "observation": "The old Act required a hearing before a registration was refused and gave 30 days to appeal. Its Rs 10 lakh own-home exclusion sat in the definition of an establishment, not of building work. Section 13 required an identity card in which employers entered and signed the work done.",
+      "establishes": "What the previous law gave workers, for comparison with the Code.",
+      "doesNotEstablish": "That boards honoured these rights.",
+      "confidence": "high",
+      "anchors": [
+        "opportunity of being heard",
+        "rupees ten lakhs",
+        "identity card"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s19",
+      "title": "Implication of Labour Codes on Construction Workers",
+      "publisher": "AICCTU, a trade union centre",
+      "url": "https://aicctu.org/index.php/workers-resistance/v1/workers-resistance-november-2021/implication-labour-codes-construction-workers",
+      "kind": "practitioner",
+      "publishedOn": "2021-11",
+      "accessedOn": "2026-12-29",
+      "observation": "The union centre warned that leaving homes under Rs 50 lakh out of the definition could affect a worker's right to register, not only the cess.",
+      "establishes": "That worker representatives read the definition the same way we do.",
+      "doesNotEstablish": "That any board has refused a worker on this ground.",
+      "confidence": "medium",
+      "anchors": [
+        "fifty lakh rupees",
+        "entitlement to registration"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s20",
+      "title": "Building workers' cess cannot be collected where boards were not established: Supreme Court",
+      "publisher": "LiveLaw",
+      "url": "https://www.livelaw.in/amp/supreme-court/building-construction-workers-cesss-cant-be-collected-from-developers-if-welfare-boards-not-established-supreme-court-519767",
+      "kind": "press",
+      "publishedOn": "2026-01",
+      "accessedOn": "2026-12-29",
+      "observation": "The court rejected the highways authority's bid to recover cess for a period before boards existed. The report's headnote says a board is needed before cess is due, but worker registration is not.",
+      "establishes": "That the duty to pay cess does not depend on workers having been registered.",
+      "doesNotEstablish": "Anything about claims handling. The judgment itself was not opened.",
+      "confidence": "medium",
+      "anchors": [
+        "sine qua non",
+        "NHAI",
+        "registration of workers is not a prerequisite"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s21",
+      "title": "Tender for Bihar Shramik Sewa Kendra centres in 12 cities, 2026-27",
+      "publisher": "Bihar Building and Other Construction Workers Welfare Board",
+      "url": "https://betastate.bihar.gov.in/file_2/FileUpload/2026/Aug/06-Aug-2026/35/DyPage/e8e2e4c1-bd10-4c7a-bf6e-356ef6ec5118.PDF",
+      "kind": "primary",
+      "publishedOn": "2026-08",
+      "accessedOn": "2026-12-29",
+      "observation": "The board sought an agency to run help centres for Bihari migrants in Patna and eleven cities elsewhere for three years. It sets pay ceilings by post, asks for Rs 10 crore average turnover and pays against logs of registered migrants.",
+      "establishes": "That a source-state board is willing to fund staffed help in destination cities, with a visible cost structure.",
+      "doesNotEstablish": "That a contract was awarded, that centres opened, or that answering claim objections is a paid task.",
+      "confidence": "high",
+      "anchors": [
+        "Gurugram, Haryana",
+        "60000/-",
+        "Ten Crores",
+        "07.09.2026"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s22",
+      "title": "Subscription fee payment service for construction workers",
+      "publisher": "Government of Assam, Sewa Setu",
+      "url": "https://sewasetu.assam.gov.in/site/service-apply/subscription-fees-payment-bocw",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The page lists Rs 20 a month subscription, a compounding late penalty, a Rs 30 centre charge, a Rs 10 convenience fee and extra for printing and scanning.",
+      "establishes": "A real published price a worker pays at a service centre to stay registered.",
+      "doesNotEstablish": "What centres charge in other states or informally.",
+      "confidence": "high",
+      "anchors": [
+        "Rs 20 per month",
+        "Rs. 30",
+        "Rs. 10"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s23",
+      "title": "Case study: access to government welfare benefits in India",
+      "publisher": "Acumen",
+      "url": "https://acumen.org/?p=6004",
+      "kind": "analysis",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Haqdarshak's agents check eligibility without charge. The citizen may then pay the agent a small fee to apply, or an employer or other partner pays for its workers.",
+      "establishes": "The two payment models.",
+      "doesNotEstablish": "The fee amount, or results for construction workers. Acumen is an investor.",
+      "confidence": "medium",
+      "anchors": [
+        "free of charge",
+        "small fee"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s24",
+      "title": "Haqdarshak application to MIT Solve",
+      "publisher": "Haqdarshak, on MIT Solve",
+      "url": "https://solve.mit.edu/solutions/84965",
+      "kind": "vendor",
+      "publishedOn": "2024",
+      "accessedOn": "2026-12-29",
+      "observation": "The company says most projects are paid for by corporate social responsibility budgets and philanthropy, and that it wants to move towards charging citizens.",
+      "establishes": "Who funds the best-known provider, in its own words.",
+      "doesNotEstablish": "Independent proof of benefits received.",
+      "confidence": "medium",
+      "anchors": [
+        "B2B2C",
+        "corporate social responsibility"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s25",
+      "title": "Haqdarshak financials",
+      "publisher": "Inc42",
+      "url": "https://inc42.com/company/haqdarshak/financials/",
+      "kind": "press",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Revenue of Rs 40.1 crore in FY25, up 8.8%, with a net loss of Rs 76.1 lakh.",
+      "establishes": "That sponsor-funded welfare help can reach meaningful revenue without yet making a profit.",
+      "doesNotEstablish": "How much comes from construction workers.",
+      "confidence": "medium",
+      "anchors": [
+        "40.1 Cr",
+        "76.1 Lakh"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s26",
+      "title": "Jan Sahas grantee page",
+      "publisher": "The Audacious Project",
+      "url": "https://audaciousproject.org/grantees/jan-sahas",
+      "kind": "analysis",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "The migrant programme reports helping over 2.3 million workers and unlocking more than $100 million of benefits in two years, with a plan for 10 million households.",
+      "establishes": "The scale philanthropy already funds.",
+      "doesNotEstablish": "How many were building-board claims, or the cost per claim. Figures are self-reported.",
+      "confidence": "medium",
+      "anchors": [
+        "2.3 million",
+        "$100 million",
+        "13 states"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s27",
+      "title": "Innovations for Construction Worker Validation Protocols",
+      "publisher": "Indus Action",
+      "url": "https://indusaction.org/wp-content/uploads/2025/11/Innovations_For_Construction_Worker_Validation_protocols_IApdf.pdf",
+      "kind": "practitioner",
+      "publishedOn": "2025",
+      "accessedOn": "2026-12-29",
+      "observation": "Interviews with officials, unions and lawyers show workers face document checks three times: on joining, renewing and claiming. Proof accepted differs by state, and daily-hire workers struggle to get an employer's certificate.",
+      "establishes": "How the rules differ between states and why daily hiring breaks the certificate.",
+      "doesNotEstablish": "Any measured exclusion rate or pilot result.",
+      "confidence": "medium",
+      "anchors": [
+        "registration, renewal and claims",
+        "Umang Kamra",
+        "Rent agreement"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s28",
+      "title": "No shade, no security: the crisis at Delhi's labour chowks",
+      "publisher": "India Development Review",
+      "url": "https://idronline.org/article/livelihoods/no-shade-no-security-the-crisis-at-delhis-labour-chowks/",
+      "kind": "practitioner",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Workers at Delhi hiring points described taking about Rs 400 for a day. Fewer than 3 lakh in the city held an active card in February 2026.",
+      "establishes": "What a lost day costs the worker, and how few cards were live.",
+      "doesNotEstablish": "A representative wage. These are field accounts.",
+      "confidence": "medium",
+      "anchors": [
+        "INR 400",
+        "3 lakh construction workers",
+        "February 2026"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s29",
+      "title": "Crackdown on agents exploiting construction workers in Maharashtra",
+      "publisher": "Free Press Journal",
+      "url": "https://www.freepressjournal.in/mumbai/maharashtra-labour-minister-aakash-fundkar-launches-crackdown-on-fraudulent-agents-exploiting-construction-workers",
+      "kind": "press",
+      "publishedOn": "2025-06-26",
+      "accessedOn": "2026-12-29",
+      "observation": "Maharashtra set up district vigilance teams after complaints that agents registered workers on false papers and took money, including bribes at registration.",
+      "establishes": "That paid intermediaries are an established source of harm here.",
+      "doesNotEstablish": "Typical amounts taken.",
+      "confidence": "medium",
+      "anchors": [
+        "vigilance teams",
+        "July 10, 2025",
+        "bribes"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s30",
+      "title": "Action on fake labour cards: scholarship applications dip 85%",
+      "publisher": "Deccan Herald",
+      "url": "https://www.deccanherald.com/india/karnataka/action-on-fake-labour-cards-scholarship-applications-dip-85-3242330",
+      "kind": "press",
+      "publishedOn": "2024-10-22",
+      "accessedOn": "2026-12-29",
+      "observation": "Scholarship applications fell from 11.13 lakh to 1.6 lakh after a crackdown. A union leader said genuine workers lost membership too, and that applying itself can cost a lot.",
+      "establishes": "That tightening cuts applications sharply and that unions report genuine losses.",
+      "doesNotEstablish": "The split between false and genuine applicants who dropped out.",
+      "confidence": "medium",
+      "anchors": [
+        "11.13 lakh",
+        "1.6 lakh",
+        "85%"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s31",
+      "title": "Product document for a construction-worker board platform",
+      "publisher": "Indus Action",
+      "url": "https://indusaction.org/wp-content/uploads/2026/01/Indus-Actions-BOCW-DPG_-Working-Product-Document-4.pdf",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A free design covering registration, renewal, claims and cess for any board to adopt. It includes SMS and WhatsApp notices and tracking of common reasons for rejection.",
+      "establishes": "That the board software itself is being offered as a public good.",
+      "doesNotEstablish": "Adoption by any state.",
+      "confidence": "medium",
+      "anchors": [
+        "Common Service Centers",
+        "Whatsapp",
+        "Common reasons for registration rejections"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s32",
+      "title": "BOCW registration service",
+      "publisher": "Corpseed",
+      "url": "https://www.corpseed.com/service/bocw-registration",
+      "kind": "vendor",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "A compliance firm sells establishment registration to contractors, claims over 150 such assignments since 2018 and describes the new 30-day worker duty.",
+      "establishes": "That contractors already pay for the employer-side filing.",
+      "doesNotEstablish": "The price, which is not shown, or any demand for worker claims help.",
+      "confidence": "low",
+      "anchors": [
+        "150+",
+        "within 30 days",
+        "rule 45"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s33",
+      "title": "Labour Codes Transform BOCW Welfare Architecture",
+      "publisher": "Press Information Bureau",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198662",
+      "kind": "primary",
+      "publishedOn": "2025-12-04",
+      "accessedOn": "2026-12-29",
+      "observation": "The government's note promises migrants portability of cess-funded benefits. It gives no process, date or fund transfer.",
+      "establishes": "The official promise.",
+      "doesNotEstablish": "That any benefit has moved with a worker.",
+      "confidence": "high",
+      "anchors": [
+        "2198662",
+        "portability of benefits"
+      ],
+      "problemEvidence": false
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-12-29",
+      "entry": "Entry created. A registration app was considered and set aside in favour of the narrower gap in answering objections."
+    }
+  ]
+}

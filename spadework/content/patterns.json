@@ -1,0 +1,80 @@
+[
+  {
+    "title": "The obvious product is already on sale for $19 to $49 a month",
+    "finding": "Live damage photos, refrigerant logs and downcode detection each looked like an open gap. Each already has a cheap tool. In all three, software that records or detects is easy to copy, and the judgement that follows is not.",
+    "entries": [
+      "claim-photo-provenance",
+      "refrigerant-leak-records",
+      "silent-downcoding-recovery"
+    ]
+  },
+  {
+    "title": "The scarce asset is a record made at the start",
+    "finding": "A unit's full refrigerant charge. A photo of the item before it shipped. The tariff a surcharge was billed for. A pipe photographed at two points. Each is cheap to capture on day one and costly to rebuild once someone disputes it. Most products sell the rebuilding.",
+    "entries": [
+      "refrigerant-leak-records",
+      "claim-photo-provenance",
+      "tariff-refund-tracing",
+      "small-water-service-lines"
+    ]
+  },
+  {
+    "title": "The date in the headline is rarely the date anyone has to buy",
+    "finding": "The March 2027 refrigerant report covers only units that leaked 125% of their charge. The EU's September 2026 duty covers only flaws exploited in the maker's own product. Read who is caught by a rule before building for its deadline.",
+    "entries": [
+      "refrigerant-leak-records",
+      "upstream-fix-capacity"
+    ]
+  },
+  {
+    "title": "The one who suffers is not the one to sell to",
+    "finding": "Small owners, makers, practices and water systems feel the problem and buy little. The better first customer was someone who serves many of them: the refrigeration contractor, the circuit-board vendor, the billing company, the state program. In India the same rule becomes a matter of fairness: workers and shopkeepers should not pay to fix a public body's paperwork.",
+    "entries": [
+      "refrigerant-leak-records",
+      "upstream-fix-capacity",
+      "silent-downcoding-recovery",
+      "small-water-service-lines",
+      "india-construction-worker-benefits",
+      "india-provident-fund-records",
+      "india-frozen-merchant-accounts"
+    ]
+  },
+  {
+    "title": "Free help has already taken the obvious business",
+    "finding": "Alerts for stolen trucking identities, unfreezing a bank account, correcting a provident fund record and mapping a coffee plot are all free or close to it. What stays hard is assembling proof that somebody else will accept.",
+    "entries": [
+      "carrier-identity-recovery",
+      "india-frozen-merchant-accounts",
+      "india-provident-fund-records",
+      "deforestation-flag-clearance"
+    ]
+  },
+  {
+    "title": "Things stall at the answer, not the application",
+    "finding": "Forms get filed. Then an official objects, a satellite tool flags a farm, or a bank asks for proof of a sale, and nobody is there to reply. Most products help people apply. Few help them answer.",
+    "entries": [
+      "india-construction-worker-benefits",
+      "deforestation-flag-clearance",
+      "india-frozen-merchant-accounts",
+      "carrier-identity-recovery"
+    ]
+  },
+  {
+    "title": "Too small per person for a share of the winnings",
+    "finding": "Indian insurers cut an average of about ₹5,700 per settled claim. The average claim on a US freight broker's bond is about $1,900. Many provident fund accounts hold ₹1,000 or less. The totals are large, but a cut of each recovery cannot pay for the work. Someone who handles thousands of cases has to pay.",
+    "entries": [
+      "india-health-claim-deductions",
+      "carrier-identity-recovery",
+      "india-provident-fund-records"
+    ]
+  },
+  {
+    "title": "The official number cannot see the worst cases",
+    "finding": "The US child care error rate samples only children whose care was paid for. Ontario's elevator file has no code for waiting on a part or an approval. India's ombudsman win rate covers every kind of insurance. Ask what a statistic leaves out before using it to size a market.",
+    "entries": [
+      "child-care-subsidy-underpayment",
+      "elevator-outage-parts",
+      "india-health-claim-deductions"
+    ]
+  }
+]

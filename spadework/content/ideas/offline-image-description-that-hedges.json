@@ -1,0 +1,63 @@
+{
+  "slug": "offline-image-description-that-hedges",
+  "title": "Offline image descriptions for blind users that mark what the model is unsure about",
+  "oneLine": "The free NVDA screen reader tried a built-in offline image describer and pulled it for poor quality and lag. Research shows blind users catch far more errors when they see where answers disagree. Try that trick with one small local model on an ordinary CPU.",
+  "field": "On-device AI",
+  "horizon": "soon",
+  "horizonReason": "The pieces exist now, but small vision models on a CPU are still slow and error-prone [s3][s8]. A useful, trusted version likely needs one or two more model generations; the measurement can start today.",
+  "kind": "project",
+  "whatChanged": "NVDA merged an offline captioner in 2025 that used a small English-only model [s1], added a 'Could be' prefix after it hallucinated [s2], and in 2026 confirmed it would not ship in 2026.1 because testers found it inaccurate and laggy [s3]. Its roadmap still lists private on-device description as a long-term goal [s4]. Meanwhile vision-language models under half a gigabyte now run on a CPU, such as a 0.41 GB build of LFM2.5-VL-450M [s8].",
+  "crowded": "Cloud describers are crowded: add-ons and apps send the picture to a large online model. Windows has rich on-device descriptions, but only on Snapdragon Copilot+ PCs; other Windows machines use online services [s7].",
+  "angle": "The offline attempt failed on trust as much as speed. A study with 15 blind participants found that showing where several model answers disagree made them 4.9 times better at spotting unreliable claims [s6], but it used three large cloud models. The angle is to sample one small local model several times, keep the facts that agree, and say 'unsure' for the rest. The audience is real: NVDA is the main screen reader for 77.4% of Asian respondents in the 2026 WebAIM survey, and 60.1% of all respondents use AI for image descriptions [s5].",
+  "hardPart": "Sampling five times multiplies the delay on a CPU where one pass already caused lag [s3]. Agreement is not truth: a small model can repeat the same wrong guess every time. On-device runtimes are fragile; one published build silently fed only the top quarter of each image to the model [s8]. Non-English output is weak or missing in the first offline attempt [s1].",
+  "firstBuild": {
+    "what": "On 200 images from the VizWiz-Captions validation set, photos taken by blind people with five human captions each [s9], run the 0.41 GB LFM2.5-VL-450M build with LiteRT-LM on a CPU-only laptop [s8], five samples per image. Split each answer into short claims, keep claims that appear in at least four of five, and hand-check kept and dropped claims against the human captions.",
+    "effort": "About 2 to 4 weeks for one experienced developer (estimate).",
+    "needs": [
+      "A 4-core laptop with 8 GB of RAM and no GPU, to match NVDA users on older hardware",
+      "Python, the litert-lm package, the VizWiz-Captions validation annotations (CC BY 4.0)",
+      "Patience for 200 images of manual claim checking, or a second checker"
+    ],
+    "doneWhen": "A report giving seconds per image on that CPU and the share of wrong claims among kept versus dropped claims. Success is the filter halving wrong claims against a single sample at under 10 seconds per image; a clear negative result is also a valid finish."
+  },
+  "whoCares": "Blind and low-vision people using NVDA, which is free, especially in Asia, Africa and South America where it dominates [s5], on older PCs without neural chips, and anyone who does not want to send private photos or documents to a cloud service. NV Access itself lists the feature as a goal [s4].",
+  "whoPays": "Nobody found paying. NVDA is free, and its users should not pay for this. The natural route is an open add-on or a contribution upstream; grants for accessibility are possible but were not checked.",
+  "alreadyThere": [
+    { "name": "NVDA built-in offline captioner", "note": "Merged, hedged, then withdrawn from 2026.1 for quality and lag [s1][s2][s3]." },
+    { "name": "Windows Narrator rich image descriptions", "note": "On-device only on Snapdragon Copilot+ PCs; Microsoft warns descriptions may be inaccurate [s7]." },
+    { "name": "Variation-surfacing prototype", "note": "Research system showing disagreement across three cloud models to blind users [s6]." }
+  ],
+  "kills": [
+    "Agreement among samples of a small model turns out not to predict correctness.",
+    "Even one pass stays too slow on common CPUs, so five passes are out of reach.",
+    "Microsoft or NV Access ships a good offline describer for ordinary hardware first."
+  ],
+  "watch": [
+    "NVDA alpha change logs for a returning image description feature",
+    "New sub-1 GB vision-language models and their hallucination scores",
+    "Languages supported by small vision models, especially Indian languages"
+  ],
+  "skills": ["Python", "Running small vision models with LiteRT-LM or llama.cpp", "Careful manual evaluation", "Python NVDA add-on development later"],
+  "difficulty": "weeks",
+  "confidence": { "level": "medium", "reason": "The failure and the demand are well documented [s3][s5], and the disagreement method worked with large models [s6]. Whether it transfers to one small local model is untested." },
+  "notChecked": [
+    "Hallucination rates of SmolVLM and Moondream on VizWiz images",
+    "Whether small vision models can describe in Hindi or other Indian languages",
+    "Other offline NVDA add-ons beyond those named here",
+    "Android TalkBack's on-device descriptions",
+    "WebNN or WebGPU in-browser options for the same task"
+  ],
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-06-30",
+  "sources": [
+    { "id": "s1", "title": "Support image descriptions using local AI model, pull request #18475", "publisher": "GitHub (nvaccess/nvda)", "url": "https://github.com/nvaccess/nvda/pull/18475", "kind": "primary", "publishedOn": "2025-09-15", "accessedOn": "2026-12-29", "observation": "Adds offline captioning using a small ONNX image captioning model, motivated by users in developing regions and on older hardware. Known issue: English-only captions.", "establishes": "NVDA tried a built-in offline describer and why.", "doesNotEstablish": "How it performed for users.", "confidence": "high", "anchors": ["vit-gpt2-image-captioning", "English only"], "problemEvidence": true },
+    { "id": "s2", "title": "Add warnings to AI image descriptions, pull request #19327", "publisher": "GitHub (nvaccess/nvda)", "url": "https://github.com/nvaccess/nvda/pull/19327", "kind": "primary", "publishedOn": "2025-12-09", "accessedOn": "2026-12-29", "observation": "Says the on-device descriptions tend to hallucinate, prefixes them with a hedge and adds warnings, and notes it does not fix the underlying issue.", "establishes": "Hallucination was the main failure.", "doesNotEstablish": "How often it hallucinated.", "confidence": "high", "anchors": ["halucinations", "Could be"], "problemEvidence": true },
+    { "id": "s3", "title": "Inquiry about on-device AI image description feature in 2026.1 Alpha", "publisher": "NVDA users group (Google Groups)", "url": "https://groups.google.com/a/nvaccess.org/g/nvda-users/c/JxrfMkAjzHU", "kind": "practitioner", "publishedOn": "2026", "accessedOn": "2026-12-29", "observation": "An NV Access reply confirms the feature will not be in 2026.1 because testers found descriptions not good enough and enabling it caused significant lag.", "establishes": "The feature was withdrawn for quality and performance.", "doesNotEstablish": "A date for its return.", "confidence": "high", "anchors": ["2026.1 release", "significant lag"], "problemEvidence": true },
+    { "id": "s4", "title": "NVDA Roadmap", "publisher": "NV Access", "url": "https://www.nvaccess.org/roadmap", "kind": "primary", "publishedOn": "2026-09-08", "accessedOn": "2026-12-29", "observation": "Lists private, low-latency on-device image description as a long-term priority, giving short descriptions without data leaving the computer.", "establishes": "The maintainer still wants the feature.", "doesNotEstablish": "Funding, timing or chosen approach.", "confidence": "high", "anchors": ["On-device image description", "a man holding a hat"], "problemEvidence": true },
+    { "id": "s5", "title": "Screen Reader User Survey #11 Results", "publisher": "WebAIM", "url": "https://webaim.org/projects/screenreadersurvey11/", "kind": "analysis", "publishedOn": "2026", "accessedOn": "2026-12-29", "observation": "NVDA is primary for 77.4% of Asian respondents versus 15.6% in North America; 60.1% of respondents use AI to generate image descriptions.", "establishes": "Who uses NVDA and that AI description is already a common habit.", "doesNotEstablish": "Demand for offline description specifically; the sample is self-selected and only 106 respondents were in Asia.", "confidence": "medium", "anchors": ["77.4%", "60.1%"], "problemEvidence": true },
+    { "id": "s6", "title": "Surfacing Variations to Calibrate Perceived Reliability of MLLM-generated Image Descriptions", "publisher": "arXiv", "url": "https://arxiv.org/html/2507.15692v1", "kind": "academic", "publishedOn": "2025-07", "accessedOn": "2026-12-29", "observation": "With 15 blind and low-vision participants, presenting variations across nine descriptions from three cloud models raised identification of unreliable claims 4.9 times over a single description; 14 of 15 preferred it.", "establishes": "Showing disagreement helps blind users judge descriptions.", "doesNotEstablish": "That it works with one small local model.", "confidence": "medium", "anchors": ["4.9x", "15 BLV participants"], "problemEvidence": true },
+    { "id": "s7", "title": "Frequently asked questions about rich image descriptions", "publisher": "Microsoft Support", "url": "https://support.microsoft.com/en-US/accessibility/windows/copilot/frequently-asked-questions-about-rich-image-descriptions", "kind": "primary", "publishedOn": null, "accessedOn": "2026-12-29", "observation": "Rich on-device descriptions are available on Snapdragon Copilot+ PCs in the Insider programme; other devices rely on online services. Warns descriptions may be inaccurate.", "establishes": "The platform owner's offline option is limited to new premium hardware.", "doesNotEstablish": "Microsoft's future hardware plans.", "confidence": "high", "anchors": ["Snapdragon-powered Copilot+ PCs", "relies solely on online services"], "problemEvidence": false },
+    { "id": "s8", "title": "LFM2.5-VL-450M for LiteRT-LM", "publisher": "litert-community on Hugging Face", "url": "https://huggingface.co/litert-community/LFM2.5-VL-450M", "kind": "practitioner", "publishedOn": "2026-12", "accessedOn": "2026-12-29", "observation": "An int4 build of a small vision-language model at 0.41 GB that runs on CPU. Documents that several earlier files passed only the top quarter of an image to the model, with no error.", "establishes": "A sub-half-gigabyte vision model runs locally, and runtimes fail silently.", "doesNotEstablish": "Speed on a low-end Windows CPU or description quality for blind users.", "confidence": "medium", "anchors": ["0.41 GB", "only the top quarter of an image reaches the model"], "problemEvidence": false },
+    { "id": "s9", "title": "VizWiz Image Captioning dataset", "publisher": "VizWiz", "url": "https://vizwiz.org/tasks-and-datasets/image-captioning/", "kind": "primary", "publishedOn": null, "accessedOn": "2026-12-29", "observation": "39,181 images taken by blind people, each with five captions, under CC BY 4.0; 7,750 validation images with public captions.", "establishes": "A free, realistic test set exists.", "doesNotEstablish": "Claim-level labels; those must be made by hand.", "confidence": "high", "anchors": ["39,181", "7,750 validation images"], "problemEvidence": false }
+  ]
+}

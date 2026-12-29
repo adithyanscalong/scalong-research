@@ -1,0 +1,248 @@
+{
+  "slug": "rice-flood-radar-that-abstains",
+  "title": "A radar map of flooded rice fields that says when it does not know",
+  "oneLine": "The NASA-ISRO radar satellite now gives away calibrated data in two wavelengths over India. Use the second one to judge when the first can be trusted to see water under rice.",
+  "field": "Space and new computing",
+  "horizon": "now",
+  "horizonReason": "The fully calibrated L-band collections were released on 6 November 2026 [s1], and ISRO has published S-band products from its operational system since cycle 25, which began on 8 July 2026 [s2]. The data can be used today. Whether the method works is an open question that a small study can answer.",
+  "kind": "project",
+  "whatChanged": "NISAR is a radar satellite built by NASA and ISRO that sees through cloud. Its L-band data passed calibration and validation in November 2026 [s1]. ISRO releases the shorter-wavelength S-band data over India through its Bhoonidhi portal [s2]. NASA describes the data policy as free and open, and says Bhoonidhi also carries the L-band images from the same passes [s3]. Two wavelengths from one pass over the same field are new for a person without a space agency behind them.",
+  "crowded": "The obvious build is a flood map or a NISAR image viewer. A small public notebook has already mapped open water on the lower Ganga and Kosi with both bands [s8], and open command-line tools already search and convert both [s7]. NASA's own water product from NISAR is also being built, so a general water map would soon be a weaker copy.",
+  "angle": "The design document for NASA's NISAR water product lists forest, wetland, shrub, grassland and mangrove as the places where it looks for water under plants. Cropland is not on that list [s4], so flooded rice looks like a gap. A Japanese field study shows why it is hard: L-band told flooded from dry paddies with up to 88% accuracy, but only while plants were under about 70 cm, and the user must know the plant height [s5]. Our untested idea is that S-band, which ISRO describes as more sensitive to the surface while L-band reaches deeper [s9], can act as the height check. The output is three colours: flooded, dry, and cannot tell.",
+  "hardPart": "Truth on the ground. A 2026 study with 406 water sensors in the Philippines and Japan concluded that a similar two-channel L-band product alone is unlikely to support reliable monitoring of single fields [s6]. In the same study, fields took a median of 19 hours to drain to 15 cm below the surface [s6], while the satellite repeats the same view only every 12 days [s2]. So one image is a snapshot, not proof of how a farmer managed water all season. The map must be judged on how often it is wrong when it does give an answer.",
+  "firstBuild": {
+    "what": "Pick one rice area you can visit, or where a partner can. Download L-band and S-band GCOV files (map-ready radar brightness) for three passes from Bhoonidhi [s2][s3], using openSEPPO or ISRO's converter to cut out the area. Put both on one 30 m grid. With the farmers' permission, record flooded or dry and plant height for 30 fields within a day of each pass. Then compare L-band alone with L-band plus an S-band rule for abstaining.",
+    "effort": "Estimate: 3 to 5 weeks of work for one experienced developer, spread over at least 24 days so that three passes are covered. Longer if access to the S-band files is slow.",
+    "needs": [
+      "Free accounts at NASA Earthdata and ISRO Bhoonidhi",
+      "openSEPPO; its S-band converter is marked beta [s7]",
+      "A computer with tens of gigabytes of free disk (estimate)",
+      "Someone who can visit 30 fields three times, with permission",
+      "Check first that both bands were recorded in usable polarisations on those dates"
+    ],
+    "doneWhen": "For 90 field visits, a public table shows the error rate and the share of fields left unanswered for L-band alone and for both bands, tested on fields not used to set the rule. A result that S-band adds nothing also counts as done."
+  },
+  "whoCares": "Researchers and irrigation departments who need to know where rice stands in water. Smallholders matter most: carbon and water-saving schemes may judge them from space, and a confident wrong map could cost them. They should not pay for this and should be able to see and dispute a label.",
+  "whoPays": "We found nobody paying for this specific map. The Japanese study names carbon credit checks as a use [s5], which is an academic suggestion and not a purchase. Plausible sponsors are a research grant, a state irrigation body or a methane project developer; none was contacted.",
+  "alreadyThere": [
+    {
+      "name": "openSEPPO",
+      "note": "Open-source tools that search, cut and convert NISAR files, including S-band search through ISRO's interface [s7]. Reuse it. It does not claim to detect flooded rice."
+    },
+    {
+      "name": "InGARSS 2026 NISAR water mapping notebook",
+      "note": "Uses both bands for open water on the lower Ganga and Kosi plain. The repository page shows 3 commits and no stars [s8]. It is the closest work found, but its subject is rivers and floods."
+    },
+    {
+      "name": "NASA OPERA DSWx-NI",
+      "note": "The coming official water map from NISAR. Its 2024 design leaves cropland out of the under-plant water class [s4]; the released version may differ."
+    },
+    {
+      "name": "ISRO soil moisture maps",
+      "note": "ISRO has shown 100 m soil moisture from both bands and plans to publish it through Bhoonidhi [s9]. That is wetness at a coarser scale than many small fields."
+    }
+  ],
+  "kills": [
+    "S-band turns out to carry no useful information on when L-band fails.",
+    "Over the chosen rice area the two bands are not recorded in compatible modes or on the same dates.",
+    "NASA or ISRO releases a tested flooded-rice layer with honest uncertainty.",
+    "So many fields are marked cannot tell that the map is useless after the first weeks of growth."
+  ],
+  "watch": [
+    "Release and class list of NASA's DSWx-NI product",
+    "Reprocessing of older L-band data and of S-band data from before July 2026",
+    "Any open set of field water-level readings from India",
+    "ISRO's 100 m soil moisture release on Bhoonidhi"
+  ],
+  "skills": [
+    "Python and raster data",
+    "Basic radar remote sensing",
+    "Field survey design",
+    "Statistics for small samples"
+  ],
+  "difficulty": "months",
+  "confidence": {
+    "level": "medium",
+    "reason": "High confidence that the data exists and that the rice problem is real, from agencies and two field studies. Low confidence that S-band solves it: that step is our hypothesis, and one of the studies is discouraging [s6]."
+  },
+  "notChecked": [
+    "We did not register on Bhoonidhi or download a file, so file sizes, approval time and actual coverage of Indian rice districts are unconfirmed.",
+    "ISRO's page says the programming interface is for authorised users; who qualifies was not clear.",
+    "The polarisation modes used over Indian farmland were not checked frame by frame.",
+    "Verra and Gold Standard rules on satellite evidence for rice methane were not read.",
+    "Commercial rice-monitoring companies were not reviewed."
+  ],
+  "researchedOn": "2026-12-29",
+  "reviewBy": "2027-06-30",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Available NISAR Data",
+      "publisher": "Alaska Satellite Facility (NASA data centre)",
+      "url": "https://nisar-docs.asf.alaska.edu/availability-overview/",
+      "kind": "primary",
+      "publishedOn": "2026-11",
+      "accessedOn": "2026-12-29",
+      "observation": "Lists three waves of L-band data. The validated collections came out on 6 November 2026 and cover acquisitions from 21 October 2026. It also records a permanent gap in data from late July to 10 August 2026.",
+      "establishes": "Calibrated L-band data is public, with known limits.",
+      "doesNotEstablish": "That the data suits rice fields, or what S-band quality is.",
+      "confidence": "high",
+      "anchors": [
+        "November 6, 2026",
+        "October 21, 2026",
+        "P05036"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s2",
+      "title": "NISAR S-Band SAR Data Products Release",
+      "publisher": "ISRO",
+      "url": "https://www.isro.gov.in/ISRO_EN/NISARS_Band_SAR_Data_Products_Release.html",
+      "kind": "primary",
+      "publishedOn": "2026-07-24",
+      "accessedOn": "2026-12-29",
+      "observation": "ISRO announced routine S-band products over India and selected sites from cycle 25, with a 12-day repeat, through Bhoonidhi. It warns of leftover banding and interference in some scenes.",
+      "establishes": "S-band products are being released to registered users.",
+      "doesNotEstablish": "How fast an outside user gets access, or accuracy over crops.",
+      "confidence": "high",
+      "anchors": [
+        "Cycle 25",
+        "July 8, 2026",
+        "12-day repeat cycle"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s3",
+      "title": "NISAR mission overview",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/?p=880695",
+      "kind": "primary",
+      "publishedOn": null,
+      "accessedOn": "2026-12-29",
+      "observation": "Gives the two wavelengths, says S-band is collected over India and chosen sites, and points to ISRO's portal for S-band plus the L-band images from the same passes. States an open data policy.",
+      "establishes": "Matching images in both bands are meant to be available from one portal.",
+      "doesNotEstablish": "That every Indian pass has both bands.",
+      "confidence": "high",
+      "anchors": [
+        "Bhoonidhi",
+        "Free and open access",
+        "9.4-cm wavelength"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s4",
+      "title": "OPERA DSWx-S1 and DSWx-NI algorithm document",
+      "publisher": "NASA JPL",
+      "url": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-docs/web-misc/opera/atbd/D-108763_Rev_A_OPERA_DSWx_S1_NI_ATBD_20240530_SIGNED.pdf",
+      "kind": "primary",
+      "publishedOn": "2024-05",
+      "accessedOn": "2026-12-29",
+      "observation": "Describes how the planned NISAR water map finds water beneath plants, by the ratio of two radar channels, and lists the land types where that test is applied. Crops are not listed.",
+      "establishes": "The 2024 design did not target flooded cropland.",
+      "doesNotEstablish": "What the released 2026 product does.",
+      "confidence": "medium",
+      "anchors": [
+        "Mangrove",
+        "DSWx-NI",
+        "Herbaceous wetland"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s5",
+      "title": "Characterizing L-Band Backscatter in Inundated and Non-Inundated Rice Paddies",
+      "publisher": "Remote Sensing (JAXA and University of Tokyo authors)",
+      "url": "https://www.mdpi.com/2072-4292/18/2/370",
+      "kind": "academic",
+      "publishedOn": "2026-01-22",
+      "accessedOn": "2026-12-29",
+      "observation": "Compared 1360 ground samples from two Japanese areas with images from an earlier Japanese L-band satellite. Flooded and dry fields separated well while plants were short, then the difference faded.",
+      "establishes": "L-band can see paddy water early in growth, and plant height decides when to stop trusting it.",
+      "doesNotEstablish": "That NISAR or Indian fields behave the same way.",
+      "confidence": "high",
+      "anchors": [
+        "1360 ground samples",
+        "70 cm",
+        "88%"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s6",
+      "title": "Drainage Duration Variability and PALSAR-2 Sensitivity to Rice-Field Water Status",
+      "publisher": "Remote Sensing",
+      "url": "https://www.mdpi.com/2072-4292/18/13/2136",
+      "kind": "academic",
+      "publishedOn": "2026-07-02",
+      "accessedOn": "2026-12-29",
+      "observation": "Used close to two million water-level readings and 564 drainage events. The median field drained within a day. Radar readings for flooded and drained fields overlapped heavily.",
+      "establishes": "Single-field monitoring with ordinary two-channel L-band alone is doubtful.",
+      "doesNotEstablish": "Whether adding S-band helps; it was not tested.",
+      "confidence": "high",
+      "anchors": [
+        "406 sensors",
+        "564 drainage events",
+        "19.0 h"
+      ],
+      "problemEvidence": true
+    },
+    {
+      "id": "s7",
+      "title": "openSEPPO documentation",
+      "publisher": "Earth Big Data LLC",
+      "url": "https://openseppo.readthedocs.io/en/latest/",
+      "kind": "practitioner",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "Apache-licensed command-line tools for NISAR. They include a search tool for S-band files through ISRO's interface and a beta converter for S-band map products.",
+      "establishes": "The plumbing for both bands exists and is open.",
+      "doesNotEstablish": "That the S-band converter is reliable.",
+      "confidence": "medium",
+      "anchors": [
+        "seppo_nisar_search_S",
+        "Beta release",
+        "Apache License 2.0"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s8",
+      "title": "InGARSS 2026: dual-frequency NISAR water mapping",
+      "publisher": "GitHub, indupriyapotru-crypto",
+      "url": "https://github.com/indupriyapotru-crypto/InGARSS-2026-NISAR-Water-Mapping",
+      "kind": "practitioner",
+      "publishedOn": "2026",
+      "accessedOn": "2026-12-29",
+      "observation": "A small repository with a notebook and technical note on open water and flood change across the lower Ganga and Kosi plain using both bands.",
+      "establishes": "Someone has already combined the two bands over India for open water.",
+      "doesNotEstablish": "Accuracy against ground truth, which we did not assess.",
+      "confidence": "medium",
+      "anchors": [
+        "57,557.48",
+        "sandbar de-aliasing"
+      ],
+      "problemEvidence": false
+    },
+    {
+      "id": "s9",
+      "title": "Soil Moisture Products at 100m resolution from NISAR data",
+      "publisher": "ISRO",
+      "url": "https://www.isro.gov.in/ISRO_EN/NisarData_soil_moisture_products.html",
+      "kind": "primary",
+      "publishedOn": "2026-02-14",
+      "accessedOn": "2026-12-29",
+      "observation": "ISRO showed soil moisture maps from each band and described L-band as better under crops and S-band as finer and more surface-sensitive. It plans routine release.",
+      "establishes": "The space agency itself expects the two bands to complement each other.",
+      "doesNotEstablish": "That S-band measures rice height.",
+      "confidence": "medium",
+      "anchors": [
+        "February 14, 2026",
+        "Level-4 operational"
+      ],
+      "problemEvidence": false
+    }
+  ]
+}
